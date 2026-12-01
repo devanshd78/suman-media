@@ -3,7 +3,7 @@
 import { PreFooterBanner } from "@/components/shared/pre-footer-banner";
 import type { CmsCareersCta } from "@/types/cms";
 
-export function CareersCtaSection({ content, imagePosition = "center" }: {
+export function CareersCtaSection({ content, imagePosition }: {
   content?: CmsCareersCta | null;
   imagePosition?: string;
 }) {

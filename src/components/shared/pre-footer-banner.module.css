@@ -12,6 +12,9 @@
 .action:hover svg { transform:translateX(4px); }
 .action:focus-visible { outline:2px solid currentColor; outline-offset:5px; border-radius:2px; }
 .badge { align-self:flex-end; width:auto; max-width:134px; height:64px; object-fit:contain; }
-.banner[data-pre-footer-type="1"] .copy { max-width:40rem; }
-@media(max-width:767px) { .banner { min-height:26rem; } .content { padding-block:2rem; } .copy { max-width:30rem; } }
+.banner[data-pre-footer-type="1"] { min-height:clamp(22rem,33vw,29.75rem); }
+.banner[data-pre-footer-type="1"] .shade { background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.36) 38%,transparent 64%),linear-gradient(180deg,rgba(0,0,0,.24),transparent 55%); }
+.banner[data-pre-footer-type="1"] .copy { max-width:37rem; }
+.banner[data-pre-footer-type="1"] .action { margin-top:2rem; }
+@media(max-width:767px) { .banner { min-height:26rem; } .banner[data-pre-footer-type="1"] { min-height:24rem; } .content { padding-block:2rem; } .copy { max-width:30rem; } }
 @media(prefers-reduced-motion:reduce) { .action svg { transition:none; } }

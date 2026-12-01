@@ -5,7 +5,6 @@
     --gold: #8f6c1a;
     --line: rgba(0, 17, 102, 0.12);
     --pad: clamp(1.25rem, 4vw, 3.5rem);
-    --content-max: 83rem;
     --radius: 0.5rem;
     --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
     --motion-soft-ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -52,8 +51,7 @@
 .exploreHeading,
 .relatedGrid {
     width: 100%;
-    max-width: var(--content-max);
-    margin-inline: auto;
+    max-width: none;
 }
 
 .articleHeaderGrid {
@@ -64,8 +62,8 @@
 }
 
 .articleHeader h1 {
-    width: min(78%, 64rem);
-    max-width: 100%;
+    width: 100%;
+    max-width: none;
     margin: 0;
     color: var(--ink);
     font-family: var(--heading-font);
@@ -76,8 +74,8 @@
 }
 
 .articleHeaderGrid>p {
-    width: min(88%, 72rem);
-    max-width: 100%;
+    width: 100%;
+    max-width: none;
     margin: 0;
     color: var(--muted);
     font-family: var(--body-font);
@@ -132,7 +130,7 @@
 }
 
 .imageCredit {
-    max-width: var(--content-max);
+    width: 100%;
     margin: 0.75rem auto 0;
     padding-inline: var(--pad);
     color: var(--muted);
@@ -155,10 +153,8 @@
 .contentGrid {
     display: grid;
     width: 100%;
-    max-width: 77.5rem;
-    margin-inline: auto;
     grid-template-columns:
-        minmax(0, 48rem) minmax(15rem, 18rem);
+        minmax(0, 56rem) minmax(15rem, 20rem);
     justify-content: space-between;
     gap: clamp(3.5rem, 7vw, 7rem);
 }
@@ -168,7 +164,7 @@
 }
 
 .articleBody {
-    max-width: 48rem;
+    max-width: 56rem;
     color: var(--muted);
     font-family: var(--body-font);
     font-size: 1rem;
@@ -377,7 +373,6 @@
 .articlePager {
     display: grid;
     width: calc(100% - (var(--pad) * 2));
-    max-width: var(--content-max);
     margin: 0 auto;
     padding: 1.25rem 0;
     grid-template-columns: 1fr 1fr;
@@ -567,11 +562,11 @@
 
 @media (max-width: 1023px) {
     .articleHeader h1 {
-        width: min(86%, 56rem);
+        width: 100%;
     }
 
     .articleHeaderGrid>p {
-        width: min(94%, 64rem);
+        width: 100%;
     }
 
     .contentGrid {
