@@ -1740,7 +1740,7 @@ export default function Entertainment() {
 
           flex
           w-full
-          max-w-[90rem]
+          max-w-none
           flex-col
           items-center
 

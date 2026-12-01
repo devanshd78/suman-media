@@ -1209,6 +1209,13 @@ function HeroBadge({
     )}</LocalizedContent>;
 }
 
+type HeroSlideItem = {
+    image: string;
+    badge: string;
+    title: string;
+    description: string;
+};
+
 /* =========================================================
    SHARED HERO BUTTONS
 ========================================================= */
@@ -1338,6 +1345,190 @@ function HeroButtons({
 
                 <ChevronRightIcon />
             </Link>
+        </div>
+    )}</LocalizedContent>;
+}
+
+/* =========================================================
+   SHARED CAROUSEL HERO BANNER
+========================================================= */
+
+function HeroCarouselBanner({
+    slide,
+    slideKey,
+    prefersReducedMotion,
+    primaryLabel = "Watch now",
+    objectPosition = "center center",
+}: {
+    slide: HeroSlideItem;
+    slideKey: string;
+    prefersReducedMotion: boolean;
+    primaryLabel?: string;
+    objectPosition?: string;
+}) {
+    return <LocalizedContent>{(
+        <div
+            className="
+        relative
+        h-[32rem]
+        w-full
+        overflow-hidden
+        bg-black
+        sm:h-[37rem]
+        lg:h-[43.625rem]
+      "
+        >
+            {/* IMAGE */}
+
+            <AnimatePresence initial={false}>
+                <motion.div
+                    data-motion-managed
+                    key={`${slideKey}-image`}
+                    className="
+            absolute
+            inset-0
+            z-0
+            h-full
+            w-full
+          "
+                    initial={
+                        prefersReducedMotion
+                            ? { opacity: 0 }
+                            : { x: "100%", opacity: 1 }
+                    }
+                    animate={{ x: 0, opacity: 1 }}
+                    exit={
+                        prefersReducedMotion
+                            ? { opacity: 0 }
+                            : { x: "-100%", opacity: 1 }
+                    }
+                    transition={{
+                        x: {
+                            duration: 1.0,
+                            ease: [0.22, 1, 0.36, 1],
+                        },
+                        opacity: { duration: 0.28 },
+                    }}
+                >
+                    <Image
+                        loading="lazy"
+                        src={slide.image}
+                        alt={slide.title}
+                        fill
+                        unoptimized
+                        sizes="100vw"
+                        draggable={false}
+                        className="pointer-events-none select-none object-cover"
+                        style={{ objectPosition }}
+                    />
+                </motion.div>
+            </AnimatePresence>
+
+            {/* GRADIENT */}
+
+            <div
+                className="pointer-events-none absolute inset-0 z-10"
+                style={{
+                    background:
+                        "linear-gradient(180deg, rgba(0,0,0,0) 46.93%, rgba(0,0,0,0.88) 94.55%)",
+                }}
+            />
+
+            {/* CONTENT */}
+
+            <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                    data-motion-managed
+                    key={`${slideKey}-content`}
+                    initial={{
+                        opacity: 0,
+                        x: prefersReducedMotion ? 0 : 24,
+                    }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{
+                        opacity: 0,
+                        x: prefersReducedMotion ? 0 : -20,
+                    }}
+                    transition={{ duration: 0.42, ease: "easeOut" }}
+                    className="
+            site-gutter
+            absolute
+            inset-x-0
+            bottom-[1.5rem]
+            z-30
+            sm:bottom-[2rem]
+            lg:bottom-[3.5rem]
+          "
+                >
+                    <HeroBadge label={slide.badge} />
+
+                    {/* TITLE + BUTTONS */}
+
+                    <div
+                        className="
+              mt-[0.5rem]
+              grid
+              w-full
+              grid-cols-1
+              items-center
+              gap-5
+              lg:grid-cols-[minmax(0,1fr)_auto]
+              lg:gap-[2rem]
+            "
+                    >
+                        <h3
+                            className="
+                line-clamp-2
+                min-w-0
+                overflow-hidden
+                text-[2rem]
+                font-bold
+                leading-[2.5rem]
+                tracking-[-0.03125rem]
+                text-white
+                md:text-[2.5rem]
+                md:leading-[3rem]
+              "
+                            style={{
+                                fontFamily:
+                                    'var(--Font-family-Body, "Plus Jakarta Sans")',
+                                fontFeatureSettings: "'liga' off, 'clig' off",
+                            }}
+                        >
+                            <MaskedTextReveal>{slide.title}</MaskedTextReveal>
+                        </h3>
+
+                        <HeroButtons primaryLabel={primaryLabel} />
+                    </div>
+
+                    {/* DESCRIPTION */}
+
+                    <p
+                        className="
+              mt-[0.5rem]
+              line-clamp-2
+              min-h-[3rem]
+              w-full
+              max-w-[48rem]
+              overflow-hidden
+              text-[1rem]
+              font-medium
+              leading-[1.5rem]
+              text-[rgba(255,255,255,0.78)]
+              md:min-h-[3.5rem]
+              md:text-[1.25rem]
+              md:leading-[1.75rem]
+            "
+                        style={{
+                            fontFamily:
+                                'var(--Font-family-Body, "Plus Jakarta Sans")',
+                            fontFeatureSettings: "'liga' off, 'clig' off",
+                        }}
+                    >
+                        <MaskedTextReveal>{slide.description}</MaskedTextReveal>
+                    </p>
+                </motion.div>
+            </AnimatePresence>
         </div>
     )}</LocalizedContent>;
 }
@@ -1642,286 +1833,12 @@ export default function StreamingContentSections() {
           HERO 1 — CINEMA
       ====================================================== */}
 
-            <div
-                className="
-          relative
-
-          mx-auto
-
-          flex
-          h-[32rem]
-          w-full
-          max-w-none
-
-          flex-col
-          items-center
-          justify-end
-
-          overflow-hidden
-
-          site-gutter
-          py-8
-
-          sm:h-[38rem]
-
-          lg:h-[44.875rem]
-          lg:py-[3.5rem]
-        "
-            >
-                {/* HERO 1 IMAGE */}
-
-                <AnimatePresence
-                    initial={false}
-                >
-                    <motion.div data-motion-managed
-                        key={`hero-image-${activeHero}`}
-                        className="
-              absolute
-              inset-0
-              z-0
-
-              h-full
-              w-full
-
-              overflow-hidden
-            "
-                        initial={
-                            prefersReducedMotion
-                                ? {
-                                    opacity: 0,
-                                }
-                                : {
-                                    x: "100%",
-                                    opacity: 1,
-                                }
-                        }
-                        animate={{
-                            x: 0,
-                            opacity: 1,
-                        }}
-                        exit={
-                            prefersReducedMotion
-                                ? {
-                                    opacity: 0,
-                                }
-                                : {
-                                    x: "-100%",
-                                    opacity: 1,
-                                }
-                        }
-                        transition={{
-                            x: {
-                                duration: 0.9,
-
-                                ease: [
-                                    0.22,
-                                    1,
-                                    0.36,
-                                    1,
-                                ],
-                            },
-
-                            opacity: {
-                                duration: 0.25,
-                            },
-                        }}
-                    >
-                        <Image loading="lazy"
-                            src={
-                                currentHero.image
-                            }
-                            alt={
-                                currentHero.title
-                            }
-
-                            fill
-                            unoptimized
-
-
-
-                            sizes="
-                (min-width: 1440px) 1440px,
-                100vw
-              "
-
-                            draggable={false}
-
-                            className="
-                pointer-events-none
-                select-none
-              "
-
-                            style={{
-                                objectFit:
-                                    "fill",
-
-                                objectPosition:
-                                    "center center",
-                            }}
-                        />
-                    </motion.div>
-                </AnimatePresence>
-
-                {/* HERO 1 GRADIENT */}
-
-                <div
-                    className="
-            pointer-events-none
-
-            absolute
-            inset-0
-            z-10
-          "
-                    style={{
-                        background:
-                            "linear-gradient(180deg, rgba(0,0,0,0) 46.93%, rgba(0,0,0,0.88) 94.55%)",
-                    }}
-                />
-
-                {/* HERO 1 CONTENT */}
-
-                <AnimatePresence
-                    mode="wait"
-                    initial={false}
-                >
-                    <motion.div data-motion-managed
-                        key={`hero-content-${activeHero}`}
-
-                        initial={{
-                            opacity: 0,
-
-                            x:
-                                prefersReducedMotion
-                                    ? 0
-                                    : 24,
-                        }}
-
-                        animate={{
-                            opacity: 1,
-                            x: 0,
-                        }}
-
-                        exit={{
-                            opacity: 0,
-
-                            x:
-                                prefersReducedMotion
-                                    ? 0
-                                    : -20,
-                        }}
-
-                        transition={{
-                            duration: 0.4,
-                            ease: "easeOut",
-                        }}
-
-                        className="
-              relative
-              z-30
-
-              w-full
-            "
-                    >
-                        <HeroBadge
-                            label={
-                                currentHero.badge
-                            }
-                        />
-
-                        {/* TITLE + BUTTONS */}
-
-                        <div
-                            className="
-                mt-[0.5rem]
-
-                grid
-                w-full
-
-                grid-cols-1
-
-                items-center
-
-                gap-5
-
-                lg:grid-cols-[minmax(0,1fr)_auto]
-                lg:gap-[2rem]
-              "
-                        >
-                            <h3
-                                className="
-                  line-clamp-2
-
-                  min-w-0
-                  overflow-hidden
-
-                  text-[2rem]
-                  font-bold
-                  leading-[2.5rem]
-
-                  tracking-[-0.03125rem]
-
-                  text-white
-
-                  md:text-[2.5rem]
-                  md:leading-[3rem]
-                "
-                                style={{
-                                    fontFamily:
-                                        'var(--Font-family-Body, "Plus Jakarta Sans")',
-
-                                    fontFeatureSettings:
-                                        "'liga' off, 'clig' off",
-                                }}
-                            >
-                                <MaskedTextReveal>
-                                    {
-                                        currentHero.title
-                                    }
-                                </MaskedTextReveal>
-                            </h3>
-
-                            <HeroButtons />
-                        </div>
-
-                        {/* DESCRIPTION */}
-
-                        <p
-                            className="
-                mt-[0.5rem]
-
-                line-clamp-2
-
-                w-full
-                max-w-[46rem]
-
-                overflow-hidden
-
-                text-[1rem]
-                font-medium
-                leading-[1.5rem]
-
-                text-[rgba(255,255,255,0.78)]
-
-                md:text-[1.25rem]
-                md:leading-[1.75rem]
-              "
-                            style={{
-                                fontFamily:
-                                    'var(--Font-family-Body, "Plus Jakarta Sans")',
-
-                                fontFeatureSettings:
-                                    "'liga' off, 'clig' off",
-                            }}
-                        >
-                            <MaskedTextReveal>
-                                {
-                                    currentHero.description
-                                }
-                            </MaskedTextReveal>
-                        </p>
-                    </motion.div>
-                </AnimatePresence>
-            </div>
+            <HeroCarouselBanner
+                slide={currentHero}
+                slideKey={`hero-${activeHero}`}
+                prefersReducedMotion={prefersReducedMotion}
+                objectPosition="center 22%"
+            />
 
             {/* =====================================================
           FIRST INFINITE CAROUSEL
@@ -1969,293 +1886,13 @@ export default function StreamingContentSections() {
 
             {/* =====================================================
           HERO 2 — MARATHI SHOWS
-
-          Full bleed
-          no left/right white space
       ====================================================== */}
 
-            <div
-                className="
-          relative
-
-          h-[32rem]
-          w-full
-
-          overflow-hidden
-
-          bg-black
-
-          sm:h-[37rem]
-
-          lg:h-[43.625rem]
-        "
-            >
-                {/* HERO 2 IMAGE */}
-
-                <AnimatePresence
-                    initial={false}
-                >
-                    <motion.div data-motion-managed
-                        key={`show-image-${activeShowHero}`}
-
-                        className="
-              absolute
-              inset-0
-              z-0
-
-              h-full
-              w-full
-            "
-
-                        initial={
-                            prefersReducedMotion
-                                ? {
-                                    opacity: 0,
-                                }
-                                : {
-                                    x: "100%",
-                                    opacity: 1,
-                                }
-                        }
-
-                        animate={{
-                            x: 0,
-                            opacity: 1,
-                        }}
-
-                        exit={
-                            prefersReducedMotion
-                                ? {
-                                    opacity: 0,
-                                }
-                                : {
-                                    x: "-100%",
-                                    opacity: 1,
-                                }
-                        }
-
-                        transition={{
-                            x: {
-                                duration: 1.05,
-
-                                ease: [
-                                    0.22,
-                                    1,
-                                    0.36,
-                                    1,
-                                ],
-                            },
-
-                            opacity: {
-                                duration: 0.3,
-                            },
-                        }}
-                    >
-                        <Image loading="lazy"
-                            src={
-                                currentShowHero.image
-                            }
-
-                            alt={
-                                currentShowHero.title
-                            }
-
-                            fill
-                            unoptimized
-
-
-
-                            sizes="100vw"
-
-                            draggable={false}
-
-                            className="
-                pointer-events-none
-                select-none
-              "
-
-                            style={{
-                                objectFit:
-                                    "cover",
-
-                                objectPosition:
-                                    "center center",
-                            }}
-                        />
-                    </motion.div>
-                </AnimatePresence>
-
-                {/* HERO 2 GRADIENT */}
-
-                <div
-                    className="
-            pointer-events-none
-
-            absolute
-            inset-0
-            z-10
-          "
-                    style={{
-                        background:
-                            "linear-gradient(180deg, rgba(0,0,0,0) 46.93%, rgba(0,0,0,0.88) 94.55%)",
-                    }}
-                />
-
-                {/* HERO 2 CONTENT */}
-
-                <AnimatePresence
-                    mode="wait"
-                    initial={false}
-                >
-                    <motion.div data-motion-managed
-                        key={`show-content-${activeShowHero}`}
-
-                        initial={{
-                            opacity: 0,
-
-                            x:
-                                prefersReducedMotion
-                                    ? 0
-                                    : 24,
-                        }}
-
-                        animate={{
-                            opacity: 1,
-                            x: 0,
-                        }}
-
-                        exit={{
-                            opacity: 0,
-
-                            x:
-                                prefersReducedMotion
-                                    ? 0
-                                    : -20,
-                        }}
-
-                        transition={{
-                            duration: 0.45,
-                            ease: "easeOut",
-                        }}
-
-                        className="
-              absolute
-
-              bottom-[1.5rem]
-              left-[1.5rem]
-              right-[1.5rem]
-
-              z-30
-
-              sm:bottom-[2rem]
-              sm:left-[2rem]
-              sm:right-[2rem]
-
-              lg:bottom-[3.5rem]
-              lg:left-[3.5rem]
-              lg:right-[3.5rem]
-            "
-                    >
-                        <HeroBadge
-                            label={
-                                currentShowHero.badge
-                            }
-                        />
-
-                        {/* TITLE + BUTTONS */}
-
-                        <div
-                            className="
-                mt-[0.5rem]
-
-                grid
-                w-full
-
-                grid-cols-1
-
-                items-center
-
-                gap-5
-
-                lg:grid-cols-[minmax(0,1fr)_auto]
-                lg:gap-[2rem]
-              "
-                        >
-                            <h3
-                                className="
-                  line-clamp-2
-
-                  min-w-0
-                  overflow-hidden
-
-                  text-[2rem]
-                  font-bold
-                  leading-[2.5rem]
-
-                  tracking-[-0.03125rem]
-
-                  text-white
-
-                  md:text-[2.5rem]
-                  md:leading-[3rem]
-                "
-                                style={{
-                                    fontFamily:
-                                        'var(--Font-family-Body, "Plus Jakarta Sans")',
-
-                                    fontFeatureSettings:
-                                        "'liga' off, 'clig' off",
-                                }}
-                            >
-                                <MaskedTextReveal>
-                                    {
-                                        currentShowHero.title
-                                    }
-                                </MaskedTextReveal>
-                            </h3>
-
-                            <HeroButtons />
-                        </div>
-
-                        {/* DESCRIPTION */}
-
-                        <p
-                            className="
-                mt-[0.5rem]
-
-                line-clamp-2
-
-                w-full
-                max-w-[48rem]
-
-                overflow-hidden
-
-                text-[1rem]
-                font-medium
-                leading-[1.5rem]
-
-                text-[rgba(255,255,255,0.78)]
-
-                md:text-[1.25rem]
-                md:leading-[1.75rem]
-              "
-                            style={{
-                                fontFamily:
-                                    'var(--Font-family-Body, "Plus Jakarta Sans")',
-
-                                fontFeatureSettings:
-                                    "'liga' off, 'clig' off",
-                            }}
-                        >
-                            <MaskedTextReveal>
-                                {
-                                    currentShowHero.description
-                                }
-                            </MaskedTextReveal>
-                        </p>
-                    </motion.div>
-                </AnimatePresence>
-            </div>
+            <HeroCarouselBanner
+                slide={currentShowHero}
+                slideKey={`show-${activeShowHero}`}
+                prefersReducedMotion={prefersReducedMotion}
+            />
 
             {/* =====================================================
           SECOND INFINITE CAROUSEL
@@ -2324,325 +1961,14 @@ export default function StreamingContentSections() {
 
             {/* =====================================================
           HERO 3 — MUSIC LIBRARY
-
-          FIGMA:
-          width: 90rem
-          height: 43.625rem
-          padding: 3.5rem
-
-          Slide order:
-          thirdhero.png
-          Image1.png -> Image5.png
       ====================================================== */}
 
-            <div
-                className="
-          relative
-
-          flex
-          h-[32rem]
-          w-full
-
-          flex-col
-          items-center
-          justify-end
-
-          overflow-hidden
-
-          bg-white
-
-          py-5
-
-          sm:h-[37rem]
-          sm:py-8
-
-          lg:h-[43.625rem]
-          lg:py-[3.5rem]
-        "
-            >
-                {/* INNER MUSIC HERO */}
-
-                <div
-                    className="
-            relative
-
-            h-full
-            w-full
-
-            overflow-hidden
-
-            bg-black
-          "
-                >
-                    {/* HERO 3 IMAGE */}
-
-                    <AnimatePresence
-                        initial={false}
-                    >
-                        <motion.div data-motion-managed
-                            key={`music-image-${activeMusicHero}`}
-
-                            className="
-                absolute
-                inset-0
-                z-0
-
-                h-full
-                w-full
-              "
-
-                            initial={
-                                prefersReducedMotion
-                                    ? {
-                                        opacity: 0,
-                                    }
-                                    : {
-                                        x: "100%",
-                                        opacity: 1,
-                                    }
-                            }
-
-                            animate={{
-                                x: 0,
-                                opacity: 1,
-                            }}
-
-                            exit={
-                                prefersReducedMotion
-                                    ? {
-                                        opacity: 0,
-                                    }
-                                    : {
-                                        x: "-100%",
-                                        opacity: 1,
-                                    }
-                            }
-
-                            transition={{
-                                x: {
-                                    duration: 1.05,
-
-                                    ease: [
-                                        0.22,
-                                        1,
-                                        0.36,
-                                        1,
-                                    ],
-                                },
-
-                                opacity: {
-                                    duration: 0.3,
-                                },
-                            }}
-                        >
-                            <Image loading="lazy"
-                                src={
-                                    currentMusicHero.image
-                                }
-
-                                alt={
-                                    currentMusicHero.title
-                                }
-
-                                fill
-                                unoptimized
-
-
-
-                                sizes="100vw"
-
-                                draggable={false}
-
-                                className="
-                  pointer-events-none
-                  select-none
-                "
-
-                                style={{
-                                    objectFit:
-                                        "cover",
-
-                                    objectPosition:
-                                        "center center",
-                                }}
-                            />
-                        </motion.div>
-                    </AnimatePresence>
-
-                    {/* HERO 3 GRADIENT */}
-
-                    <div
-                        className="
-              pointer-events-none
-
-              absolute
-              inset-0
-              z-10
-            "
-                        style={{
-                            background:
-                                "linear-gradient(180deg, rgba(0,0,0,0) 46.93%, rgba(0,0,0,0.88) 94.55%)",
-                        }}
-                    />
-
-                    {/* HERO 3 CONTENT */}
-
-                    <AnimatePresence
-                        mode="wait"
-                        initial={false}
-                    >
-                        <motion.div data-motion-managed
-                            key={`music-content-${activeMusicHero}`}
-
-                            initial={{
-                                opacity: 0,
-
-                                x:
-                                    prefersReducedMotion
-                                        ? 0
-                                        : 24,
-                            }}
-
-                            animate={{
-                                opacity: 1,
-                                x: 0,
-                            }}
-
-                            exit={{
-                                opacity: 0,
-
-                                x:
-                                    prefersReducedMotion
-                                        ? 0
-                                        : -20,
-                            }}
-
-                            transition={{
-                                duration: 0.45,
-                                ease: "easeOut",
-                            }}
-
-                            className="
-                absolute
-
-                bottom-[1.5rem]
-                left-[1.5rem]
-                right-[1.5rem]
-
-                z-30
-
-                sm:bottom-[2rem]
-                sm:left-[2rem]
-                sm:right-[2rem]
-
-                lg:bottom-[3.5rem]
-                lg:left-[3.5rem]
-                lg:right-[3.5rem]
-              "
-                        >
-                            <HeroBadge
-                                label={
-                                    currentMusicHero.badge
-                                }
-                            />
-
-                            {/* TITLE + BUTTONS */}
-
-                            <div
-                                className="
-                  mt-[0.5rem]
-
-                  grid
-                  w-full
-
-                  grid-cols-1
-
-                  items-center
-
-                  gap-5
-
-                  lg:grid-cols-[minmax(0,1fr)_auto]
-                  lg:gap-[2rem]
-                "
-                            >
-                                <h3
-                                    className="
-                    line-clamp-2
-
-                    min-w-0
-                    overflow-hidden
-
-                    text-[2rem]
-                    font-bold
-                    leading-[2.5rem]
-
-                    tracking-[-0.03125rem]
-
-                    text-white
-
-                    md:text-[2.5rem]
-                    md:leading-[3rem]
-                  "
-                                    style={{
-                                        fontFamily:
-                                            'var(--Font-family-Body, "Plus Jakarta Sans")',
-
-                                        fontFeatureSettings:
-                                            "'liga' off, 'clig' off",
-                                    }}
-                                >
-                                    <MaskedTextReveal>
-                                        {
-                                            currentMusicHero.title
-                                        }
-                                    </MaskedTextReveal>
-                                </h3>
-
-                                <HeroButtons
-                                    primaryLabel="Stream now"
-                                />
-                            </div>
-
-                            {/* ARTIST / DESCRIPTION */}
-
-                            <p
-                                className="
-                  mt-[0.5rem]
-
-                  line-clamp-2
-
-                  w-full
-                  max-w-[48rem]
-
-                  overflow-hidden
-
-                  text-[1rem]
-                  font-medium
-                  leading-[1.5rem]
-
-                  text-[rgba(255,255,255,0.78)]
-
-                  md:text-[1.25rem]
-                  md:leading-[1.75rem]
-                "
-                                style={{
-                                    fontFamily:
-                                        'var(--Font-family-Body, "Plus Jakarta Sans")',
-
-                                    fontFeatureSettings:
-                                        "'liga' off, 'clig' off",
-                                }}
-                            >
-                                <MaskedTextReveal>
-                                    {
-                                        currentMusicHero.description
-                                    }
-                                </MaskedTextReveal>
-                            </p>
-                        </motion.div>
-                    </AnimatePresence>
-                </div>
-            </div>
+            <HeroCarouselBanner
+                slide={currentMusicHero}
+                slideKey={`music-${activeMusicHero}`}
+                prefersReducedMotion={prefersReducedMotion}
+                primaryLabel="Stream now"
+            />
 
             {/* =====================================================
                 MUSIC INFINITE CAROUSEL

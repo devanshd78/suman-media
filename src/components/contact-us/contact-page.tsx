@@ -304,23 +304,34 @@ export function ContactPageContent({
         </div>
 
         <TextReveal
-              as="h2"
-              id="connected-world-heading"
-              className={`${exo2.className} w-full text-[2rem] font-semibold leading-10 tracking-[-0.03125rem] text-[#121B3D] sm:text-[2.5rem] sm:leading-[3rem]`}
-              style={{ fontFeatureSettings: '"liga" off, "clig" off' }}
-              text={connectedWorldHeading}
-              effect="mask"
-              split="words"
-            />
+          as="h2"
+          id="connected-world-heading"
+          className="relative z-10 w-full text-white lg:w-[44%] lg:flex-none lg:self-stretch xl:w-[40.5rem]"
+          style={{
+            color: "#FFF",
+            fontFeatureSettings: "'liga' off, 'clig' off",
+            fontFamily: 'var(--Font-family-Heading, "Plus Jakarta Sans")',
+            fontSize: "var(--Font-size-Heading-1, 2.5rem)",
+            fontStyle: "normal",
+            fontWeight: 600,
+            lineHeight: "var(--Line-height-Heading-1, 3rem)",
+            letterSpacing: "-0.03125rem",
+          }}
+          text={connectedWorldHeading}
+          effect="mask"
+          split="words"
+        />
 
-        <ScrollTextReveal>
-          <p
-            className={`${inter.className} relative z-10 w-full text-base font-normal leading-6 text-[#F9F9F9] lg:min-w-0 lg:flex-1`}
-            style={{ fontFeatureSettings: '"liga" off, "clig" off' }}
-          >
-            {connectedWorldDescription}
-          </p>
-        </ScrollTextReveal>
+        <div className="relative z-10 w-full lg:min-w-0 lg:flex-1">
+          <ScrollTextReveal>
+            <p
+              className={`${inter.className} w-full text-base font-normal leading-6 text-[#F9F9F9]`}
+              style={{ fontFeatureSettings: '"liga" off, "clig" off' }}
+            >
+              {connectedWorldDescription}
+            </p>
+          </ScrollTextReveal>
+        </div>
       </section>
 
       <section

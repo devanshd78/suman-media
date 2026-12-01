@@ -256,18 +256,37 @@ export default function MusicAudioPage() {
     };
 
     return <LocalizedContent>{(
-        <main className="w-full flex flex-col items-center bg-white">
+        <main className="music-audio-page w-full flex flex-col items-center bg-white">
+            <style>{`
+              @media (max-width: 1023px) {
+                .music-audio-page .music-card-row > div {
+                  flex: none !important;
+                  width: 100% !important;
+                  height: 22rem !important;
+                }
+              }
+              @media (max-width: 640px) {
+                .music-audio-page .music-pad {
+                  padding-inline: 1.25rem !important;
+                }
+                .music-heading-1 {
+                  font-size: clamp(1.75rem, 6vw, 2.5rem) !important;
+                  line-height: 1.2 !important;
+                  letter-spacing: -0.025rem !important;
+                }
+              }
+            `}</style>
             {/* ==================== 1. HERO SECTION ==================== */}
             <section
-                className="flex flex-col justify-center items-center self-stretch bg-cover bg-center bg-no-repeat w-full"
+                className="music-pad flex flex-col justify-center items-center self-stretch bg-cover bg-center bg-no-repeat w-full"
                 style={{
-                    height: "28.4375rem",
+                    minHeight: "28.4375rem",
                     padding: "7.5rem 3.5rem 6.25rem 3.5rem",
                     gap: "3.5rem",
                     backgroundImage: "url('/images/music-audio/gradient.png')",
                 }}
             >
-                <div className="flex flex-col md:flex-row justify-between items-center w-full max-w-[83rem] gap-8">
+                <div className="flex flex-col md:flex-row justify-between items-center w-full gap-8">
                     <div
                         className="flex flex-col items-start flex-1"
                         style={{ gap: "0.25rem" }}
@@ -278,7 +297,7 @@ export default function MusicAudioPage() {
                                 color: "var(--Light-Border-Text-Primary, #1A1A1A)",
                                 fontFeatureSettings: "'liga' off, 'clig' off",
                                 fontFamily:
-                                    'var(--Font-family-Heading, "Plus Jakarta Sans", sans-serif)',
+                                    'var(--Font-family-Heading, "Plus Jakarta Sans")',
                                 fontSize: "var(--Font-size-Tiny, 0.875rem)",
                                 fontStyle: "normal",
                                 fontWeight: 600,
@@ -289,12 +308,25 @@ export default function MusicAudioPage() {
                         </span>
 
                         <TextReveal
-              as="h1"
-              text={"Creating Sounds That\nStay With You."}
-              effect="mask"
-              split="words"
-              delay={0.15}
-            />
+                            as="h1"
+                            text={"Creating Sounds That\nStay With You."}
+                            effect="mask"
+                            split="words"
+                            delay={0.15}
+                            className="music-heading-1"
+                            style={{
+                                color: "var(--Light-Border-Selected, #1A1A1A)",
+                                fontFeatureSettings: "'liga' off, 'clig' off",
+                                fontFamily:
+                                    'var(--Font-family-Heading, "Plus Jakarta Sans")',
+                                fontSize: "var(--Font-size-Heading-1, 2.5rem)",
+                                fontStyle: "normal",
+                                fontWeight: 600,
+                                lineHeight: "var(--Line-height-Heading-1, 3rem)",
+                                letterSpacing: "-0.03125rem",
+                                margin: 0,
+                            }}
+                        />
                     </div>
 
                     <div
@@ -306,7 +338,7 @@ export default function MusicAudioPage() {
                                 color: "var(--Light-Border-Text-Primary, #1A1A1A)",
                                 fontFeatureSettings: "'liga' off, 'clig' off",
                                 fontFamily:
-                                    'var(--Font-family-Body, "Plus Jakarta Sans", sans-serif)',
+                                    'var(--Font-family-Body, "Plus Jakarta Sans")',
                                 fontSize: "var(--Font-size-Small, 1rem)",
                                 fontStyle: "normal",
                                 fontWeight: 400,
@@ -319,14 +351,15 @@ export default function MusicAudioPage() {
 
                         <Link href="/contact/form?type=general"
                             
-                            className="bg-white hover:bg-gray-50 transition-colors cursor-pointer"
+                            className="bg-[#FFF] hover:bg-gray-50 transition-colors cursor-pointer"
                             style={{
                                 display: "flex",
                                 padding: "var(--Spacing-16, 1rem)",
                                 justifyContent: "center",
                                 alignItems: "center",
                                 gap: "0.5rem",
-                                borderRadius: "var(--Corner-radius-8, 0.5rem)",
+                                borderRadius: "0.25rem",
+                                background: "#FFF",
                             }}
                         >
                             <span
@@ -365,7 +398,7 @@ export default function MusicAudioPage() {
 
             {/* ==================== 2. CONTENT FORMATS SECTION ==================== */}
             <section
-                className="flex flex-col items-center bg-[#FFF] w-full max-w-[90rem]"
+                className="music-pad flex flex-col items-center bg-[#FFF] w-full"
                 style={{
                     padding:
                         "3.5rem var(--Spacing-56, 3.5rem) 6.25rem var(--Spacing-56, 3.5rem)",
@@ -394,38 +427,52 @@ export default function MusicAudioPage() {
                     </span>
 
                     <TextReveal
-              as="h2"
-              text={"Content Across Formats.\nOpportunities Across Platforms."}
-              effect="mask"
-              split="words"
-            />
+                        as="h2"
+                        text={"Content Across Formats.\nOpportunities Across Platforms."}
+                        effect="mask"
+                        split="words"
+                        className="music-heading-1"
+                        style={{
+                            color: "#000",
+                            textAlign: "center",
+                            fontFeatureSettings: "'liga' off, 'clig' off",
+                            fontFamily:
+                                'var(--Font-family-Heading, "Plus Jakarta Sans", sans-serif)',
+                            fontSize: "var(--Font-size-Heading-1, 2.5rem)",
+                            fontStyle: "normal",
+                            fontWeight: 600,
+                            lineHeight: "var(--Line-height-Heading-1, 3rem)",
+                            letterSpacing: "-0.03125rem",
+                            margin: 0,
+                        }}
+                    />
                 </div>
 
                 <div className="flex flex-col w-full" style={{ gap: "2rem" }}>
                     {/* ROW 1 */}
                     <div
-                        className="flex flex-col lg:flex-row w-full"
+                        className="music-card-row flex flex-col lg:flex-row w-full"
                         style={{ gap: "2rem" }}
                     >
                         <MusicCard
                             imageNumber={1}
                             title="Music Videos"
                             subtext="Visually captivating music videos crafted for artists, labels, and audiences."
-                            widthStyle={{ flex: "1 0 0" }}
+                            widthStyle={{ flex: "1.2 1 0", minWidth: 0 }}
                             gradientOpacity={0.45}
                         />
                         <MusicCard
                             imageNumber={2}
                             title="Devotional, Folk & Cultural Music"
                             subtext="Music rooted in devotional traditions and regional culture."
-                            widthStyle={{ width: "37.1875rem", flexShrink: 0 }}
+                            widthStyle={{ flex: "1 1 0", minWidth: 0 }}
                             gradientOpacity={0.65}
                         />
                     </div>
 
                     {/* ROW 2 */}
                     <div
-                        className="flex flex-col lg:flex-row w-full"
+                        className="music-card-row flex flex-col lg:flex-row w-full"
                         style={{ gap: "2rem" }}
                     >
                         <MusicCard
@@ -437,42 +484,42 @@ export default function MusicAudioPage() {
                                 </>
                             }
                             subtext="Cinematic scores and atmospheric themes tailored for film and visual media."
-                            widthStyle={{ flex: "1 0 0" }}
+                            widthStyle={{ flex: "1 1 0", minWidth: 0 }}
                             gradientOpacity={0.65}
                         />
                         <MusicCard
                             imageNumber={4}
                             title="Music Production"
                             subtext="End-to-end arrangement, recording, mixing, and mastering in state-of-the-art studios."
-                            widthStyle={{ width: "26.33331rem", flexShrink: 0 }}
+                            widthStyle={{ flex: "1 1 0", minWidth: 0 }}
                             gradientOpacity={0.65}
                         />
                         <MusicCard
                             imageNumber={5}
                             title="Original Songs & Composition"
                             subtext="Fresh melodies and original compositions built to resonate with listeners."
-                            widthStyle={{ width: "26.33331rem", flexShrink: 0 }}
+                            widthStyle={{ flex: "1 1 0", minWidth: 0 }}
                             gradientOpacity={0.65}
                         />
                     </div>
 
                     {/* ROW 3 */}
                     <div
-                        className="flex flex-col lg:flex-row w-full"
+                        className="music-card-row flex flex-col lg:flex-row w-full"
                         style={{ gap: "2rem" }}
                     >
                         <MusicCard
                             imageNumber={6}
                             title="Music Publishing & Distribution"
                             subtext="Global release management and rights publishing across all major streaming platforms."
-                            widthStyle={{ width: "49.75rem", flexShrink: 0 }}
+                            widthStyle={{ flex: "1.5 1 0", minWidth: 0 }}
                             gradientOpacity={0.65}
                         />
                         <MusicCard
                             imageNumber={7}
                             title="Artist Collaborations"
                             subtext="Bringing together diverse vocalists, musicians, and creators for unique sonic projects."
-                            widthStyle={{ flex: "1 0 0" }}
+                            widthStyle={{ flex: "1 1 0", minWidth: 0 }}
                             hasGradient={false}
                         />
                     </div>
@@ -481,14 +528,14 @@ export default function MusicAudioPage() {
 
             {/* ==================== 3. MUSIC CATALOGUE DRAGGABLE SECTION ==================== */}
             <section
-                className="flex flex-col items-center self-stretch bg-[#000] w-full overflow-hidden"
+                className="music-pad flex flex-col items-center self-stretch bg-[#000] w-full overflow-hidden"
                 style={{
                     padding: "6.25rem 3.5rem",
                     gap: "6.25rem",
                 }}
             >
                 <div
-                    className="w-full max-w-[83rem] flex flex-col"
+                    className="w-full flex flex-col"
                     style={{ gap: "6.25rem" }}
                 >
                     {/* Top Split Color Heading */}
@@ -590,7 +637,7 @@ export default function MusicAudioPage() {
 
             {/* ==================== 4. HOW THIS WORKS SECTION ==================== */}
             <section
-                className="flex flex-col items-center bg-white w-full max-w-[90rem]"
+                className="music-pad flex flex-col items-center bg-white w-full"
                 style={{
                     padding: "6.25rem var(--Spacing-56, 3.5rem)",
                     gap: "6.25rem",
@@ -703,7 +750,7 @@ export default function MusicAudioPage() {
             {/* ==================== 5. BOTTOM CTA SECTION ==================== */}
             <section className="w-full flex justify-center bg-[#F9F9F9]">
                 <div
-                    className="flex flex-col md:flex-row justify-between items-start md:items-center w-full max-w-[90rem] bg-[#F9F9F9]"
+                    className="music-pad flex flex-col md:flex-row justify-between items-start md:items-center w-full bg-[#F9F9F9]"
                     style={{
                         padding: "3.5rem var(--Spacing-56, 3.5rem)",
                         gap: "6.25rem",

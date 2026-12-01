@@ -7,7 +7,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { NewsBlogsSection } from "@/components/landing/news-blogs-section";
 import { TextReveal } from "@/components/motion/text-reveal";
-import { ScrollTextReveal } from "@/components/ui/scroll-text-reveal";
 
 interface FormatCard {
   id: string;
@@ -443,11 +442,11 @@ export default function MediaContentPage() {
           </div>
 
           <div className="media-hero-details">
-            <ScrollTextReveal><p className="media-hero-description">
+            <p className="media-hero-description">
               Exploring AI-driven solutions for content discovery,
               recommendations, translation, publishing, archiving and
               digital knowledge.
-            </p></ScrollTextReveal>
+            </p>
 
             <Link className="media-project-link" href="/contact">
               <span className="media-project-label">
@@ -759,7 +758,6 @@ export default function MediaContentPage() {
           z-index: 1;
           display: grid;
           width: 100%;
-          max-width: 83rem;
           grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.92fr);
           align-items: center;
           column-gap: clamp(2rem, 5vw, 7.5rem);
@@ -774,13 +772,8 @@ export default function MediaContentPage() {
 
         .media-hero-eyebrow {
           margin: 0 0 0.25rem;
-          color: var(--Light-Border-Text-Primary, #1a1a1a);
-          font-family: var(
-            --Font-family-Heading,
-            'Plus Jakarta Sans',
-            Arial,
-            sans-serif
-          );
+          color: var(--Light-Border-Text-Primary, #1A1A1A);
+          font-family: var(--Font-family-Heading, 'Plus Jakarta Sans');
           font-size: var(--Font-size-Tiny, 0.875rem);
           font-style: normal;
           font-weight: 600;
@@ -788,19 +781,14 @@ export default function MediaContentPage() {
           font-feature-settings: 'liga' off, 'clig' off;
         }
 
-        .media-hero-heading {
+        .media-page :global(.media-hero-heading) {
           margin: 0;
-          color: var(--Light-Border-Selected, #1a1a1a);
-          font-family: var(
-            --Font-family-Heading,
-            'Plus Jakarta Sans',
-            Arial,
-            sans-serif
-          );
-          font-size: clamp(2rem, 3.5vw, 2.5rem);
+          color: var(--Light-Border-Selected, #1A1A1A);
+          font-family: var(--Font-family-Heading, 'Plus Jakarta Sans');
+          font-size: var(--Font-size-Heading-1, 2.5rem);
           font-style: normal;
           font-weight: 600;
-          line-height: 1.2;
+          line-height: var(--Line-height-Heading-1, 3rem);
           letter-spacing: -0.03125rem;
           font-feature-settings: 'liga' off, 'clig' off;
           text-wrap: balance;
@@ -817,13 +805,8 @@ export default function MediaContentPage() {
         .media-hero-description {
           max-width: 35rem;
           margin: 0;
-          color: var(--Light-Border-Text-Primary, #1a1a1a);
-          font-family: var(
-            --Font-family-Body,
-            'Plus Jakarta Sans',
-            Arial,
-            sans-serif
-          );
+          color: var(--Light-Border-Text-Primary, #1A1A1A);
+          font-family: var(--Font-family-Body, 'Plus Jakarta Sans');
           font-size: var(--Font-size-Small, 1rem);
           font-style: normal;
           font-weight: 400;
@@ -844,8 +827,8 @@ export default function MediaContentPage() {
           padding: 1rem;
           gap: 0.5rem;
           border: 0;
-          border-radius: var(--Corner-radius-12, 0.5rem);
-          background-color: #ffffff;
+          border-radius: 0.25rem;
+          background-color: #FFF;
           color: var(--Light-Border-Icon-Selected, #1a1a1a);
           font-family: var(
             --Font-family-Body,
@@ -920,7 +903,6 @@ export default function MediaContentPage() {
         .media-formats-container {
           display: flex;
           width: 100%;
-          max-width: 83rem;
           flex-direction: column;
           align-items: center;
           gap: clamp(3rem, 6vw, 6.25rem);
@@ -951,21 +933,16 @@ export default function MediaContentPage() {
           line-height: var(--Line-height-Tiny, 1.25rem);
         }
 
-        .media-formats-heading {
+        .media-page :global(.media-formats-heading) {
           margin: 0;
-          color: #000000;
+          color: #000;
           text-align: center;
           font-feature-settings: 'liga' off, 'clig' off;
-          font-family: var(
-            --Font-family-Heading,
-            'Plus Jakarta Sans',
-            Arial,
-            sans-serif
-          );
-          font-size: clamp(2rem, 3.5vw, 2.5rem);
+          font-family: var(--Font-family-Heading, 'Plus Jakarta Sans');
+          font-size: var(--Font-size-Heading-1, 2.5rem);
           font-style: normal;
           font-weight: 600;
-          line-height: 1.2;
+          line-height: var(--Line-height-Heading-1, 3rem);
           letter-spacing: -0.03125rem;
         }
 
@@ -1023,7 +1000,6 @@ export default function MediaContentPage() {
 
         .media-formats-grid :global(.format-card--bottom-right) {
           flex: 46 1 0%;
-          max-width: 46rem;
           background:
             radial-gradient(
               101.5% 87.32% at 53.02% 2.59%,
@@ -1156,7 +1132,6 @@ export default function MediaContentPage() {
         .media-work-container {
           display: flex;
           width: 100%;
-          max-width: 83rem;
           flex-direction: column;
           align-items: center;
           gap: clamp(3rem, 6vw, 6.25rem);
@@ -1300,8 +1275,6 @@ export default function MediaContentPage() {
           box-sizing: border-box;
           display: flex;
           width: 100%;
-          max-width: 90rem;
-          margin: 0 auto;
           padding: clamp(4rem, 6.5vw, 6.25rem) clamp(1.25rem, 4vw, 3.5rem);
           flex-direction: column;
           align-items: center;
@@ -1312,7 +1285,6 @@ export default function MediaContentPage() {
         .journey-container {
           display: flex;
           width: 100%;
-          max-width: 83rem;
           flex-direction: column;
           align-items: center;
           gap: clamp(3rem, 6vw, 6.25rem);
@@ -1343,21 +1315,16 @@ export default function MediaContentPage() {
           line-height: var(--Line-height-Tiny, 1.25rem);
         }
 
-        .journey-heading {
+        .media-page :global(.journey-heading) {
           margin: 0;
-          color: #000000;
+          color: #000;
           text-align: center;
           font-feature-settings: 'liga' off, 'clig' off;
-          font-family: var(
-            --Font-family-Heading,
-            'Plus Jakarta Sans',
-            Arial,
-            sans-serif
-          );
-          font-size: clamp(2rem, 3.5vw, 2.5rem);
+          font-family: var(--Font-family-Heading, 'Plus Jakarta Sans');
+          font-size: var(--Font-size-Heading-1, 2.5rem);
           font-style: normal;
           font-weight: 600;
-          line-height: 1.2;
+          line-height: var(--Line-height-Heading-1, 3rem);
           letter-spacing: -0.03125rem;
         }
 
@@ -1440,8 +1407,6 @@ export default function MediaContentPage() {
           box-sizing: border-box;
           display: flex;
           width: 100%;
-          max-width: 90rem;
-          margin: 0 auto;
           padding: clamp(2.5rem, 4vw, 3.5rem) clamp(1.25rem, 4vw, 3.5rem);
           align-items: center;
           justify-content: center;
@@ -1453,7 +1418,6 @@ export default function MediaContentPage() {
           z-index: 1;
           display: flex;
           width: 100%;
-          max-width: 83rem;
           align-items: center;
           justify-content: space-between;
           gap: clamp(2rem, 5vw, 6.25rem);
@@ -1483,7 +1447,7 @@ export default function MediaContentPage() {
           min-width: 0;
         }
 
-        .cta-banner-heading {
+        .media-page :global(.cta-banner-heading) {
           margin: 0;
           color: #000000;
           font-feature-settings: 'liga' off, 'clig' off;
@@ -1724,11 +1688,11 @@ export default function MediaContentPage() {
         }
 
         @media (max-width: 640px) {
-          .media-hero-heading,
-          .media-formats-heading,
+          .media-page :global(.media-hero-heading),
+          .media-page :global(.media-formats-heading),
           .media-work-statement,
-          .journey-heading,
-          .cta-banner-heading {
+          .media-page :global(.journey-heading),
+          .media-page :global(.cta-banner-heading) {
             font-size: 1.875rem;
             line-height: 2.375rem;
             letter-spacing: -0.025rem;

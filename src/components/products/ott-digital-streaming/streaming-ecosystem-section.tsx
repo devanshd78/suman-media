@@ -147,8 +147,6 @@ function EcosystemHeading() {
         flex-col
         items-center
         gap-2
-        px-4
-        sm:px-6
       "
         >
             <h2
@@ -175,7 +173,7 @@ function EcosystemHeading() {
             <p
                 className="
           w-full
-          max-w-[37.125rem]
+          max-w-[52rem]
           text-center
           text-[0.875rem]
           font-normal
@@ -249,32 +247,36 @@ function StatusBar({ tablet = false }: { tablet?: boolean }) {
 function Television() {
     return <LocalizedContent>{(
         <div className={styles.television}>
-            {/* TV FRAME */}
+            <div className={styles.televisionScene}>
+                {/* TV FRAME */}
 
-            <Image loading="lazy"
-                src={TV_FRAME}
-                alt="Television entertainment setup"
-                fill
-                unoptimized
+                <Image loading="lazy"
+                    src={TV_FRAME}
+                    alt="Television entertainment setup"
+                    fill
+                    unoptimized
 
-                sizes="96vw"
-                className="
-          pointer-events-none
-          absolute
-          inset-0
-          z-10
-          object-cover
-        "
-            />
+                    sizes="96vw"
+                    className="
+              pointer-events-none
+              absolute
+              inset-0
+              z-10
+              object-cover
+            "
+                />
 
-            {/* VIDEO */}
+                {/* VIDEO */}
 
-            <div
-                className="absolute z-20 overflow-hidden bg-black"
-                style={{ top: "12%", left: "22.37%", width: "55.25%", height: "51%", borderRadius: "0.125rem" }}
-            >
-                <MediaVideo />
+                <div
+                    className="absolute z-20 overflow-hidden bg-black"
+                    style={{ top: "12%", left: "22.37%", width: "55.25%", height: "51%", borderRadius: "0.125rem" }}
+                >
+                    <MediaVideo />
+                </div>
             </div>
+
+            <div aria-hidden="true" className={styles.televisionFadeBottom} />
         </div>
     )}</LocalizedContent>;
 }
@@ -371,11 +373,8 @@ function EcosystemStats() {
         w-full
         grid-cols-2
         gap-y-8
-        px-4
-        sm:px-6
         md:grid-cols-4
         md:gap-y-0
-        lg:px-8
       "
         >
             {STATS.map(
@@ -516,10 +515,6 @@ function DeviceScrollShowcase() {
                         </div>
                     </motion.div>
                 </div>
-
-                <div className={styles.stats}>
-                    <EcosystemStats />
-                </div>
             </div>
         </div>
     )}</LocalizedContent>;
@@ -553,6 +548,14 @@ export default function Ecosystem() {
         "
             >
                 <DeviceScrollShowcase />
+            </div>
+
+            {/* =================================================
+          STATS SECTION (SHOWN AFTER SHOWCASE)
+      ================================================= */}
+
+            <div className={styles.statsSection}>
+                <EcosystemStats />
             </div>
 
             {/* =================================================

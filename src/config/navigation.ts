@@ -55,7 +55,7 @@ export const NAV_MENUS: NavMenu[] = [
       {
         heading: "Any Specific Need?",
         entries: [
-          { label: "Call now?", href: websitePages.contact.path },
+          { label: "Reach Us?", href: websitePages.contact.path },
         ],
       },
     ]

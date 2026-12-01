@@ -61,6 +61,15 @@ export default function EventPage() {
 
     return <LocalizedContent>{(
         <main className="relative min-h-screen w-full overflow-hidden bg-white">
+            <style>{`
+              @media (max-width: 640px) {
+                .live-heading-1 {
+                  font-size: clamp(1.75rem, 6vw, 2.5rem) !important;
+                  line-height: 1.2 !important;
+                  letter-spacing: -0.025rem !important;
+                }
+              }
+            `}</style>
             {/* =========================================================
           TOP BACKGROUND COLOR GRADING & GRAIN TEXTURE
           ========================================================= */}
@@ -115,6 +124,19 @@ export default function EventPage() {
               effect="mask"
               split="words"
               delay={0.15}
+              className="live-heading-1"
+              style={{
+                color: "var(--Light-Border-Selected, #1A1A1A)",
+                fontFeatureSettings: "'liga' off, 'clig' off",
+                fontFamily:
+                  'var(--Font-family-Heading, "Plus Jakarta Sans", sans-serif)',
+                fontSize: "var(--Font-size-Heading-1, 2.5rem)",
+                fontStyle: "normal",
+                fontWeight: 600,
+                lineHeight: "var(--Line-height-Heading-1, 3rem)",
+                letterSpacing: "-0.03125rem",
+                margin: 0,
+              }}
             />
           </div>
 
@@ -222,7 +244,26 @@ export default function EventPage() {
                         THING WE DO ACROSS MUISC
                     </span>
 
-                    <TextReveal as="h2" text="From Planning to Experience." effect="mask" split="words" />
+                    <TextReveal
+                        as="h2"
+                        text="From Planning to Experience."
+                        effect="mask"
+                        split="words"
+                        className="live-heading-1"
+                        style={{
+                            color: "#000",
+                            textAlign: "center",
+                            fontFeatureSettings: "'liga' off, 'clig' off",
+                            fontFamily:
+                                'var(--Font-family-Heading, "Plus Jakarta Sans", sans-serif)',
+                            fontSize: "var(--Font-size-Heading-1, 2.5rem)",
+                            fontStyle: "normal",
+                            fontWeight: 600,
+                            lineHeight: "var(--Line-height-Heading-1, 3rem)",
+                            letterSpacing: "-0.03125rem",
+                            margin: 0,
+                        }}
+                    />
                 </div>
 
                 {/* 4-Column Cards Grid (2rem gap between cards matching Figma) */}

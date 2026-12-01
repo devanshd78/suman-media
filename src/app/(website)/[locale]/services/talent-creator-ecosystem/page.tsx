@@ -541,18 +541,19 @@ export default function CreatorEcosystemPage() {
           font-feature-settings: 'liga' off, 'clig' off;
         }
 
-        .intro-heading {
+        .intro-copy :global(.intro-heading) {
           width: 100%;
-          max-width: 77.875rem;
+          max-width: none;
           margin: 0;
           color: #000;
-          font-family: var(--Font-family-Heading, 'Plus Jakarta Sans', sans-serif);
+          text-align: center;
+          font-feature-settings: 'liga' off, 'clig' off;
+          font-family: var(--Font-family-Heading, "Plus Jakarta Sans");
           font-size: var(--Font-size-Display, 3.5rem);
           font-style: normal;
           font-weight: 600;
           line-height: var(--Line-height-Display, 4rem);
           letter-spacing: -0.0625rem;
-          font-feature-settings: 'liga' off, 'clig' off;
           text-wrap: balance;
         }
 
@@ -602,9 +603,9 @@ export default function CreatorEcosystemPage() {
           flex-direction: column;
           align-items: stretch;
           gap: 3.5rem;
-          width: min(100%, 90rem);
+          width: 100%;
           height: 43.75rem;
-          margin: 0 auto;
+          margin: 0;
           padding: 3.5rem;
           background: #fff;
           opacity: 0;
@@ -641,8 +642,8 @@ export default function CreatorEcosystemPage() {
         .partnerships-section {
           box-sizing: border-box;
           display: flex;
-          width: min(100%, 90rem);
-          margin: 0 auto;
+          width: 100%;
+          margin: 0;
           padding: 6.25rem 3.5rem;
           flex-direction: column;
           align-items: center;
@@ -672,17 +673,17 @@ export default function CreatorEcosystemPage() {
           font-feature-settings: 'liga' off, 'clig' off;
         }
 
-        .partnerships-heading {
+        .partnerships-header :global(.partnerships-heading) {
           margin: 0;
           color: #000;
-          font-family: var(--Font-family-Heading, 'Plus Jakarta Sans', sans-serif);
+          text-align: center;
+          font-feature-settings: 'liga' off, 'clig' off;
+          font-family: var(--Font-family-Heading, "Plus Jakarta Sans");
           font-size: var(--Font-size-Heading-1, 2.5rem);
           font-style: normal;
           font-weight: 600;
           line-height: var(--Line-height-Heading-1, 3rem);
           letter-spacing: -0.03125rem;
-          text-align: center;
-          font-feature-settings: 'liga' off, 'clig' off;
           text-wrap: balance;
         }
 
@@ -837,8 +838,8 @@ export default function CreatorEcosystemPage() {
         .video-feature-inner {
           display: flex;
           width: 100%;
-          max-width: 83rem;
-          margin: 0 auto;
+          max-width: none;
+          margin: 0;
           flex-direction: column;
           align-items: center;
           gap: 6.25rem;
@@ -1046,9 +1047,9 @@ export default function CreatorEcosystemPage() {
         .testimonials-section {
           box-sizing: border-box;
           display: flex;
-          width: min(100%, 90rem);
-          margin: 0 auto;
-          padding: 6.25rem 3.5rem;
+          width: 100%;
+          margin: 0;
+          padding: 6.25rem 0;
           flex-direction: column;
           align-items: center;
           gap: 6.25rem;
@@ -1057,8 +1058,10 @@ export default function CreatorEcosystemPage() {
         }
 
         .testimonials-header {
+          box-sizing: border-box;
           display: flex;
           width: 100%;
+          padding-inline: 3.5rem;
           flex-direction: column;
           align-items: center;
           gap: 0.25rem;
@@ -1249,7 +1252,7 @@ export default function CreatorEcosystemPage() {
             padding: 7rem 2.5rem 2.5rem;
           }
 
-          .intro-heading {
+          .intro-copy :global(.intro-heading) {
             font-size: clamp(2.5rem, 5.2vw, 3.5rem);
             line-height: 1.14;
           }
@@ -1314,8 +1317,12 @@ export default function CreatorEcosystemPage() {
           }
 
           .testimonials-section {
-            padding: 5rem 2.5rem;
+            padding: 5rem 0;
             gap: 4rem;
+          }
+
+          .testimonials-header {
+            padding-inline: 2.5rem;
           }
 
           .testimonials-heading {
@@ -1340,7 +1347,7 @@ export default function CreatorEcosystemPage() {
             line-height: 1.125rem;
           }
 
-          .intro-heading {
+          .intro-copy :global(.intro-heading) {
             font-size: clamp(2rem, 8.5vw, 2.75rem);
             line-height: 1.12;
             letter-spacing: -0.04rem;
@@ -1369,7 +1376,7 @@ export default function CreatorEcosystemPage() {
             gap: 0.5rem;
           }
 
-          .partnerships-heading {
+          .partnerships-header :global(.partnerships-heading) {
             font-size: clamp(1.875rem, 7vw, 2.5rem);
             line-height: 1.15;
             letter-spacing: -0.025rem;
@@ -1378,7 +1385,7 @@ export default function CreatorEcosystemPage() {
           .partnerships-grid {
             grid-template-columns: minmax(0, 1fr);
             gap: 1rem;
-            max-width: 27rem;
+            max-width: none;
           }
 
           .partnership-card {
@@ -1462,8 +1469,12 @@ export default function CreatorEcosystemPage() {
 
 
           .testimonials-section {
-            padding: 4rem 1.25rem;
+            padding: 4rem 0;
             gap: 2.5rem;
+          }
+
+          .testimonials-header {
+            padding-inline: 1.25rem;
           }
 
           .testimonials-heading {

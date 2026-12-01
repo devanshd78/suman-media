@@ -59,9 +59,13 @@ export function InteractiveCapabilities({ items }: InteractiveCapabilitiesProps)
                 <div className={styles.capabilityCardInner}>
                   <div className={styles.capabilityContent}>
                     <h3 className={styles.capabilityTitle}>{item.title}</h3>
-                    <p className={styles.capabilityDescription}>
-                      {item.description}
-                    </p>
+                    <div className={styles.capabilityDescriptionCollapse}>
+                      <div className={styles.capabilityDescriptionInner}>
+                        <p className={styles.capabilityDescription}>
+                          {item.description}
+                        </p>
+                      </div>
+                    </div>
                   </div>
                   <div className={styles.capabilityExpertSide} aria-hidden={!isActive}>
                     <span className={styles.capabilityExpertAction}>
