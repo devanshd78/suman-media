@@ -8,7 +8,6 @@ import { LocalizedContent } from "@/components/localization/localized-content";
 import { useState } from "react";
 import { NewsBlogsSection } from "@/components/landing/news-blogs-section";
 import { TextReveal } from "@/components/motion/text-reveal";
-import { ScrollTextReveal } from "@/components/ui/scroll-text-reveal";
 
 /* =========================================
    ASSET PATHS
@@ -188,11 +187,9 @@ export default function Page() {
           <div className="hero-copy">
             <TextReveal as="h1" text="AI Built Around Content" effect="mask" split="words" delay={0.15} />
 
-            <ScrollTextReveal>
-              <p>
-                Exploring AI-driven solutions for content discovery, recommendations, translation, publishing, archiving and digital knowledge.
-              </p>
-            </ScrollTextReveal>
+            <p>
+              Exploring AI-driven solutions for content discovery, recommendations, translation, publishing, archiving and digital knowledge.
+            </p>
 
             <a
               className="hero-link"
@@ -430,9 +427,8 @@ export default function Page() {
           --body: #635f56;
           --gold: #8f6c1a;
 
-          width: 100vw;
+          width: 100%;
           max-width: none;
-          margin-left: calc(50% - 50vw);
 
           overflow-x: clip;
 
@@ -460,7 +456,7 @@ export default function Page() {
           max-width: none;
           min-height: 49.9375rem;
 
-          padding: 0 0 3.5rem
+          padding: 0 0 3.5rem;
 
           flex-direction: column;
           align-items: center;
@@ -509,12 +505,13 @@ export default function Page() {
           pointer-events: none;
         }
 
-        .hero-copy h1 {
+        .hero-copy :global(h1) {
           margin: 0;
-
-          font-size:
-            clamp(1.75rem, 2.8vw, 2.5rem);
-
+          color: var(--Light-Border-Selected, #1A1A1A);
+          font-feature-settings: 'liga' off, 'clig' off;
+          font-family: var(--Font-family-Heading, "Plus Jakarta Sans");
+          font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+          font-style: normal;
           font-weight: 600;
           line-height: 1.2;
           letter-spacing: -0.03125rem;
@@ -595,18 +592,16 @@ export default function Page() {
           line-height: 1.25rem;
         }
 
-        .section-heading h2 {
+        .section-heading :global(h2) {
           margin: 0;
-
-          color: #1a1a1a;
-
-          font-family:
-            "Plus Jakarta Sans",
-            sans-serif;
-
-          font-size: 2.5rem;
+          color: var(--Light-Border-Text-Primary, #1A1A1A);
+          text-align: center;
+          font-feature-settings: 'liga' off, 'clig' off;
+          font-family: var(--Font-family-Heading, "Plus Jakarta Sans");
+          font-size: var(--Font-size-Heading-1, 2.5rem);
+          font-style: normal;
           font-weight: 600;
-          line-height: 3rem;
+          line-height: var(--Line-height-Heading-1, 3rem);
           letter-spacing: -0.03125rem;
         }
 
@@ -720,7 +715,6 @@ export default function Page() {
           display: flex;
 
           width: 100%;
-          max-width: 90rem;
 
           padding: 6.25rem 3.5rem;
 
@@ -728,7 +722,6 @@ export default function Page() {
           align-items: center;
 
           gap: 6.25rem;
-          margin: 0 auto;
 
           background: #ffffff;
         }
@@ -764,24 +757,16 @@ export default function Page() {
           line-height: 1.25rem;
         }
 
-        .ai-value-heading h2 {
+        .ai-value-heading :global(h2) {
           margin: 0;
-
-          color: #000000;
+          color: #000;
           text-align: center;
-
-          font-feature-settings:
-            "liga" off,
-            "clig" off;
-
-          font-family:
-            "Plus Jakarta Sans",
-            sans-serif;
-
-          font-size: 2.5rem;
+          font-feature-settings: 'liga' off, 'clig' off;
+          font-family: var(--Font-family-Heading, "Plus Jakarta Sans");
+          font-size: var(--Font-size-Heading-1, 2.5rem);
           font-style: normal;
           font-weight: 600;
-          line-height: 3rem;
+          line-height: var(--Line-height-Heading-1, 3rem);
           letter-spacing: -0.03125rem;
         }
 
@@ -900,7 +885,6 @@ export default function Page() {
           display: flex;
 
           width: 100%;
-          max-width: 90rem;
 
           padding: 6.25rem 3.5rem;
 
@@ -908,7 +892,6 @@ export default function Page() {
           align-items: center;
 
           gap: 6.25rem;
-          margin: 0 auto;
         }
 
         /* Action Header */
@@ -1347,7 +1330,7 @@ export default function Page() {
             right: 1.25rem;
           }
 
-          .hero-copy h1 {
+          .hero-copy :global(h1) {
             font-size:
               clamp(1.55rem, 6vw, 2rem);
           }
@@ -1377,7 +1360,7 @@ export default function Page() {
             gap: 0.75rem;
           }
 
-          .section-heading h2 {
+          .section-heading :global(h2) {
             font-size:
               clamp(1.75rem, 7vw, 2.25rem);
 
@@ -1422,7 +1405,7 @@ export default function Page() {
             gap: 0.75rem;
           }
 
-          .ai-value-heading h2 {
+          .ai-value-heading :global(h2) {
             font-size:
               clamp(1.75rem, 7vw, 2.25rem);
 
@@ -1535,7 +1518,7 @@ export default function Page() {
             padding-right: 1rem;
           }
 
-          .ai-value-heading h2,
+          .ai-value-heading :global(h2),
           .action-header-left h2 {
             font-size: 1.625rem;
           }
