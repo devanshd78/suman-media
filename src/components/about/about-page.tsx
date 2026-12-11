@@ -893,7 +893,7 @@ function MissionSection() {
               key={stat.label}
               initial={reducedMotion ? false : statRevealInitial()}
               whileInView={statRevealVisible()}
-              viewport={{ once: true, amount: 0.45 }}
+              viewport={{ once: true, amount: 0.08 }}
               transition={{
                 duration: 0.55,
                 delay: index * 0.13,

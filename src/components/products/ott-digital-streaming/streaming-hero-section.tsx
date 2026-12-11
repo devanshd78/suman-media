@@ -15,9 +15,9 @@ import {
 } from "react";
 import {
   motion,
-  useInView,
   useReducedMotion,
 } from "framer-motion";
+import { useReliableInView } from "@/components/motion/use-reliable-in-view";
 
 /* =========================================================
    TYPES
@@ -109,7 +109,7 @@ function NRTextReveal({
 }: NRTextRevealProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const prefersReducedMotion = Boolean(useReducedMotion());
-  const isInView = useInView(ref, {
+  const isInView = useReliableInView(ref, {
     once,
     amount,
   });
@@ -232,7 +232,7 @@ function NRTextReveal({
   };
 
   return <LocalizedContent>{(
-    <span ref={ref} className="inline">
+    <span ref={ref} className="inline-block">
       {accessibleText ? (
         <span className="sr-only">{accessibleText}</span>
       ) : null}

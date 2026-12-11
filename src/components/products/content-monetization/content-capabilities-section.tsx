@@ -2,6 +2,7 @@
 
 
 import { LocalizedContent } from "@/components/localization/localized-content";
+import { TextReveal } from "@/components/motion/text-reveal";
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 
@@ -229,8 +230,12 @@ export default function ContentCapabilitiesSection() {
                   styles.headingPrimary
                 }
               >
-                Built Around Content. Designed
-                Around Business.
+                <TextReveal
+                  as="span"
+                  text="Built Around Content. Designed Around Business."
+                  effect="mask"
+                  split="words"
+                />
               </span>{" "}
 
               <span
@@ -238,12 +243,13 @@ export default function ContentCapabilitiesSection() {
                   styles.headingSecondary
                 }
               >
-                From content libraries and
-                digital platforms to distribution
-                and audience growth, Suman brings
-                the pieces together to create
-                sustainable entertainment
-                businesses.
+                <TextReveal
+                  as="span"
+                  text="From content libraries and digital platforms to distribution and audience growth, Suman brings the pieces together to create sustainable entertainment businesses."
+                  effect="fade"
+                  split="words"
+                  delay={0.14}
+                />
               </span>
             </h1>
           </div>
@@ -371,7 +377,7 @@ export default function ContentCapabilitiesSection() {
                     styles.mobileTitle
                   }
                 >
-                  {item.title}
+                  <TextReveal as="span" text={item.title} effect="mask" split="words" />
                 </h2>
               </article>
             ))}

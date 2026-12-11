@@ -1,5 +1,6 @@
 
 import { LocalizedContent } from "@/components/localization/localized-server-content";
+import { TextReveal } from "@/components/motion/text-reveal";
 import Image from "@/components/ui/image";
 import { plusJakartaSans as exo2, plusJakartaSans as inter } from "@/lib/fonts";
 
@@ -48,8 +49,20 @@ export function FounderLetterSection({ content }: { content?: CmsFounderLetter |
           className={`landing-title ${exo2.className} text-[2.15rem] font-semibold leading-[2.5rem] tracking-[-0.045rem] text-[#121b3d] sm:text-[2.55rem] sm:leading-[3rem]`}
           style={{ fontFeatureSettings: '"liga" off, "clig" off' }}
         >
-          <span className="block">{eyebrow}</span>
-          <span className="mt-1 block">{heading}</span>
+          <span className="block">
+            {typeof eyebrow === "string" ? (
+              <TextReveal as="span" text={eyebrow} effect="mask" split="words" />
+            ) : (
+              eyebrow
+            )}
+          </span>
+          <span className="mt-1 block">
+            {typeof heading === "string" ? (
+              <TextReveal as="span" text={heading} effect="mask" split="words" delay={0.12} />
+            ) : (
+              heading
+            )}
+          </span>
         </h2>
 
         <div className={`${inter.className} mt-4 space-y-4 text-[1rem] leading-[1.625rem] text-[rgba(0,9,51,0.63)] sm:text-[1.0625rem] sm:leading-[1.75rem]`}>

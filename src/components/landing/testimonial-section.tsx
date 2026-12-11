@@ -1,6 +1,7 @@
 
 import { PreFooterBanner } from "@/components/shared/pre-footer-banner";
 import { LocalizedContent } from "@/components/localization/localized-server-content";
+import { TextReveal } from "@/components/motion/text-reveal";
 import { IntersectionReveal } from "@/components/motion/intersection-reveal";
 import Image from "@/components/ui/image";
 
@@ -232,7 +233,18 @@ export function TestimonialSection({
                         '"liga" off, "clig" off',
                     }}
                   >
-                    {quote}
+                    {typeof quote === "string" ? (
+                      <TextReveal
+                        as="span"
+                        text={quote}
+                        effect="fade"
+                        split="words"
+                        stagger={0.015}
+                        duration={0.45}
+                      />
+                    ) : (
+                      quote
+                    )}
                   </p>
                 </blockquote>
               ) : null}

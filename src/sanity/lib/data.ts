@@ -11,6 +11,9 @@ import type {
   CmsCareersCulture,
   CmsCareersPartnerCta,
   CmsContactPage,
+  CmsMarketingPage,
+  CmsMarketingPageMetadata,
+  CmsSitemapMarketingPage,
 } from "@/types/cms";
 import { sanityFetch } from "@/sanity/lib/live";
 import {
@@ -27,10 +30,13 @@ import {
   HOME_PAGE_QUERY,
   INSIGHT_BY_SLUG_QUERY,
   INSIGHTS_LIST_QUERY,
+  MARKETING_PAGE_BY_PATH_QUERY,
+  MARKETING_PAGE_METADATA_QUERY,
   PROJECTS_LIST_QUERY,
   SERVICE_BY_SLUG_QUERY,
   SITE_SETTINGS_QUERY,
   SITEMAP_DOCUMENTS_QUERY,
+  SITEMAP_MARKETING_PAGES_QUERY,
 } from "@/sanity/queries/content";
 
 const HOME_REVALIDATE = process.env.NODE_ENV === "development" ? 60 : 3600;
@@ -188,7 +194,7 @@ export function getFeaturedProjects(): Promise<CmsFeaturedProject[]> {
   );
 }
 
-export function getFeaturedInsights(): Promise<CmsFeaturedInsight[]> {
+export const getFeaturedInsights = cache((): Promise<CmsFeaturedInsight[]> => {
   return getFeaturedList<CmsFeaturedInsight>(
     HOME_FEATURED_INSIGHTS_QUERY,
     INSIGHTS_LIST_QUERY,
@@ -196,7 +202,38 @@ export function getFeaturedInsights(): Promise<CmsFeaturedInsight[]> {
       Boolean(post?.title && post?.slug && post?.imageUrl && post?.publishedAt),
     "featured News & Blog articles",
   );
-}
+});
+
+export const getMarketingPageByPath = cache(
+  async (routePath: string): Promise<CmsMarketingPage | null> => {
+    try {
+      return await sanityFetch<CmsMarketingPage>({
+        query: MARKETING_PAGE_BY_PATH_QUERY,
+        params: { routePath },
+        revalidate: HOME_REVALIDATE,
+      });
+    } catch (error) {
+      console.error(`Failed to load marketing page content (${routePath}) from Sanity`, error);
+      return null;
+    }
+  },
+);
+
+export const getMarketingPageMetadata = cache(
+  async (routePath: string): Promise<CmsMarketingPageMetadata | null> => {
+    try {
+      return await sanityFetch<CmsMarketingPageMetadata>({
+        query: MARKETING_PAGE_METADATA_QUERY,
+        params: { routePath },
+        revalidate: HOME_REVALIDATE,
+        metadata: true,
+      });
+    } catch (error) {
+      console.error(`Failed to load marketing page metadata (${routePath}) from Sanity`, error);
+      return null;
+    }
+  },
+);
 
 async function getDetailDocument(query: string, slug: string, metadata = false) {
   return sanityFetch<CmsDetailDocument>({
@@ -227,4 +264,19 @@ export async function getSitemapDocuments(): Promise<CmsSitemapDocument[]> {
       metadata: true,
     })) ?? []
   );
+}
+
+export async function getSitemapMarketingPages(): Promise<CmsSitemapMarketingPage[]> {
+  try {
+    return (
+      (await sanityFetch<CmsSitemapMarketingPage[]>({
+        query: SITEMAP_MARKETING_PAGES_QUERY,
+        revalidate: 3600,
+        metadata: true,
+      })) ?? []
+    );
+  } catch (error) {
+    console.error("Failed to load marketing page sitemap metadata from Sanity", error);
+    return [];
+  }
 }

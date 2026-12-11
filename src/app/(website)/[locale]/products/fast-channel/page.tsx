@@ -1,58 +1,45 @@
-import { localizeMetadata } from "@/i18n/server";
-
 import { LocalizedContent } from "@/components/localization/localized-server-content";
 import { FastChannelPage } from "@/components/products/fast-channel/fast-channel-page";
-import { siteConfig } from "@/config/site";
-import { createPageMetadata } from "@/lib/seo/metadata";
-import { breadcrumbJsonLd, serializeJsonLd } from "@/lib/seo/structured-data";
+import { StructuredDataScript } from "@/components/seo/structured-data-script";
+import {
+  buildMarketingJsonLd,
+  getMarketingPageData,
+  resolveMarketingMetadata,
+} from "@/lib/seo/marketing-page";
 
-const title = "FAST Channel";
-const description =
-  "Explore Suman Entertainment & Media's always-on channel ecosystem across movies, music, Marathi culture, devotion and entertainment for connected TV and digital audiences.";
+const ROUTE_CONFIG = {
+  routePath: "/products/fast-channel",
+  title: "FAST Channel",
+  description:
+    "Explore Suman Entertainment & Media's always-on channel ecosystem across movies, music, Marathi culture, devotion and entertainment for connected TV and digital audiences.",
+  image: "/images/fast-channel/abhijat-marathi-ott.webp",
+  imageAlt: "Abhijat Marathi OTT channel artwork",
+} as const;
 
-export async function generateMetadata() { return localizeMetadata(createPageMetadata(
-  title,
-  description,
-  "/products/fast-channel",
-  {
-    image: "/images/fast-channel/abhijat-marathi-ott.webp",
-    imageAlt: "Abhijat Marathi OTT channel artwork",
-  },
-)); }
+export async function generateMetadata() {
+  return resolveMarketingMetadata(ROUTE_CONFIG);
+}
 
-export default function FastChannelRoute() {
-  const webPageJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    name: `${title} | ${siteConfig.name}`,
-    description,
-    url: new URL("/products/fast-channel", siteConfig.url).toString(),
-    isPartOf: {
-      "@type": "WebSite",
-      name: siteConfig.name,
-      url: siteConfig.url,
-    },
-    about: {
-      "@type": "Organization",
-      name: siteConfig.legalName,
-      url: siteConfig.url,
-    },
-  };
+export default async function FastChannelRoute() {
+  const { cmsPage, locale } = await getMarketingPageData(ROUTE_CONFIG.routePath);
+  const jsonLd = buildMarketingJsonLd({
+    path: ROUTE_CONFIG.routePath,
+    locale,
+    title: cmsPage?.seo?.title?.trim() || ROUTE_CONFIG.title,
+    description:
+      cmsPage?.seo?.description?.trim() ||
+      cmsPage?.heroDescription?.trim() ||
+      ROUTE_CONFIG.description,
+    image:
+      cmsPage?.seo?.socialImageUrl || cmsPage?.heroImageUrl || ROUTE_CONFIG.image,
+  });
 
-  const breadcrumbs = breadcrumbJsonLd([
-    { name: "Home", path: "/" },
-    { name: "FAST Channel", path: "/products/fast-channel" },
-  ]);
-
-  return <LocalizedContent>{(
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: serializeJsonLd([webPageJsonLd, breadcrumbs]),
-        }}
-      />
-      <FastChannelPage />
-    </>
-  )}</LocalizedContent>;
+  return (
+    <LocalizedContent>
+      <>
+        <StructuredDataScript data={jsonLd} />
+        <FastChannelPage />
+      </>
+    </LocalizedContent>
+  );
 }

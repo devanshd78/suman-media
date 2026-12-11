@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 import type { CmsDetailDocument } from "@/types/cms";
 
+export const DEFAULT_SOCIAL_IMAGE = "/images/about/hero-office.webp";
+export const DEFAULT_SOCIAL_IMAGE_ALT = "Suman Entertainment office interior";
+
 type PageMetadataOptions = {
   canonical?: string | null;
   image?: string | null;
@@ -71,8 +74,8 @@ export function createCmsMetadata(
 
   return createPageMetadata(title, description, path, {
     canonical: document.seo?.canonicalUrl,
-    image: document.seo?.socialImageUrl,
-    imageAlt: document.seo?.socialImageAlt,
+    image: document.seo?.socialImageUrl || document.imageUrl,
+    imageAlt: document.seo?.socialImageAlt || document.imageAlt,
     noIndex: document.seo?.noIndex,
     type: document._type === "post" ? "article" : "website",
     publishedTime: document.publishedAt,

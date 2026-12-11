@@ -17,6 +17,21 @@ const requiredVariables = [
   "IP_HASH_SECRET",
 ] as const;
 
+const PLACEHOLDER_PATTERN =
+  /^(?:changeme|placeholder|example|your[-_]|replace[-_]|dummy|test[-_]?key)/i;
+
+function assertNotPlaceholder(name: string, value: string) {
+  const trimmed = value.trim();
+  if (
+    PLACEHOLDER_PATTERN.test(trimmed) ||
+    trimmed.includes("example.com") ||
+    trimmed.includes("replace-with") ||
+    trimmed.includes("your-domain")
+  ) {
+    throw new Error(`${name} appears to contain a placeholder value in production`);
+  }
+}
+
 function requireValidUrl(name: string, value: string) {
   try {
     const url = new URL(value);
@@ -31,16 +46,22 @@ function requireProductionHttps(name: string, value: string) {
   if (url.protocol !== "https:") {
     throw new Error(`${name} must use HTTPS in production`);
   }
+  if (url.hostname === "localhost" || url.hostname === "127.0.0.1") {
+    throw new Error(`${name} must not point to ${url.hostname} in production`);
+  }
 }
 
 function requireSecretLength(name: string, minimum = 32) {
-  if ((process.env[name]?.trim().length ?? 0) < minimum) {
+  const value = process.env[name]?.trim() ?? "";
+  if (value.length < minimum) {
     throw new Error(`${name} must contain at least ${minimum} characters`);
   }
+  assertNotPlaceholder(name, value);
 }
 
 export function validateProductionEnv() {
   if (
+    process.env.NEXT_PHASE === "phase-production-build" ||
     process.env.NODE_ENV !== "production" ||
     process.env.ENFORCE_PRODUCTION_ENV !== "true"
   ) {
@@ -54,6 +75,7 @@ export function validateProductionEnv() {
 
   requireValidUrl("NEXT_PUBLIC_SITE_URL", process.env.NEXT_PUBLIC_SITE_URL!);
   requireProductionHttps("NEXT_PUBLIC_SITE_URL", process.env.NEXT_PUBLIC_SITE_URL!);
+  assertNotPlaceholder("NEXT_PUBLIC_SITE_URL", process.env.NEXT_PUBLIC_SITE_URL!);
 
   if (process.env.NEXT_PUBLIC_SANITY_STUDIO_PREVIEW_URL) {
     requireValidUrl(
@@ -70,10 +92,19 @@ export function validateProductionEnv() {
   if (!databaseUrl.startsWith("postgresql://") && !databaseUrl.startsWith("postgres://")) {
     throw new Error("DATABASE_URL must be a PostgreSQL connection URL");
   }
+  if (databaseUrl.includes("@127.0.0.1:") || databaseUrl.includes("@localhost:")) {
+    throw new Error("DATABASE_URL must not point to localhost in production");
+  }
 
   if (!/^\d{4}-\d{2}-\d{2}$/.test(process.env.NEXT_PUBLIC_SANITY_API_VERSION!)) {
     throw new Error("NEXT_PUBLIC_SANITY_API_VERSION must use YYYY-MM-DD format");
   }
+
+  assertNotPlaceholder("AWS_ACCESS_KEY_ID", process.env.AWS_ACCESS_KEY_ID!);
+  assertNotPlaceholder("AWS_SECRET_ACCESS_KEY", process.env.AWS_SECRET_ACCESS_KEY!);
+  assertNotPlaceholder("AWS_S3_PRIVATE_BUCKET", process.env.AWS_S3_PRIVATE_BUCKET!);
+  assertNotPlaceholder("NEXT_PUBLIC_TURNSTILE_SITE_KEY", process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!);
+  assertNotPlaceholder("TURNSTILE_SECRET_KEY", process.env.TURNSTILE_SECRET_KEY!);
 
   requireSecretLength("SANITY_REVALIDATE_SECRET");
   requireSecretLength("SANITY_API_READ_TOKEN", 20);
@@ -81,5 +112,15 @@ export function validateProductionEnv() {
 
   if (process.env.TURNSTILE_ALLOWED_HOSTNAMES?.includes("localhost")) {
     throw new Error("TURNSTILE_ALLOWED_HOSTNAMES must not contain localhost in production");
+  }
+
+  if (process.env.NEXT_PUBLIC_ALLOW_INDEXING === "false") {
+    console.warn(
+      JSON.stringify({
+        level: "warn",
+        event: "indexing_disabled_in_production",
+        message: "NEXT_PUBLIC_ALLOW_INDEXING is false; search crawlers are blocked.",
+      }),
+    );
   }
 }

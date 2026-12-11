@@ -8,6 +8,7 @@ import { companyType } from "./documents/company";
 import { homePageType } from "./documents/home-page";
 import { industryType } from "./documents/industry";
 import { jobType } from "./documents/job";
+import { marketingPageType } from "./documents/marketing-page";
 import { postType } from "./documents/post";
 import { projectType } from "./documents/project";
 import { serviceType } from "./documents/service";
@@ -29,6 +30,7 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   homePageType,
   careersPageType,
   contactPageType,
+  marketingPageType,
   serviceType,
   companyType,
   industryType,

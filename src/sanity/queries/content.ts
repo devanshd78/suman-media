@@ -924,7 +924,7 @@ export const INSIGHTS_LIST_QUERY =
     defined(publishedAt)
   ]
     | order(publishedAt desc)
-    [0...3]{
+    [0...6]{
       _id,
       title,
 
@@ -974,6 +974,12 @@ export const SERVICE_BY_SLUG_QUERY =
         shortDescription,
         description
       ),
+
+    "imageUrl":
+      featuredImage.asset->url,
+
+    "imageAlt":
+      featuredImage.alt,
 
     "seo": {
       "title":
@@ -1114,5 +1120,130 @@ export const SITEMAP_DOCUMENTS_QUERY =
       slug.current,
 
     _updatedAt
+  }
+`);
+
+export const MARKETING_PAGE_BY_PATH_QUERY =
+  defineQuery(`
+  *[
+    _type == "marketingPage" &&
+    routePath == $routePath
+  ][0]{
+    _id,
+    _type,
+    _updatedAt,
+    title,
+    routePath,
+    eyebrow,
+    heroHeading,
+    heroDescription,
+
+    heroPrimaryCta{
+      label,
+      href,
+      style
+    },
+
+    heroSecondaryCta{
+      label,
+      href,
+      style
+    },
+
+    "heroImageUrl":
+      heroImage.asset->url,
+
+    "heroImageAlt":
+      select(
+        heroImage.decorative == true => "",
+        heroImage.alt
+      ),
+
+    heroVideoUrl,
+
+    "newsSection": newsSection{
+      eyebrow,
+      heading,
+      cta{
+        label,
+        href,
+        style
+      },
+      "featuredArticles": featuredArticles[]->{
+        _id,
+        title,
+        "slug": slug.current,
+        excerpt,
+        "imageUrl": featuredImage.asset->url,
+        "imageAlt": featuredImage.alt,
+        "imageHotspotX": featuredImage.hotspot.x,
+        "imageHotspotY": featuredImage.hotspot.y,
+        publishedAt,
+        "authorName": author->name,
+        "category": categories[0]->title
+      }
+    },
+
+    "preFooterCta": preFooterCta{
+      eyebrow,
+      heading,
+      description,
+      "imageUrl": image.asset->url,
+      "imageAlt": select(
+        image.decorative == true => "",
+        image.alt
+      ),
+      cta{
+        label,
+        href,
+        style
+      }
+    },
+
+    "seo": {
+      "title": seo.metaTitle,
+      "description": seo.metaDescription,
+      "canonicalUrl": seo.canonicalUrl,
+      "noIndex": coalesce(seo.noIndex, false),
+      "socialImageUrl": seo.socialImage.asset->url,
+      "socialImageAlt": seo.socialImage.alt
+    }
+  }
+`);
+
+export const MARKETING_PAGE_METADATA_QUERY =
+  defineQuery(`
+  *[
+    _type == "marketingPage" &&
+    routePath == $routePath
+  ][0]{
+    _id,
+    _type,
+    _updatedAt,
+    title,
+    routePath,
+    "description": heroDescription,
+    "heroImageUrl": heroImage.asset->url,
+    "heroImageAlt": heroImage.alt,
+    "seo": {
+      "title": seo.metaTitle,
+      "description": seo.metaDescription,
+      "canonicalUrl": seo.canonicalUrl,
+      "noIndex": coalesce(seo.noIndex, false),
+      "socialImageUrl": seo.socialImage.asset->url,
+      "socialImageAlt": seo.socialImage.alt
+    }
+  }
+`);
+
+export const SITEMAP_MARKETING_PAGES_QUERY =
+  defineQuery(`
+  *[
+    _type == "marketingPage" &&
+    defined(routePath)
+  ]{
+    routePath,
+    _updatedAt,
+    "noIndex": coalesce(seo.noIndex, false)
   }
 `);

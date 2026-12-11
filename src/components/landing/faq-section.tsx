@@ -2,6 +2,7 @@
 
 
 import { LocalizedContent } from "@/components/localization/localized-content";
+import { TextReveal } from "@/components/motion/text-reveal";
 import {
   useCallback,
   useEffect,
@@ -189,14 +190,14 @@ export function FaqSection({
         <p
           className={`${plusJakartaSans.className} m-0 ${classes.eyebrow}`}
         >
-          {content.eyebrow?.trim() || "FAQ"}
+          <TextReveal as="span" text={content.eyebrow?.trim() || "FAQ"} effect="fade" split="words" />
         </p>
 
         <h2
           id="faq-heading"
           className={`${plusJakartaSans.className} m-0 ${classes.heading}`}
         >
-          {content.heading?.trim() || "Questions people asked?"}
+          <TextReveal as="span" text={content.heading?.trim() || "Questions people asked?"} effect="mask" split="words" delay={0.08} />
         </h2>
 
         {content.contactEmail ? (

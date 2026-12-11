@@ -2,6 +2,7 @@
 
 
 import { LocalizedContent } from "@/components/localization/localized-content";
+import { TextReveal } from "@/components/motion/text-reveal";
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import styles from "./publications-and-intellectual-property-page.module.css";
@@ -23,7 +24,7 @@ export function ScrollFormats({ formats }: { formats: string[] }) {
   return <LocalizedContent>{(
     <section ref={sectionRef} className={`${styles.formats} site-section`} aria-labelledby="formats-heading">
       <p className={styles.eyebrow}>Our supported publication formats</p>
-      <h2 id="formats-heading" className={styles.subheading}>Ideas Take Many Forms.</h2>
+      <h2 id="formats-heading" className={styles.subheading}><TextReveal as="span" text="Ideas Take Many Forms." effect="mask" split="words" /></h2>
       <ul className={styles.pills}>
         {formats.map((label, index) => <FormatPill key={label} label={label} index={index} progress={scrollYProgress} />)}
       </ul>

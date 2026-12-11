@@ -424,7 +424,9 @@ function ChannelOverlay({
 
           <div className={styles.channelIdentityCopy}>
             <h2>
-              <span>{channel.name}</span>
+              <span>
+                <TextReveal as="span" text={channel.name} effect="mask" split="words" />
+              </span>
               <CheckCircleIcon />
             </h2>
             <p>{channel.handle}</p>
@@ -432,7 +434,11 @@ function ChannelOverlay({
         </motion.div>
 
         <motion.p data-motion-managed className={styles.channelDescription} variants={cardTextVariants}>
-          {channel.description}
+          {typeof channel.description === "string" ? (
+            <TextReveal as="span" text={channel.description} effect="fade" split="words" delay={0.08} />
+          ) : (
+            channel.description
+          )}
         </motion.p>
       </div>
 
@@ -659,7 +665,7 @@ function LatestAnnouncements() {
         variants={blockVariants}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, amount: 0.45 }}
+        viewport={{ once: true, amount: 0.08 }}
       >
         <motion.div data-motion-managed variants={childVariants}>
           <p className={styles.sectionEyebrow}>Latest Announcements</p>

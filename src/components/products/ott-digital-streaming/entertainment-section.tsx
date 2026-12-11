@@ -32,8 +32,7 @@ function MaskedTextReveal({
 
   const isInView = useInView(ref, {
     once: true,
-    amount: 0.15,
-    margin: "0px 0px -5% 0px",
+    amount: 0.02,
   });
 
   if (prefersReducedMotion) {
@@ -144,7 +143,7 @@ function MaskedTextReveal({
   return <LocalizedContent>{(
     <span
       ref={ref}
-      className="inline"
+      className="inline-block"
     >
       {renderNode(children)}
     </span>

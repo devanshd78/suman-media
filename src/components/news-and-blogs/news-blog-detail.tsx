@@ -561,7 +561,7 @@ export function NewsBlogDetail({
                                         styles.sidebarEyebrow
                                     }
                                 >
-                                    Related articles
+                                    <TextReveal as="span" text="Related articles" effect="mask" split="words" />
                                 </h2>
 
                                 <Link
@@ -675,7 +675,7 @@ export function NewsBlogDetail({
                         className={`${styles.exploreHeading} ${styles.sectionReveal}`}
                     >
                         <h2 id="explore-other-articles-heading">
-                            Explore other articles
+                            <TextReveal as="span" text="Explore other articles" effect="mask" split="words" />
                         </h2>
 
                         <Link href="/news-and-blogs">

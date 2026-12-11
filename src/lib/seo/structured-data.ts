@@ -32,6 +32,35 @@ export function websiteJsonLd(input?: { name?: string | null }): JsonLd {
   };
 }
 
+export function webPageJsonLd(input: {
+  name: string;
+  description: string;
+  path: string;
+  type?: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage";
+  image?: string | null;
+}): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@type": input.type ?? "WebPage",
+    name: `${input.name} | ${siteConfig.name}`,
+    description: input.description,
+    url: new URL(input.path, siteConfig.url).toString(),
+    ...(input.image
+      ? { primaryImageOfPage: new URL(input.image, siteConfig.url).toString() }
+      : {}),
+    isPartOf: {
+      "@type": "WebSite",
+      name: siteConfig.name,
+      url: siteConfig.url,
+    },
+    about: {
+      "@type": "Organization",
+      name: siteConfig.legalName,
+      url: siteConfig.url,
+    },
+  };
+}
+
 export function breadcrumbJsonLd(items: Array<{ name: string; path: string }>): JsonLd {
   return {
     "@context": "https://schema.org",

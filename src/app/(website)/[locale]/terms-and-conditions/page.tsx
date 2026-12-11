@@ -1,6 +1,38 @@
 import { LegalPage } from "@/components/legal/legal-page";
-import { localizeMetadata } from "@/i18n/server";
-import { createPageMetadata } from "@/lib/seo/metadata";
+import { StructuredDataScript } from "@/components/seo/structured-data-script";
+import {
+  buildMarketingJsonLd,
+  getMarketingPageData,
+  resolveMarketingMetadata,
+} from "@/lib/seo/marketing-page";
 
-export async function generateMetadata() { return localizeMetadata(createPageMetadata("Terms & Conditions", "Website terms for Suman Entertainment & Media.", "/terms-and-conditions")); }
-export default function Page() { return <LegalPage kind="terms" />; }
+const ROUTE_CONFIG = {
+  routePath: "/terms-and-conditions",
+  title: "Terms & Conditions",
+  description: "Website terms for Suman Entertainment & Media.",
+} as const;
+
+export async function generateMetadata() {
+  return resolveMarketingMetadata(ROUTE_CONFIG);
+}
+
+export default async function Page() {
+  const { cmsPage, locale } = await getMarketingPageData(ROUTE_CONFIG.routePath);
+  const jsonLd = buildMarketingJsonLd({
+    path: ROUTE_CONFIG.routePath,
+    locale,
+    title: cmsPage?.seo?.title?.trim() || ROUTE_CONFIG.title,
+    description:
+      cmsPage?.seo?.description?.trim() ||
+      cmsPage?.heroDescription?.trim() ||
+      ROUTE_CONFIG.description,
+    image: cmsPage?.seo?.socialImageUrl || cmsPage?.heroImageUrl,
+  });
+
+  return (
+    <>
+      <StructuredDataScript data={jsonLd} />
+      <LegalPage kind="terms" />
+    </>
+  );
+}

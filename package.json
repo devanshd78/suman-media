@@ -27,6 +27,7 @@
     "sanity:typegen:watch": "sanity typegen generate --watch",
     "sanity:validate": "sanity documents validate",
     "cms:check": "npm run sanity:typegen && npm run typecheck",
+    "deploy:check": "node scripts/check-production-readiness.mjs",
     "sanity:backup": "sh infrastructure/scripts/backup-sanity.sh"
   },
   "dependencies": {

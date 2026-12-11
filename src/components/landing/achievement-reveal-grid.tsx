@@ -2,6 +2,7 @@
 
 
 import { LocalizedContent } from "@/components/localization/localized-content";
+import { TextReveal } from "@/components/motion/text-reveal";
 import Image from "@/components/ui/image";
 import Link from "@/components/navigation/website-link";
 import {
@@ -365,7 +366,11 @@ export function AchievementRevealGrid({
               2xl:max-w-[74%]
             "
           >
-            {heading}
+            {typeof heading === "string" ? (
+              <TextReveal as="span" text={heading} effect="mask" split="words" />
+            ) : (
+              heading
+            )}
           </h2>
 
           {description ? (
@@ -392,7 +397,11 @@ export function AchievementRevealGrid({
                 2xl:max-w-[84%]
               "
             >
-              {description}
+              {typeof description === "string" ? (
+                <TextReveal as="span" text={description} effect="fade" split="words" delay={0.12} />
+              ) : (
+                description
+              )}
             </p>
           ) : null}
 

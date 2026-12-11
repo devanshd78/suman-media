@@ -8,6 +8,7 @@ import { TextReveal } from "@/components/motion/text-reveal";
 import { ScrollTextReveal } from "@/components/ui/scroll-text-reveal";
 import { InteractiveCapabilities, type CapabilityItem } from "./interactive-capabilities";
 import styles from "./publications-and-intellectual-property-page.module.css";
+import type { CmsFeaturedInsight, CmsMarketingPage } from "@/types/cms";
 
 const publicationCapabilities: CapabilityItem[] = [
   {
@@ -86,10 +87,23 @@ function ChevronRight({ className }: { className?: string }) {
   );
 }
 
-export function ProductPage({ kind }: { kind: "publication" | "ip" }) {
+export function ProductPage({
+  kind,
+  articles,
+  cmsPage,
+}: {
+  kind: "publication" | "ip";
+  articles?: CmsFeaturedInsight[] | null;
+  cmsPage?: CmsMarketingPage | null;
+}) {
   const isIp = kind === "ip";
-  const name = isIp ? "Intellectual Property Development" : "Publications & Knowledge Platforms";
-  const cta = isIp ? "Discuss an IP Opportunity" : "Discuss a Publishing Project";
+  const name = cmsPage?.eyebrow?.trim() || (isIp ? "Intellectual Property Development" : "Publications & Knowledge Platforms");
+  const cta = cmsPage?.heroPrimaryCta?.label?.trim() || (isIp ? "Discuss an IP Opportunity" : "Discuss a Publishing Project");
+  const ctaHref = cmsPage?.heroPrimaryCta?.href?.trim() || "/contact/form";
+  const heroTitle = cmsPage?.heroHeading?.trim() || (isIp ? "From Original Ideas\nto Lasting IP." : "Turning Information\nInto Knowledge.");
+  const heroIntro = cmsPage?.heroDescription?.trim() || (isIp
+    ? "Developing entertainment concepts, original formats and creative properties with potential to grow across content, platforms, licensing and distribution."
+    : "From digital publishing and research reports to industry insights and knowledge platforms, we support the creation and dissemination of useful, accessible information.");
 
   return <LocalizedContent>{(
     <main className={`${styles.page} ${isIp ? "" : styles.publicationPage}`}>
@@ -101,19 +115,15 @@ export function ProductPage({ kind }: { kind: "publication" | "ip" }) {
             as="h1"
             id="product-heading"
             className={styles.heroTitle}
-            text={isIp ? "From Original Ideas\nto Lasting IP." : "Turning Information\nInto Knowledge."}
+            text={heroTitle}
             effect="mask"
             split="words"
             delay={0.15}
           />
           <ScrollTextReveal>
-            <p className={styles.intro}>
-              {isIp
-                ? "Developing entertainment concepts, original formats and creative properties with potential to grow across content, platforms, licensing and distribution."
-                : "From digital publishing and research reports to industry insights and knowledge platforms, we support the creation and dissemination of useful, accessible information."}
-            </p>
+            <p className={styles.intro}>{heroIntro}</p>
           </ScrollTextReveal>
-          <Link className={`${styles.action} ${styles.heroAction}`} href="/contact/form">{cta}<ChevronRight /></Link>
+          <Link className={`${styles.action} ${styles.heroAction}`} href={ctaHref}>{cta}<ChevronRight /></Link>
         </div>
       </section>
 
@@ -155,7 +165,12 @@ export function ProductPage({ kind }: { kind: "publication" | "ip" }) {
         </div>
         <Link className={`${styles.action} ${styles.goldAction}`} href="/contact/form">{isIp ? cta : "Discuss a Project"}<ChevronRight /></Link>
       </section>
-      <NewsBlogsSection eyebrow="Latest Announcements" heading="News" />
+      <NewsBlogsSection
+        eyebrow={cmsPage?.newsSection?.eyebrow || "Latest Announcements"}
+        heading={cmsPage?.newsSection?.heading || "News"}
+        cta={cmsPage?.newsSection?.cta}
+        articles={articles}
+      />
       <PreFooterBanner type={4} />
     </main>
   )}</LocalizedContent>;

@@ -2,6 +2,7 @@
 
 
 import { LocalizedContent } from "@/components/localization/localized-content";
+import { TextReveal } from "@/components/motion/text-reveal";
 import Image from "@/components/ui/image";
 import Link from "@/components/navigation/website-link";
 
@@ -241,7 +242,7 @@ function HeaderText() {
         }
         viewport={{
           once: true,
-          amount: 0.55,
+          amount: 0.08,
         }}
         transition={{
           duration: 0.45,
@@ -252,7 +253,7 @@ function HeaderText() {
           fontFeatureSettings: '"liga" off, "clig" off',
         }}
       >
-        BUSINESS ECOSYSTEM
+        <TextReveal as="span" text="BUSINESS ECOSYSTEM" effect="fade" split="words" />
       </motion.p>
 
       <motion.h2 data-motion-managed
@@ -275,7 +276,7 @@ function HeaderText() {
         }
         viewport={{
           once: true,
-          amount: 0.55,
+          amount: 0.08,
         }}
         transition={{
           duration: 0.58,
@@ -287,7 +288,7 @@ function HeaderText() {
           fontFeatureSettings: '"liga" off, "clig" off',
         }}
       >
-        One platform, a universe of entertainment
+        <TextReveal as="span" text="One platform, a universe of entertainment" effect="mask" split="words" delay={0.08} />
       </motion.h2>
     </div>
   )}</LocalizedContent>;

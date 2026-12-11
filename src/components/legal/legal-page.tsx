@@ -1,5 +1,6 @@
 import Link from "@/components/navigation/website-link";
 import { LocalizedContent } from "@/components/localization/localized-server-content";
+import { TextReveal } from "@/components/motion/text-reveal";
 import content from "./legal-content.json";
 import styles from "./legal-page.module.css";
 
@@ -9,8 +10,8 @@ export function LegalPage({ kind }: { kind: "terms" | "privacy" }) {
   return <LocalizedContent><main id="legal-top" className={styles.page}>
     <header className={`${styles.hero} site-gutter`}>
       <p className={styles.eyebrow}>LEGAL &amp; INFORMATION</p>
-      <h1>{title}</h1>
-      <p className={styles.lead}>Clear information. Confident choices.</p>
+      <h1>{typeof title === "string" ? <TextReveal as="span" text={title} effect="mask" split="words" /> : title}</h1>
+      <p className={styles.lead}><TextReveal as="span" text="Clear information. Confident choices." effect="fade" split="words" delay={0.1} /></p>
       <p className={styles.updated}>Updated 26 October 2026</p>
     </header>
     <div className={`${styles.layout} site-gutter`}>
@@ -22,10 +23,10 @@ export function LegalPage({ kind }: { kind: "terms" | "privacy" }) {
       </nav>
       <div className={styles.body}>
         {sections.map(section => <section id={section.id} key={section.id} className={styles.section}>
-          <h2>{section.heading}</h2><p>{section.body}</p>
+          <h2><TextReveal as="span" text={section.heading} effect="mask" split="words" /></h2><p>{section.body}</p>
         </section>)}
         <div className={styles.contact}>
-          <h2>Questions about this page?</h2>
+          <h2><TextReveal as="span" text="Questions about this page?" effect="mask" split="words" /></h2>
           <Link href="/contact/form?type=general">Talk to our team <span aria-hidden="true">›</span></Link>
           <Link href={kind === "terms" ? "/privacy-policy" : "/terms-and-conditions"}>
             {kind === "terms" ? "Read our Privacy Policy" : "Read our Terms & Conditions"}<span aria-hidden="true">›</span>

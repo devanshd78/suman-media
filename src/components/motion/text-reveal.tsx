@@ -4,12 +4,14 @@ import { useTextTranslation } from "@/components/localization/localized-content"
 import { graphemes } from "@/i18n/translate";
 import {
   Fragment,
-  createElement,
   isValidElement,
+  useEffect,
   useMemo,
   useRef,
+  useState,
   type CSSProperties,
   type ReactNode,
+  type RefObject,
 } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 
@@ -121,7 +123,7 @@ function shownState(effect: TextRevealEffect) {
 }
 
 export function TextReveal({
-  amount = 0.2,
+  amount = 0.05,
   as = "p",
   children,
   className,
@@ -139,9 +141,37 @@ export function TextReveal({
   const t = useTextTranslation();
   const rawText = text ?? (children ? getTextContent(children) : "");
   const translatedText = t(rawText);
-  const textRef = useRef<HTMLSpanElement | null>(null);
-  const isInView = useInView(textRef, { amount, once });
+  const outerRef = useRef<HTMLElement | null>(null);
+  const isInView = useInView(outerRef, {
+    amount: Math.min(amount, 0.08),
+    once,
+  });
+  const [fallbackRevealed, setFallbackRevealed] = useState(false);
   const reduceMotion = useReducedMotion() ?? false;
+  const visible = reduceMotion || isInView || fallbackRevealed;
+
+  useEffect(() => {
+    if (visible || reduceMotion) return;
+    const node = outerRef.current;
+    if (!node) return;
+
+    const checkPosition = () => {
+      const rect = node.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top < window.innerHeight * 0.98) {
+        setFallbackRevealed(true);
+      }
+    };
+
+    const frame = window.requestAnimationFrame(checkPosition);
+    window.addEventListener("scroll", checkPosition, { passive: true });
+    window.addEventListener("resize", checkPosition, { passive: true });
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", checkPosition);
+      window.removeEventListener("resize", checkPosition);
+    };
+  }, [visible, reduceMotion]);
+
   const lines = useMemo(
     () => buildTextLines(translatedText, split),
     [split, translatedText],
@@ -166,7 +196,7 @@ export function TextReveal({
       <motion.span
         className="inline-block"
         initial={reduceMotion ? false : hidden}
-        animate={reduceMotion || isInView ? shown : hidden}
+        animate={visible ? shown : hidden}
         transition={{
           delay: delay + piece.index * stagger,
           duration,
@@ -179,7 +209,7 @@ export function TextReveal({
   );
 
   const content = (
-    <span ref={textRef} aria-hidden="true">
+    <span aria-hidden="true">
       {lines.map((words, lineIndex) => (
         <span
           key={`${lineIndex}-${words.length}`}
@@ -198,15 +228,25 @@ export function TextReveal({
     </span>
   );
 
-  return createElement(
-    as,
-    {
-      "aria-label": rawText,
-      "data-text-reveal": true,
-      className,
-      id,
-      style,
-    },
-    content,
+  const resolvedClassName =
+    as === "span"
+      ? className
+        ? `inline-block ${className}`
+        : "inline-block"
+      : className;
+
+  const Tag = as;
+
+  return (
+    <Tag
+      ref={outerRef as RefObject<never>}
+      aria-label={translatedText}
+      data-text-reveal
+      className={resolvedClassName}
+      id={id}
+      style={style}
+    >
+      {content}
+    </Tag>
   );
 }

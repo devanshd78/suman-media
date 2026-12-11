@@ -126,6 +126,8 @@ export type Post = {
   slug?: Slug;
   excerpt?: string;
   featuredImage?: MediaImage;
+  imageCredit?: string;
+  readingTimeMinutes?: number;
   body?: PortableText;
   publishedAt?: string;
   featured?: boolean;
@@ -300,6 +302,77 @@ export type Service = {
   seo?: Seo;
 };
 
+export type PostReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "post";
+};
+
+export type MarketingPage = {
+  _id: string;
+  _type: "marketingPage";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title?: string;
+  routePath?:
+    | "/about"
+    | "/partners"
+    | "/products/ott-digital-platforms-streaming"
+    | "/products/content-monetization"
+    | "/products/ai-emerging-technology"
+    | "/products/fast-channel"
+    | "/products/content-music-library"
+    | "/products/publications-knowledge-platforms"
+    | "/products/intellectual-property-development"
+    | "/services/media-content-syndication"
+    | "/services/music-audio-experiences"
+    | "/services/live-experiences-events"
+    | "/services/digital-media-networks"
+    | "/services/talent-creator-ecosystem"
+    | "/services/brand-solutions-advertising"
+    | "/services/digital-marketing-communication"
+    | "/solutions/government-institutional"
+    | "/solutions/capital-markets-investor-communications"
+    | "/solutions/international-business-partnerships"
+    | "/solutions/content-acquisition-distribution"
+    | "/privacy-policy"
+    | "/terms-and-conditions";
+  eyebrow?: string;
+  heroHeading?: string;
+  heroDescription?: string;
+  heroPrimaryCta?: Cta;
+  heroSecondaryCta?: Cta;
+  heroImage?: MediaImage;
+  heroVideoUrl?: string;
+  newsSection?: {
+    eyebrow?: string;
+    heading?: string;
+    cta?: Cta;
+    featuredArticles?: Array<
+      {
+        _key: string;
+      } & PostReference
+    >;
+  };
+  preFooterCta?: {
+    eyebrow?: string;
+    heading?: string;
+    description?: string;
+    image?: MediaImage;
+    cta?: Cta;
+  };
+  seo?: Seo;
+};
+
+export type Cta = {
+  _type: "cta";
+  label?: string;
+  href?: string;
+  style?: "primary" | "secondary" | "text";
+};
+
 export type ContactPage = {
   _id: string;
   _type: "contactPage";
@@ -368,13 +441,6 @@ export type SanityFileAssetReference = {
   _type: "reference";
   _weak?: boolean;
   [internalGroqTypeReferenceTo]?: "sanity.fileAsset";
-};
-
-export type PostReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "post";
 };
 
 export type HomePage = {
@@ -451,6 +517,28 @@ export type HomePage = {
     eventImage?: MediaImage;
     eventBadge?: MediaImage;
     eventCta?: Cta;
+  };
+  cannesSection?: {
+    heading?: string;
+    description?: string;
+    cta?: Cta;
+    media?: Array<{
+      mediaType?: "image" | "video";
+      image?: MediaImage;
+      video?: {
+        asset?: SanityFileAssetReference;
+        media?: unknown;
+        _type: "file";
+      };
+      videoLabel?: string;
+      poster?: MediaImage;
+      caption?: string;
+      objectPosition?: string;
+      objectFit?: "cover" | "contain";
+      enabled?: boolean;
+      _type: "cannesMediaItem";
+      _key: string;
+    }>;
   };
   stats?: Array<{
     value?: number;
@@ -545,13 +633,6 @@ export type HomePage = {
   seo?: Seo;
 };
 
-export type Cta = {
-  _type: "cta";
-  label?: string;
-  href?: string;
-  style?: "primary" | "secondary" | "text";
-};
-
 export type SiteSettings = {
   _id: string;
   _type: "siteSettings";
@@ -612,6 +693,17 @@ export type SanityImageHotspot = {
   y?: number;
   height?: number;
   width?: number;
+};
+
+export type SiteTranslation = {
+  _id: string;
+  _type: "siteTranslation";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  context?: string;
+  english?: string;
+  marathi?: string;
 };
 
 export type SanityImagePaletteSwatch = {
@@ -731,16 +823,18 @@ export type AllSanitySchemaTypes =
   | Industry
   | Company
   | Service
+  | PostReference
+  | MarketingPage
+  | Cta
   | ContactPage
   | CareersPage
   | SanityFileAssetReference
-  | PostReference
   | HomePage
-  | Cta
   | SiteSettings
   | SeoImage
   | SanityImageCrop
   | SanityImageHotspot
+  | SiteTranslation
   | SanityImagePaletteSwatch
   | SanityImagePalette
   | SanityImageDimensions
@@ -752,7 +846,7 @@ export type AllSanitySchemaTypes =
 
 // Source: src/sanity/queries/content.ts
 // Variable: HOME_PAGE_QUERY
-// Query: *[    _type == "homePage" &&    _id == "homePage"  ][0]{    _id,    _updatedAt,    "hero": {      "videoUrl":        heroVideo.asset->url,      "eyebrow":        heroEyebrow,      "heading":        heroHeading,      "description":        heroDescription,      "learnMoreCta":        heroLearnMoreCta{          label,          href,          style        },      "joinNowCta":        heroJoinNowCta{          label,          href,          style        }    },    aboutEyebrow,    aboutHeading,    aboutDescription,    aboutCta{      label,      href,      style    },    servicesEyebrow,    servicesHeading,    industriesEyebrow,    industriesHeading,    industriesDescription,    industriesCta{      label,      href,      style    },    insightsEyebrow,    insightsHeading,    insightsCta{      label,      href,      style    },    stats[0...4]{      _key,      value,      prefix,      suffix,      label    },    "featuredServices":      select(        count(          coalesce(            featuredServices,            []          )        ) > 0          => featuredServices[]->{            _id,            title,            "slug":              slug.current,            shortDescription,            "imageUrl":              featuredImage.asset->url,            "imageAlt":              featuredImage.alt          },        *[          _type == "service" &&          coalesce(featured, false) == true &&          defined(featuredImage.asset)        ]          | order(title asc)          [0...8]{            _id,            title,            "slug":              slug.current,            shortDescription,            "imageUrl":              featuredImage.asset->url,            "imageAlt":              featuredImage.alt          }      ),    "featuredInsights":      select(        count(          coalesce(            featuredInsights,            []          )        ) > 0          => featuredInsights[]->{            _id,            title,            "slug":              slug.current,            excerpt,            "imageUrl":              featuredImage.asset->url,            "imageAlt":              featuredImage.alt,            publishedAt          },        *[          _type == "post" &&          coalesce(featured, false) == true &&          defined(slug.current) &&          defined(publishedAt) &&          defined(featuredImage.asset)        ]          | order(publishedAt desc)          [0...6]{            _id,            title,            "slug":              slug.current,            excerpt,            "imageUrl":              featuredImage.asset->url,            "imageAlt":              featuredImage.alt,            publishedAt          }      ),    "achievement": {      "eyebrow":        achievementEyebrow,      "heading":        achievementHeading,      "description":        achievementDescription,      "departmentEmblemUrl":        achievementDepartmentEmblem.asset->url,      "departmentEmblemAlt":        select(          achievementDepartmentEmblem.decorative == true            => "",          achievementDepartmentEmblem.alt        ),      "governmentSealUrl":        achievementGovernmentSeal.asset->url,      "governmentSealAlt":        select(          achievementGovernmentSeal.decorative == true            => "",          achievementGovernmentSeal.alt        ),      "bottomArtworkUrl":        achievementBottomArtwork.asset->url,      "bottomArtworkAlt":        select(          achievementBottomArtwork.decorative == true            => "",          achievementBottomArtwork.alt        ),      "cta": {        "label":          achievementCta.label,        "href":          achievementCta.href,        "style":          achievementCta.style      }    },    "partnerSection":      partnerSection{        heading,        description,        cta{          label,          href,          style        },        benefits[0...5]{          _key,          title,          href        },        eventHeading,        "eventImageUrl":          eventImage.asset->url,        "eventImageAlt":          select(            eventImage.decorative == true              => "",            eventImage.alt          ),        "eventBadgeUrl":          eventBadge.asset->url,        "eventBadgeAlt":          select(            eventBadge.decorative == true              => "",            eventBadge.alt          ),        eventCta{          label,          href,          style        }      },    "testimonialSection":      testimonialSection{        quote,        personName,        personRole,        companyName,        "companyLogoUrl":          companyLogo.asset->url,        "companyLogoAlt":          select(            companyLogo.decorative == true              => "",            companyLogo.alt          ),        "partnerLogos":          partnerLogos[0...5]{            _key,            label,            "imageUrl":              image.asset->url,            "imageAlt":              select(                image.decorative == true                  => "",                image.alt              )          }      },    "storyBanner":      storyBanner{        eyebrow,        heading,        "imageUrl":          image.asset->url,        "imageAlt":          select(            image.decorative == true              => "",            image.alt          ),        "badgeUrl":          badge.asset->url,        "badgeAlt":          select(            badge.decorative == true              => "",            badge.alt          ),        cta{          label,          href,          style        }      },    "mediaCoverage":      mediaCoverage{        eyebrow,        heading,        "items":          items[0...12]{            _key,            title,            href,            "imageUrl":              image.asset->url,            "imageAlt":              select(                image.decorative == true                  => "",                image.alt              )          }      },    "founderLetter":      founderLetter{        eyebrow,        heading,        body,        founderName,        founderRole,        "imageUrl":          image.asset->url,        "imageAlt":          select(            image.decorative == true              => "",            image.alt          ),        "signatureUrl":          signature.asset->url,        "signatureAlt":          select(            signature.decorative == true              => "",            signature.alt          )      },    "faqSection":      faqSection{        eyebrow,        heading,        contactText,        contactEmail,        items[]{          _key,          question,          answer        }      },    "careersCta":      careersCta{        eyebrow,        heading,        description,        "imageUrl":          image.asset->url,        "imageAlt":          select(            image.decorative == true              => "",            image.alt          ),        cta{          label,          href,          style        }      }  }
+// Query: *[    _type == "homePage" &&    _id == "homePage"  ][0]{    _id,    _updatedAt,    "hero": {      "videoUrl":        heroVideo.asset->url,      "eyebrow":        heroEyebrow,      "heading":        heroHeading,      "description":        heroDescription,      "learnMoreCta":        heroLearnMoreCta{          label,          href,          style        },      "joinNowCta":        heroJoinNowCta{          label,          href,          style        }    },    aboutEyebrow,    aboutHeading,    aboutDescription,    aboutCta{      label,      href,      style    },    servicesEyebrow,    servicesHeading,    industriesEyebrow,    industriesHeading,    industriesDescription,    industriesCta{      label,      href,      style    },    "newsBlogsEyebrow": insightsEyebrow,    "newsBlogsHeading": insightsHeading,    "newsBlogsCta": insightsCta{      label,      href,      style    },    stats[0...4]{      _key,      value,      prefix,      suffix,      label    },    "featuredServices":      select(        count(          coalesce(            featuredServices,            []          )        ) > 0          => featuredServices[]->{            _id,            title,            "slug":              slug.current,            shortDescription,            "imageUrl":              featuredImage.asset->url,            "imageAlt":              featuredImage.alt          },        *[          _type == "service" &&          coalesce(featured, false) == true &&          defined(featuredImage.asset)        ]          | order(title asc)          [0...8]{            _id,            title,            "slug":              slug.current,            shortDescription,            "imageUrl":              featuredImage.asset->url,            "imageAlt":              featuredImage.alt          }      ),    "featuredNewsBlogs":      select(        count(          coalesce(            featuredInsights,            []          )        ) > 0          => featuredInsights[]->{            _id,            title,            "slug":              slug.current,            excerpt,            "imageUrl":              featuredImage.asset->url,            "imageAlt":              featuredImage.alt,            "imageHotspotX":              featuredImage.hotspot.x,            "imageHotspotY":              featuredImage.hotspot.y,            publishedAt          },        *[          _type == "post" &&          coalesce(featured, false) == true &&          defined(slug.current) &&          defined(publishedAt) &&          defined(featuredImage.asset)        ]          | order(publishedAt desc)          [0...6]{            _id,            title,            "slug":              slug.current,            excerpt,            "imageUrl":              featuredImage.asset->url,            "imageAlt":              featuredImage.alt,            "imageHotspotX":              featuredImage.hotspot.x,            "imageHotspotY":              featuredImage.hotspot.y,            publishedAt          }      ),    "achievement": {      "eyebrow":        achievementEyebrow,      "heading":        achievementHeading,      "description":        achievementDescription,      "departmentEmblemUrl":        achievementDepartmentEmblem.asset->url,      "departmentEmblemAlt":        select(          achievementDepartmentEmblem.decorative == true            => "",          achievementDepartmentEmblem.alt        ),      "governmentSealUrl":        achievementGovernmentSeal.asset->url,      "governmentSealAlt":        select(          achievementGovernmentSeal.decorative == true            => "",          achievementGovernmentSeal.alt        ),      "bottomArtworkUrl":        achievementBottomArtwork.asset->url,      "bottomArtworkAlt":        select(          achievementBottomArtwork.decorative == true            => "",          achievementBottomArtwork.alt        ),      "cta": {        "label":          achievementCta.label,        "href":          achievementCta.href,        "style":          achievementCta.style      }    },    "partnerSection":      partnerSection{        heading,        description,        cta{          label,          href,          style        },        benefits[0...5]{          _key,          title,          href        },        eventHeading,        "eventImageUrl":          eventImage.asset->url,        "eventImageAlt":          select(            eventImage.decorative == true              => "",            eventImage.alt          ),        "eventBadgeUrl":          eventBadge.asset->url,        "eventBadgeAlt":          select(            eventBadge.decorative == true              => "",            eventBadge.alt          ),        eventCta{          label,          href,          style        }      },    "cannesSection": {      "heading":        coalesce(          cannesSection.heading,          partnerSection.eventHeading        ),      "description":        cannesSection.description,      "cta":        select(          defined(cannesSection.cta.label) &&          defined(cannesSection.cta.href)            => cannesSection.cta{              label,              href,              style            },          partnerSection.eventCta{            label,            href,            style          }        ),      "media":        cannesSection.media[          coalesce(enabled, true) == true        ]{          _key,          "mediaType": coalesce(mediaType, "image"),          caption,          objectPosition,          objectFit,          "imageHotspotX": image.hotspot.x,          "imageHotspotY": image.hotspot.y,          "imageUrl":            image.asset->url,          "imageAlt":            select(              image.decorative == true                => "",              image.alt            ),          "videoUrl":            video.asset->url,          videoLabel,          "posterUrl":            poster.asset->url,          "posterAlt":            select(              poster.decorative == true                => "",              poster.alt            )        }    },    "testimonialSection":      testimonialSection{        quote,        personName,        personRole,        companyName,        "companyLogoUrl":          companyLogo.asset->url,        "companyLogoAlt":          select(            companyLogo.decorative == true              => "",            companyLogo.alt          ),        "partnerLogos":          partnerLogos[0...5]{            _key,            label,            "imageUrl":              image.asset->url,            "imageAlt":              select(                image.decorative == true                  => "",                image.alt              )          }      },    "storyBanner":      storyBanner{        eyebrow,        heading,        "imageUrl":          image.asset->url,        "imageAlt":          select(            image.decorative == true              => "",            image.alt          ),        "badgeUrl":          badge.asset->url,        "badgeAlt":          select(            badge.decorative == true              => "",            badge.alt          ),        cta{          label,          href,          style        }      },    "mediaCoverage":      mediaCoverage{        eyebrow,        heading,        "items":          items[0...12]{            _key,            title,            href,            "imageUrl":              image.asset->url,            "imageAlt":              select(                image.decorative == true                  => "",                image.alt              )          }      },    "founderLetter":      founderLetter{        eyebrow,        heading,        body,        founderName,        founderRole,        "imageUrl":          image.asset->url,        "imageAlt":          select(            image.decorative == true              => "",            image.alt          ),        "signatureUrl":          signature.asset->url,        "signatureAlt":          select(            signature.decorative == true              => "",            signature.alt          )      },    "faqSection":      faqSection{        eyebrow,        heading,        contactText,        contactEmail,        items[]{          _key,          question,          answer        }      },    "careersCta":      careersCta{        eyebrow,        heading,        description,        "imageUrl":          image.asset->url,        "imageAlt":          select(            image.decorative == true              => "",            image.alt          ),        cta{          label,          href,          style        }      }  }
 export type HOME_PAGE_QUERY_RESULT = {
   _id: "homePage";
   _updatedAt: string;
@@ -790,9 +884,9 @@ export type HOME_PAGE_QUERY_RESULT = {
     href: string | null;
     style: "primary" | "secondary" | "text" | null;
   } | null;
-  insightsEyebrow: string | null;
-  insightsHeading: string | null;
-  insightsCta: {
+  newsBlogsEyebrow: string | null;
+  newsBlogsHeading: string | null;
+  newsBlogsCta: {
     label: string | null;
     href: string | null;
     style: "primary" | "secondary" | "text" | null;
@@ -812,13 +906,15 @@ export type HOME_PAGE_QUERY_RESULT = {
     imageUrl: string | null;
     imageAlt: string | null;
   }> | null;
-  featuredInsights: Array<{
+  featuredNewsBlogs: Array<{
     _id: string;
     title: string | null;
     slug: string | null;
     excerpt: string | null;
     imageUrl: string | null;
     imageAlt: string | null;
+    imageHotspotX: number | null;
+    imageHotspotY: number | null;
     publishedAt: string | null;
   }> | null;
   achievement: {
@@ -861,6 +957,30 @@ export type HOME_PAGE_QUERY_RESULT = {
       style: "primary" | "secondary" | "text" | null;
     } | null;
   } | null;
+  cannesSection: {
+    heading: string | null;
+    description: string | null;
+    cta: {
+      label: string | null;
+      href: string | null;
+      style: "primary" | "secondary" | "text" | null;
+    } | null;
+    media: Array<{
+      _key: string;
+      mediaType: "image" | "video";
+      caption: string | null;
+      objectPosition: string | null;
+      objectFit: "contain" | "cover" | null;
+      imageHotspotX: number | null;
+      imageHotspotY: number | null;
+      imageUrl: string | null;
+      imageAlt: string | "" | null;
+      videoUrl: string | null;
+      videoLabel: string | null;
+      posterUrl: string | null;
+      posterAlt: string | "" | null;
+    }> | null;
+  };
   testimonialSection: {
     quote: string | null;
     personName: string | null;
@@ -1150,7 +1270,7 @@ export type PROJECTS_LIST_QUERY_RESULT = Array<{
 
 // Source: src/sanity/queries/content.ts
 // Variable: HOME_FEATURED_INSIGHTS_QUERY
-// Query: *[    _type == "homePage" &&    _id == "homePage"  ][0].featuredInsights[]->{    _id,    title,    "slug":      slug.current,    excerpt,    "imageUrl":      featuredImage.asset->url,    "imageAlt":      featuredImage.alt,    publishedAt,    "authorName":      author->name,    "category":      categories[0]->title  }
+// Query: *[    _type == "homePage" &&    _id == "homePage"  ][0].featuredInsights[]->{    _id,    title,    "slug":      slug.current,    excerpt,    "imageUrl":      featuredImage.asset->url,    "imageAlt":      featuredImage.alt,    "imageHotspotX":      featuredImage.hotspot.x,    "imageHotspotY":      featuredImage.hotspot.y,    publishedAt,    "authorName":      author->name,    "category":      categories[0]->title  }
 export type HOME_FEATURED_INSIGHTS_QUERY_RESULT = Array<{
   _id: string;
   title: string | null;
@@ -1158,6 +1278,8 @@ export type HOME_FEATURED_INSIGHTS_QUERY_RESULT = Array<{
   excerpt: string | null;
   imageUrl: string | null;
   imageAlt: string | null;
+  imageHotspotX: number | null;
+  imageHotspotY: number | null;
   publishedAt: string | null;
   authorName: string | null;
   category: string | null;
@@ -1165,7 +1287,7 @@ export type HOME_FEATURED_INSIGHTS_QUERY_RESULT = Array<{
 
 // Source: src/sanity/queries/content.ts
 // Variable: INSIGHTS_LIST_QUERY
-// Query: *[    _type == "post" &&    defined(slug.current) &&    defined(publishedAt)  ]    | order(publishedAt desc)    [0...3]{      _id,      title,      "slug":        slug.current,      excerpt,      "imageUrl":        featuredImage.asset->url,      "imageAlt":        featuredImage.alt,      publishedAt,      "authorName":        author->name,      "category":        categories[0]->title    }
+// Query: *[    _type == "post" &&    defined(slug.current) &&    defined(publishedAt)  ]    | order(publishedAt desc)    [0...6]{      _id,      title,      "slug":        slug.current,      excerpt,      "imageUrl":        featuredImage.asset->url,      "imageAlt":        featuredImage.alt,      "imageHotspotX":        featuredImage.hotspot.x,      "imageHotspotY":        featuredImage.hotspot.y,      publishedAt,      "authorName":        author->name,      "category":        categories[0]->title    }
 export type INSIGHTS_LIST_QUERY_RESULT = Array<{
   _id: string;
   title: string | null;
@@ -1173,6 +1295,8 @@ export type INSIGHTS_LIST_QUERY_RESULT = Array<{
   excerpt: string | null;
   imageUrl: string | null;
   imageAlt: string | null;
+  imageHotspotX: number | null;
+  imageHotspotY: number | null;
   publishedAt: string | null;
   authorName: string | null;
   category: string | null;
@@ -1180,7 +1304,7 @@ export type INSIGHTS_LIST_QUERY_RESULT = Array<{
 
 // Source: src/sanity/queries/content.ts
 // Variable: SERVICE_BY_SLUG_QUERY
-// Query: *[    _type == "service" &&    slug.current == $slug  ][0]{    _id,    _type,    _updatedAt,    title,    "slug":      slug.current,    "description":      coalesce(        shortDescription,        description      ),    "seo": {      "title":        seo.metaTitle,      "description":        seo.metaDescription,      "canonicalUrl":        seo.canonicalUrl,      "noIndex":        coalesce(          seo.noIndex,          false        ),      "socialImageUrl":        seo.socialImage.asset->url,      "socialImageAlt":        seo.socialImage.alt    }  }
+// Query: *[    _type == "service" &&    slug.current == $slug  ][0]{    _id,    _type,    _updatedAt,    title,    "slug":      slug.current,    "description":      coalesce(        shortDescription,        description      ),    "imageUrl":      featuredImage.asset->url,    "imageAlt":      featuredImage.alt,    "seo": {      "title":        seo.metaTitle,      "description":        seo.metaDescription,      "canonicalUrl":        seo.canonicalUrl,      "noIndex":        coalesce(          seo.noIndex,          false        ),      "socialImageUrl":        seo.socialImage.asset->url,      "socialImageAlt":        seo.socialImage.alt    }  }
 export type SERVICE_BY_SLUG_QUERY_RESULT = {
   _id: string;
   _type: "service";
@@ -1188,6 +1312,8 @@ export type SERVICE_BY_SLUG_QUERY_RESULT = {
   title: string | null;
   slug: string | null;
   description: string | null;
+  imageUrl: string | null;
+  imageAlt: string | null;
   seo: {
     title: string | null;
     description: string | null;
@@ -1260,11 +1386,327 @@ export type SITEMAP_DOCUMENTS_QUERY_RESULT = Array<
     }
 >;
 
+// Source: src/sanity/queries/content.ts
+// Variable: MARKETING_PAGE_BY_PATH_QUERY
+// Query: *[    _type == "marketingPage" &&    routePath == $routePath  ][0]{    _id,    _type,    _updatedAt,    title,    routePath,    eyebrow,    heroHeading,    heroDescription,    heroPrimaryCta{      label,      href,      style    },    heroSecondaryCta{      label,      href,      style    },    "heroImageUrl":      heroImage.asset->url,    "heroImageAlt":      select(        heroImage.decorative == true => "",        heroImage.alt      ),    heroVideoUrl,    "newsSection": newsSection{      eyebrow,      heading,      cta{        label,        href,        style      },      "featuredArticles": featuredArticles[]->{        _id,        title,        "slug": slug.current,        excerpt,        "imageUrl": featuredImage.asset->url,        "imageAlt": featuredImage.alt,        "imageHotspotX": featuredImage.hotspot.x,        "imageHotspotY": featuredImage.hotspot.y,        publishedAt,        "authorName": author->name,        "category": categories[0]->title      }    },    "preFooterCta": preFooterCta{      eyebrow,      heading,      description,      "imageUrl": image.asset->url,      "imageAlt": select(        image.decorative == true => "",        image.alt      ),      cta{        label,        href,        style      }    },    "seo": {      "title": seo.metaTitle,      "description": seo.metaDescription,      "canonicalUrl": seo.canonicalUrl,      "noIndex": coalesce(seo.noIndex, false),      "socialImageUrl": seo.socialImage.asset->url,      "socialImageAlt": seo.socialImage.alt    }  }
+export type MARKETING_PAGE_BY_PATH_QUERY_RESULT = {
+  _id: string;
+  _type: "marketingPage";
+  _updatedAt: string;
+  title: string | null;
+  routePath:
+    | "/about"
+    | "/partners"
+    | "/privacy-policy"
+    | "/products/ai-emerging-technology"
+    | "/products/content-monetization"
+    | "/products/content-music-library"
+    | "/products/fast-channel"
+    | "/products/intellectual-property-development"
+    | "/products/ott-digital-platforms-streaming"
+    | "/products/publications-knowledge-platforms"
+    | "/services/brand-solutions-advertising"
+    | "/services/digital-marketing-communication"
+    | "/services/digital-media-networks"
+    | "/services/live-experiences-events"
+    | "/services/media-content-syndication"
+    | "/services/music-audio-experiences"
+    | "/services/talent-creator-ecosystem"
+    | "/solutions/capital-markets-investor-communications"
+    | "/solutions/content-acquisition-distribution"
+    | "/solutions/government-institutional"
+    | "/solutions/international-business-partnerships"
+    | "/terms-and-conditions"
+    | null;
+  eyebrow: string | null;
+  heroHeading: string | null;
+  heroDescription: string | null;
+  heroPrimaryCta: {
+    label: string | null;
+    href: string | null;
+    style: "primary" | "secondary" | "text" | null;
+  } | null;
+  heroSecondaryCta: {
+    label: string | null;
+    href: string | null;
+    style: "primary" | "secondary" | "text" | null;
+  } | null;
+  heroImageUrl: string | null;
+  heroImageAlt: string | "" | null;
+  heroVideoUrl: string | null;
+  newsSection: {
+    eyebrow: string | null;
+    heading: string | null;
+    cta: {
+      label: string | null;
+      href: string | null;
+      style: "primary" | "secondary" | "text" | null;
+    } | null;
+    featuredArticles: Array<{
+      _id: string;
+      title: string | null;
+      slug: string | null;
+      excerpt: string | null;
+      imageUrl: string | null;
+      imageAlt: string | null;
+      imageHotspotX: number | null;
+      imageHotspotY: number | null;
+      publishedAt: string | null;
+      authorName: string | null;
+      category: string | null;
+    }> | null;
+  } | null;
+  preFooterCta: {
+    eyebrow: string | null;
+    heading: string | null;
+    description: string | null;
+    imageUrl: string | null;
+    imageAlt: string | "" | null;
+    cta: {
+      label: string | null;
+      href: string | null;
+      style: "primary" | "secondary" | "text" | null;
+    } | null;
+  } | null;
+  seo: {
+    title: string | null;
+    description: string | null;
+    canonicalUrl: string | null;
+    noIndex: boolean | false;
+    socialImageUrl: string | null;
+    socialImageAlt: string | null;
+  };
+} | null;
+
+// Source: src/sanity/queries/content.ts
+// Variable: MARKETING_PAGE_METADATA_QUERY
+// Query: *[    _type == "marketingPage" &&    routePath == $routePath  ][0]{    _id,    _type,    _updatedAt,    title,    routePath,    "description": heroDescription,    "heroImageUrl": heroImage.asset->url,    "heroImageAlt": heroImage.alt,    "seo": {      "title": seo.metaTitle,      "description": seo.metaDescription,      "canonicalUrl": seo.canonicalUrl,      "noIndex": coalesce(seo.noIndex, false),      "socialImageUrl": seo.socialImage.asset->url,      "socialImageAlt": seo.socialImage.alt    }  }
+export type MARKETING_PAGE_METADATA_QUERY_RESULT = {
+  _id: string;
+  _type: "marketingPage";
+  _updatedAt: string;
+  title: string | null;
+  routePath:
+    | "/about"
+    | "/partners"
+    | "/privacy-policy"
+    | "/products/ai-emerging-technology"
+    | "/products/content-monetization"
+    | "/products/content-music-library"
+    | "/products/fast-channel"
+    | "/products/intellectual-property-development"
+    | "/products/ott-digital-platforms-streaming"
+    | "/products/publications-knowledge-platforms"
+    | "/services/brand-solutions-advertising"
+    | "/services/digital-marketing-communication"
+    | "/services/digital-media-networks"
+    | "/services/live-experiences-events"
+    | "/services/media-content-syndication"
+    | "/services/music-audio-experiences"
+    | "/services/talent-creator-ecosystem"
+    | "/solutions/capital-markets-investor-communications"
+    | "/solutions/content-acquisition-distribution"
+    | "/solutions/government-institutional"
+    | "/solutions/international-business-partnerships"
+    | "/terms-and-conditions"
+    | null;
+  description: string | null;
+  heroImageUrl: string | null;
+  heroImageAlt: string | null;
+  seo: {
+    title: string | null;
+    description: string | null;
+    canonicalUrl: string | null;
+    noIndex: boolean | false;
+    socialImageUrl: string | null;
+    socialImageAlt: string | null;
+  };
+} | null;
+
+// Source: src/sanity/queries/content.ts
+// Variable: SITEMAP_MARKETING_PAGES_QUERY
+// Query: *[    _type == "marketingPage" &&    defined(routePath)  ]{    routePath,    _updatedAt,    "noIndex": coalesce(seo.noIndex, false)  }
+export type SITEMAP_MARKETING_PAGES_QUERY_RESULT = Array<{
+  routePath:
+    | "/about"
+    | "/partners"
+    | "/privacy-policy"
+    | "/products/ai-emerging-technology"
+    | "/products/content-monetization"
+    | "/products/content-music-library"
+    | "/products/fast-channel"
+    | "/products/intellectual-property-development"
+    | "/products/ott-digital-platforms-streaming"
+    | "/products/publications-knowledge-platforms"
+    | "/services/brand-solutions-advertising"
+    | "/services/digital-marketing-communication"
+    | "/services/digital-media-networks"
+    | "/services/live-experiences-events"
+    | "/services/media-content-syndication"
+    | "/services/music-audio-experiences"
+    | "/services/talent-creator-ecosystem"
+    | "/solutions/capital-markets-investor-communications"
+    | "/solutions/content-acquisition-distribution"
+    | "/solutions/government-institutional"
+    | "/solutions/international-business-partnerships"
+    | "/terms-and-conditions";
+  _updatedAt: string;
+  noIndex: boolean | false;
+}>;
+
+// Source: src/sanity/queries/news-and-blogs.ts
+// Variable: NEWS_BLOGS_LIST_QUERY
+// Query: *[    _type == "post" &&    defined(slug.current) &&    defined(publishedAt) &&    defined(featuredImage.asset)  ]  | order(coalesce(featured, false) desc, publishedAt desc)  [0...60]{      _id,  title,  "slug": slug.current,  excerpt,  "imageUrl": featuredImage.asset->url,  "imageAlt": select(featuredImage.decorative == true => "", featuredImage.alt),  "imageHotspotX": featuredImage.hotspot.x,  "imageHotspotY": featuredImage.hotspot.y,  publishedAt,  featured,  "authorName": author->name,  "categories": categories[]->{    title,    "slug": slug.current  }  }
+export type NEWS_BLOGS_LIST_QUERY_RESULT = Array<{
+  _id: string;
+  title: string | null;
+  slug: string | null;
+  excerpt: string | null;
+  imageUrl: string | null;
+  imageAlt: string | "" | null;
+  imageHotspotX: number | null;
+  imageHotspotY: number | null;
+  publishedAt: string | null;
+  featured: boolean | null;
+  authorName: string | null;
+  categories: Array<{
+    title: string | null;
+    slug: string | null;
+  }> | null;
+}>;
+
+// Source: src/sanity/queries/news-and-blogs.ts
+// Variable: NEWS_BLOG_BY_SLUG_QUERY
+// Query: *[    _type == "post" &&    slug.current == $slug  ][0]{      _id,  title,  "slug": slug.current,  excerpt,  "imageUrl": featuredImage.asset->url,  "imageAlt": select(featuredImage.decorative == true => "", featuredImage.alt),  "imageHotspotX": featuredImage.hotspot.x,  "imageHotspotY": featuredImage.hotspot.y,  publishedAt,  featured,  "authorName": author->name,  "categories": categories[]->{    title,    "slug": slug.current  },    _type,    _updatedAt,    "imageCredit": coalesce(imageCredit, featuredImage.caption),    readingTimeMinutes,    "author": author->{      name,      role,      "imageUrl": image.asset->url,      "imageAlt": select(image.decorative == true => "", image.alt)    },    body[]{      ...,      _type == "mediaImage" => {        _key,        _type,        "imageUrl": asset->url,        "imageAlt": select(decorative == true => "", alt),        caption      }    },    "relatedPosts": *[      _type == "post" &&      _id != ^._id &&      defined(slug.current) &&      defined(publishedAt) &&      defined(featuredImage.asset) &&      count(categories[@._ref in ^.categories[]._ref]) > 0    ]    | order(publishedAt desc)    [0...3]{        _id,  title,  "slug": slug.current,  excerpt,  "imageUrl": featuredImage.asset->url,  "imageAlt": select(featuredImage.decorative == true => "", featuredImage.alt),  "imageHotspotX": featuredImage.hotspot.x,  "imageHotspotY": featuredImage.hotspot.y,  publishedAt,  featured,  "authorName": author->name,  "categories": categories[]->{    title,    "slug": slug.current  }    },    "previousPost": *[      _type == "post" &&      defined(slug.current) &&      publishedAt < ^.publishedAt    ]    | order(publishedAt desc)    [0]{ title, "slug": slug.current },    "nextPost": *[      _type == "post" &&      defined(slug.current) &&      publishedAt > ^.publishedAt    ]    | order(publishedAt asc)    [0]{ title, "slug": slug.current },    "seo": {      "title": seo.metaTitle,      "description": seo.metaDescription,      "canonicalUrl": seo.canonicalUrl,      "noIndex": coalesce(seo.noIndex, false),      "socialImageUrl": seo.socialImage.asset->url,      "socialImageAlt": seo.socialImage.alt    }  }
+export type NEWS_BLOG_BY_SLUG_QUERY_RESULT = {
+  _id: string;
+  title: string | null;
+  slug: string | null;
+  excerpt: string | null;
+  imageUrl: string | null;
+  imageAlt: string | "" | null;
+  imageHotspotX: number | null;
+  imageHotspotY: number | null;
+  publishedAt: string | null;
+  featured: boolean | null;
+  authorName: string | null;
+  categories: Array<{
+    title: string | null;
+    slug: string | null;
+  }> | null;
+  _type: "post";
+  _updatedAt: string;
+  imageCredit: string | null;
+  readingTimeMinutes: number | null;
+  author: {
+    name: string | null;
+    role: string | null;
+    imageUrl: string | null;
+    imageAlt: string | "" | null;
+  } | null;
+  body: Array<
+    | {
+        children?: Array<{
+          marks?: Array<string>;
+          text?: string;
+          _type: "span";
+          _key: string;
+        }>;
+        style?: "blockquote" | "h2" | "h3" | "h4" | "normal";
+        listItem?: "bullet" | "number";
+        markDefs?: Array<{
+          href?: string;
+          openInNewTab?: boolean;
+          _type: "link";
+          _key: string;
+        }>;
+        level?: number;
+        _type: "block";
+        _key: string;
+      }
+    | {
+        _key: string;
+        _type: "mediaImage";
+        asset?: SanityImageAssetReference;
+        media?: unknown;
+        hotspot?: SanityImageHotspot;
+        crop?: SanityImageCrop;
+        alt?: string;
+        caption: string | null;
+        decorative?: boolean;
+        imageUrl: string | null;
+        imageAlt: string | "" | null;
+      }
+  > | null;
+  relatedPosts: Array<{
+    _id: string;
+    title: string | null;
+    slug: string | null;
+    excerpt: string | null;
+    imageUrl: string | null;
+    imageAlt: string | "" | null;
+    imageHotspotX: number | null;
+    imageHotspotY: number | null;
+    publishedAt: string | null;
+    featured: boolean | null;
+    authorName: string | null;
+    categories: Array<{
+      title: string | null;
+      slug: string | null;
+    }> | null;
+  }>;
+  previousPost: {
+    title: string | null;
+    slug: string | null;
+  } | null;
+  nextPost: {
+    title: string | null;
+    slug: string | null;
+  } | null;
+  seo: {
+    title: string | null;
+    description: string | null;
+    canonicalUrl: string | null;
+    noIndex: boolean | false;
+    socialImageUrl: string | null;
+    socialImageAlt: string | null;
+  };
+} | null;
+
+// Source: src/sanity/queries/news-and-blogs.ts
+// Variable: NEWS_BLOGS_SHARED_QUERY
+// Query: *[_type == "homePage" && _id == "homePage"][0]{    "faqSection": faqSection{      eyebrow,      heading,      contactText,      contactEmail,      items[]{        _key,        question,        answer      }    },    "careersCta": careersCta{      eyebrow,      heading,      description,      "imageUrl": image.asset->url,      "imageAlt": select(image.decorative == true => "", image.alt),      cta{ label, href, style }    }  }
+export type NEWS_BLOGS_SHARED_QUERY_RESULT = {
+  faqSection: {
+    eyebrow: string | null;
+    heading: string | null;
+    contactText: string | null;
+    contactEmail: string | null;
+    items: Array<{
+      _key: string;
+      question: string | null;
+      answer: string | null;
+    }> | null;
+  } | null;
+  careersCta: {
+    eyebrow: string | null;
+    heading: string | null;
+    description: string | null;
+    imageUrl: string | null;
+    imageAlt: string | "" | null;
+    cta: {
+      label: string | null;
+      href: string | null;
+      style: "primary" | "secondary" | "text" | null;
+    } | null;
+  } | null;
+} | null;
+
 // Query TypeMap
 import "@sanity/client";
 declare module "@sanity/client" {
   interface SanityQueries {
-    '\n  *[\n    _type == "homePage" &&\n    _id == "homePage"\n  ][0]{\n    _id,\n    _updatedAt,\n\n    "hero": {\n      "videoUrl":\n        heroVideo.asset->url,\n\n      "eyebrow":\n        heroEyebrow,\n\n      "heading":\n        heroHeading,\n\n      "description":\n        heroDescription,\n\n      "learnMoreCta":\n        heroLearnMoreCta{\n          label,\n          href,\n          style\n        },\n\n      "joinNowCta":\n        heroJoinNowCta{\n          label,\n          href,\n          style\n        }\n    },\n\n    aboutEyebrow,\n    aboutHeading,\n    aboutDescription,\n\n    aboutCta{\n      label,\n      href,\n      style\n    },\n\n\n    servicesEyebrow,\n    servicesHeading,\n\n    industriesEyebrow,\n    industriesHeading,\n    industriesDescription,\n\n    industriesCta{\n      label,\n      href,\n      style\n    },\n\n    insightsEyebrow,\n    insightsHeading,\n\n    insightsCta{\n      label,\n      href,\n      style\n    },\n\n    stats[0...4]{\n      _key,\n      value,\n      prefix,\n      suffix,\n      label\n    },\n\n    "featuredServices":\n      select(\n        count(\n          coalesce(\n            featuredServices,\n            []\n          )\n        ) > 0\n          => featuredServices[]->{\n            _id,\n            title,\n\n            "slug":\n              slug.current,\n\n            shortDescription,\n\n            "imageUrl":\n              featuredImage.asset->url,\n\n            "imageAlt":\n              featuredImage.alt\n          },\n\n        *[\n          _type == "service" &&\n          coalesce(featured, false) == true &&\n          defined(featuredImage.asset)\n        ]\n          | order(title asc)\n          [0...8]{\n            _id,\n            title,\n\n            "slug":\n              slug.current,\n\n            shortDescription,\n\n            "imageUrl":\n              featuredImage.asset->url,\n\n            "imageAlt":\n              featuredImage.alt\n          }\n      ),\n\n    "featuredInsights":\n      select(\n        count(\n          coalesce(\n            featuredInsights,\n            []\n          )\n        ) > 0\n          => featuredInsights[]->{\n            _id,\n            title,\n\n            "slug":\n              slug.current,\n\n            excerpt,\n\n            "imageUrl":\n              featuredImage.asset->url,\n\n            "imageAlt":\n              featuredImage.alt,\n\n            publishedAt\n          },\n\n        *[\n          _type == "post" &&\n          coalesce(featured, false) == true &&\n          defined(slug.current) &&\n          defined(publishedAt) &&\n          defined(featuredImage.asset)\n        ]\n          | order(publishedAt desc)\n          [0...6]{\n            _id,\n            title,\n\n            "slug":\n              slug.current,\n\n            excerpt,\n\n            "imageUrl":\n              featuredImage.asset->url,\n\n            "imageAlt":\n              featuredImage.alt,\n\n            publishedAt\n          }\n      ),\n\n    "achievement": {\n      "eyebrow":\n        achievementEyebrow,\n\n      "heading":\n        achievementHeading,\n\n      "description":\n        achievementDescription,\n\n      "departmentEmblemUrl":\n        achievementDepartmentEmblem.asset->url,\n\n      "departmentEmblemAlt":\n        select(\n          achievementDepartmentEmblem.decorative == true\n            => "",\n          achievementDepartmentEmblem.alt\n        ),\n\n      "governmentSealUrl":\n        achievementGovernmentSeal.asset->url,\n\n      "governmentSealAlt":\n        select(\n          achievementGovernmentSeal.decorative == true\n            => "",\n          achievementGovernmentSeal.alt\n        ),\n\n      "bottomArtworkUrl":\n        achievementBottomArtwork.asset->url,\n\n      "bottomArtworkAlt":\n        select(\n          achievementBottomArtwork.decorative == true\n            => "",\n          achievementBottomArtwork.alt\n        ),\n\n      "cta": {\n        "label":\n          achievementCta.label,\n\n        "href":\n          achievementCta.href,\n\n        "style":\n          achievementCta.style\n      }\n    },\n\n    "partnerSection":\n      partnerSection{\n        heading,\n        description,\n\n        cta{\n          label,\n          href,\n          style\n        },\n\n        benefits[0...5]{\n          _key,\n          title,\n          href\n        },\n\n        eventHeading,\n\n        "eventImageUrl":\n          eventImage.asset->url,\n\n        "eventImageAlt":\n          select(\n            eventImage.decorative == true\n              => "",\n            eventImage.alt\n          ),\n\n        "eventBadgeUrl":\n          eventBadge.asset->url,\n\n        "eventBadgeAlt":\n          select(\n            eventBadge.decorative == true\n              => "",\n            eventBadge.alt\n          ),\n\n        eventCta{\n          label,\n          href,\n          style\n        }\n      },\n\n    "testimonialSection":\n      testimonialSection{\n        quote,\n        personName,\n        personRole,\n        companyName,\n\n        "companyLogoUrl":\n          companyLogo.asset->url,\n\n        "companyLogoAlt":\n          select(\n            companyLogo.decorative == true\n              => "",\n            companyLogo.alt\n          ),\n\n        "partnerLogos":\n          partnerLogos[0...5]{\n            _key,\n            label,\n\n            "imageUrl":\n              image.asset->url,\n\n            "imageAlt":\n              select(\n                image.decorative == true\n                  => "",\n                image.alt\n              )\n          }\n      },\n\n    "storyBanner":\n      storyBanner{\n        eyebrow,\n        heading,\n\n        "imageUrl":\n          image.asset->url,\n\n        "imageAlt":\n          select(\n            image.decorative == true\n              => "",\n            image.alt\n          ),\n\n        "badgeUrl":\n          badge.asset->url,\n\n        "badgeAlt":\n          select(\n            badge.decorative == true\n              => "",\n            badge.alt\n          ),\n\n        cta{\n          label,\n          href,\n          style\n        }\n      },\n\n    "mediaCoverage":\n      mediaCoverage{\n        eyebrow,\n        heading,\n\n        "items":\n          items[0...12]{\n            _key,\n            title,\n            href,\n\n            "imageUrl":\n              image.asset->url,\n\n            "imageAlt":\n              select(\n                image.decorative == true\n                  => "",\n                image.alt\n              )\n          }\n      },\n\n    "founderLetter":\n      founderLetter{\n        eyebrow,\n        heading,\n        body,\n        founderName,\n        founderRole,\n\n        "imageUrl":\n          image.asset->url,\n\n        "imageAlt":\n          select(\n            image.decorative == true\n              => "",\n            image.alt\n          ),\n\n        "signatureUrl":\n          signature.asset->url,\n\n        "signatureAlt":\n          select(\n            signature.decorative == true\n              => "",\n            signature.alt\n          )\n      },\n\n    "faqSection":\n      faqSection{\n        eyebrow,\n        heading,\n        contactText,\n        contactEmail,\n\n        items[]{\n          _key,\n          question,\n          answer\n        }\n      },\n\n    "careersCta":\n      careersCta{\n        eyebrow,\n        heading,\n        description,\n\n        "imageUrl":\n          image.asset->url,\n\n        "imageAlt":\n          select(\n            image.decorative == true\n              => "",\n            image.alt\n          ),\n\n        cta{\n          label,\n          href,\n          style\n        }\n      }\n  }\n': HOME_PAGE_QUERY_RESULT;
+    '\n  *[\n    _type == "homePage" &&\n    _id == "homePage"\n  ][0]{\n    _id,\n    _updatedAt,\n\n    "hero": {\n      "videoUrl":\n        heroVideo.asset->url,\n\n      "eyebrow":\n        heroEyebrow,\n\n      "heading":\n        heroHeading,\n\n      "description":\n        heroDescription,\n\n      "learnMoreCta":\n        heroLearnMoreCta{\n          label,\n          href,\n          style\n        },\n\n      "joinNowCta":\n        heroJoinNowCta{\n          label,\n          href,\n          style\n        }\n    },\n\n    aboutEyebrow,\n    aboutHeading,\n    aboutDescription,\n\n    aboutCta{\n      label,\n      href,\n      style\n    },\n\n\n    servicesEyebrow,\n    servicesHeading,\n\n    industriesEyebrow,\n    industriesHeading,\n    industriesDescription,\n\n    industriesCta{\n      label,\n      href,\n      style\n    },\n\n    "newsBlogsEyebrow": insightsEyebrow,\n    "newsBlogsHeading": insightsHeading,\n\n    "newsBlogsCta": insightsCta{\n      label,\n      href,\n      style\n    },\n\n    stats[0...4]{\n      _key,\n      value,\n      prefix,\n      suffix,\n      label\n    },\n\n    "featuredServices":\n      select(\n        count(\n          coalesce(\n            featuredServices,\n            []\n          )\n        ) > 0\n          => featuredServices[]->{\n            _id,\n            title,\n\n            "slug":\n              slug.current,\n\n            shortDescription,\n\n            "imageUrl":\n              featuredImage.asset->url,\n\n            "imageAlt":\n              featuredImage.alt\n          },\n\n        *[\n          _type == "service" &&\n          coalesce(featured, false) == true &&\n          defined(featuredImage.asset)\n        ]\n          | order(title asc)\n          [0...8]{\n            _id,\n            title,\n\n            "slug":\n              slug.current,\n\n            shortDescription,\n\n            "imageUrl":\n              featuredImage.asset->url,\n\n            "imageAlt":\n              featuredImage.alt\n          }\n      ),\n\n    "featuredNewsBlogs":\n      select(\n        count(\n          coalesce(\n            featuredInsights,\n            []\n          )\n        ) > 0\n          => featuredInsights[]->{\n            _id,\n            title,\n\n            "slug":\n              slug.current,\n\n            excerpt,\n\n            "imageUrl":\n              featuredImage.asset->url,\n\n            "imageAlt":\n              featuredImage.alt,\n\n            "imageHotspotX":\n              featuredImage.hotspot.x,\n\n            "imageHotspotY":\n              featuredImage.hotspot.y,\n\n            publishedAt\n          },\n\n        *[\n          _type == "post" &&\n          coalesce(featured, false) == true &&\n          defined(slug.current) &&\n          defined(publishedAt) &&\n          defined(featuredImage.asset)\n        ]\n          | order(publishedAt desc)\n          [0...6]{\n            _id,\n            title,\n\n            "slug":\n              slug.current,\n\n            excerpt,\n\n            "imageUrl":\n              featuredImage.asset->url,\n\n            "imageAlt":\n              featuredImage.alt,\n\n            "imageHotspotX":\n              featuredImage.hotspot.x,\n\n            "imageHotspotY":\n              featuredImage.hotspot.y,\n\n            publishedAt\n          }\n      ),\n\n    "achievement": {\n      "eyebrow":\n        achievementEyebrow,\n\n      "heading":\n        achievementHeading,\n\n      "description":\n        achievementDescription,\n\n      "departmentEmblemUrl":\n        achievementDepartmentEmblem.asset->url,\n\n      "departmentEmblemAlt":\n        select(\n          achievementDepartmentEmblem.decorative == true\n            => "",\n          achievementDepartmentEmblem.alt\n        ),\n\n      "governmentSealUrl":\n        achievementGovernmentSeal.asset->url,\n\n      "governmentSealAlt":\n        select(\n          achievementGovernmentSeal.decorative == true\n            => "",\n          achievementGovernmentSeal.alt\n        ),\n\n      "bottomArtworkUrl":\n        achievementBottomArtwork.asset->url,\n\n      "bottomArtworkAlt":\n        select(\n          achievementBottomArtwork.decorative == true\n            => "",\n          achievementBottomArtwork.alt\n        ),\n\n      "cta": {\n        "label":\n          achievementCta.label,\n\n        "href":\n          achievementCta.href,\n\n        "style":\n          achievementCta.style\n      }\n    },\n\n    "partnerSection":\n      partnerSection{\n        heading,\n        description,\n\n        cta{\n          label,\n          href,\n          style\n        },\n\n        benefits[0...5]{\n          _key,\n          title,\n          href\n        },\n\n        eventHeading,\n\n        "eventImageUrl":\n          eventImage.asset->url,\n\n        "eventImageAlt":\n          select(\n            eventImage.decorative == true\n              => "",\n            eventImage.alt\n          ),\n\n        "eventBadgeUrl":\n          eventBadge.asset->url,\n\n        "eventBadgeAlt":\n          select(\n            eventBadge.decorative == true\n              => "",\n            eventBadge.alt\n          ),\n\n        eventCta{\n          label,\n          href,\n          style\n        }\n      },\n\n    "cannesSection": {\n      "heading":\n        coalesce(\n          cannesSection.heading,\n          partnerSection.eventHeading\n        ),\n\n      "description":\n        cannesSection.description,\n\n      "cta":\n        select(\n          defined(cannesSection.cta.label) &&\n          defined(cannesSection.cta.href)\n            => cannesSection.cta{\n              label,\n              href,\n              style\n            },\n          partnerSection.eventCta{\n            label,\n            href,\n            style\n          }\n        ),\n\n      "media":\n        cannesSection.media[\n          coalesce(enabled, true) == true\n        ]{\n          _key,\n          "mediaType": coalesce(mediaType, "image"),\n          caption,\n          objectPosition,\n          objectFit,\n\n          "imageHotspotX": image.hotspot.x,\n          "imageHotspotY": image.hotspot.y,\n\n          "imageUrl":\n            image.asset->url,\n\n          "imageAlt":\n            select(\n              image.decorative == true\n                => "",\n              image.alt\n            ),\n\n          "videoUrl":\n            video.asset->url,\n\n          videoLabel,\n\n          "posterUrl":\n            poster.asset->url,\n\n          "posterAlt":\n            select(\n              poster.decorative == true\n                => "",\n              poster.alt\n            )\n        }\n    },\n\n    "testimonialSection":\n      testimonialSection{\n        quote,\n        personName,\n        personRole,\n        companyName,\n\n        "companyLogoUrl":\n          companyLogo.asset->url,\n\n        "companyLogoAlt":\n          select(\n            companyLogo.decorative == true\n              => "",\n            companyLogo.alt\n          ),\n\n        "partnerLogos":\n          partnerLogos[0...5]{\n            _key,\n            label,\n\n            "imageUrl":\n              image.asset->url,\n\n            "imageAlt":\n              select(\n                image.decorative == true\n                  => "",\n                image.alt\n              )\n          }\n      },\n\n    "storyBanner":\n      storyBanner{\n        eyebrow,\n        heading,\n\n        "imageUrl":\n          image.asset->url,\n\n        "imageAlt":\n          select(\n            image.decorative == true\n              => "",\n            image.alt\n          ),\n\n        "badgeUrl":\n          badge.asset->url,\n\n        "badgeAlt":\n          select(\n            badge.decorative == true\n              => "",\n            badge.alt\n          ),\n\n        cta{\n          label,\n          href,\n          style\n        }\n      },\n\n    "mediaCoverage":\n      mediaCoverage{\n        eyebrow,\n        heading,\n\n        "items":\n          items[0...12]{\n            _key,\n            title,\n            href,\n\n            "imageUrl":\n              image.asset->url,\n\n            "imageAlt":\n              select(\n                image.decorative == true\n                  => "",\n                image.alt\n              )\n          }\n      },\n\n    "founderLetter":\n      founderLetter{\n        eyebrow,\n        heading,\n        body,\n        founderName,\n        founderRole,\n\n        "imageUrl":\n          image.asset->url,\n\n        "imageAlt":\n          select(\n            image.decorative == true\n              => "",\n            image.alt\n          ),\n\n        "signatureUrl":\n          signature.asset->url,\n\n        "signatureAlt":\n          select(\n            signature.decorative == true\n              => "",\n            signature.alt\n          )\n      },\n\n    "faqSection":\n      faqSection{\n        eyebrow,\n        heading,\n        contactText,\n        contactEmail,\n\n        items[]{\n          _key,\n          question,\n          answer\n        }\n      },\n\n    "careersCta":\n      careersCta{\n        eyebrow,\n        heading,\n        description,\n\n        "imageUrl":\n          image.asset->url,\n\n        "imageAlt":\n          select(\n            image.decorative == true\n              => "",\n            image.alt\n          ),\n\n        cta{\n          label,\n          href,\n          style\n        }\n      }\n  }\n': HOME_PAGE_QUERY_RESULT;
     '\n  *[\n    _type == "homePage" &&\n    _id == "homePage"\n  ][0]{\n    "seo": {\n      "title": seo.metaTitle,\n      "description": seo.metaDescription,\n      "canonicalUrl": seo.canonicalUrl,\n      "noIndex": coalesce(seo.noIndex, false),\n      "socialImageUrl": seo.socialImage.asset->url,\n      "socialImageAlt": seo.socialImage.alt\n    },\n\n    "faqSection": faqSection{\n      items[]{\n        _key,\n        question,\n        answer\n      }\n    }\n  }\n': HOME_PAGE_METADATA_QUERY_RESULT;
     '\n  *[\n    _type == "siteSettings" &&\n    _id == "siteSettings"\n  ][0]{\n    _id,\n    _updatedAt,\n    brandName,\n    legalName,\n    description,\n\n    "logoUrl":\n      logo.asset->url,\n\n    "logoAlt":\n      logo.alt,\n\n    "logoDarkUrl":\n      logoDark.asset->url,\n\n    "logoDarkAlt":\n      logoDark.alt,\n\n    email,\n    phone,\n    address,\n\n    socialLinks[]{\n      _key,\n      platform,\n      url\n    },\n\n    footer{\n      heading,\n      description,\n      contactCta{ label, href, style },\n      partnerHeading,\n      partnerDescription,\n      partnerCta{ label, href, style },\n      growHeading,\n      growDescription,\n      growCta{ label, href, style },\n      marathiWordmark,\n      designCredit\n    },\n\n    defaultMetaTitle,\n    defaultMetaDescription,\n\n    "defaultSocialImageUrl":\n      defaultSocialImage.asset->url,\n\n    "defaultSocialImageAlt":\n      defaultSocialImage.alt\n  }\n': SITE_SETTINGS_QUERY_RESULT;
     '\n  *[_type == "careersPage"][0]{\n    "eyebrow":\n      cultureEyebrow,\n\n    "heading":\n      cultureHeading,\n\n    "description":\n      cultureDescription,\n\n    "slides":\n      cultureSlides[\n        defined(image.asset) &&\n        defined(title) &&\n        defined(description)\n      ][0...4]{\n        _key,\n        title,\n        description,\n\n        "imageUrl":\n          image.asset->url,\n\n        "imageAlt":\n          image.alt\n      }\n  }\n': CAREERS_CULTURE_QUERY_RESULT;
@@ -1275,11 +1717,17 @@ declare module "@sanity/client" {
     '\n  *[\n    _type == "company" &&\n    defined(slug.current)\n  ]\n    | order(\n        coalesce(featured, false) desc,\n        name asc\n      )\n    [0...8]{\n      _id,\n      name,\n\n      "slug":\n        slug.current,\n\n      shortDescription,\n\n      "logoUrl":\n        logo.asset->url,\n\n      "logoAlt":\n        logo.alt,\n\n      "imageUrl":\n        featuredImage.asset->url,\n\n      "imageAlt":\n        featuredImage.alt,\n\n      websiteUrl\n    }\n': COMPANIES_LIST_QUERY_RESULT;
     '\n  *[\n    _type == "homePage" &&\n    _id == "homePage"\n  ][0].featuredProjects[]->{\n    _id,\n    title,\n\n    "slug":\n      slug.current,\n\n    client,\n    shortDescription,\n\n    "imageUrl":\n      featuredImage.asset->url,\n\n    "imageAlt":\n      featuredImage.alt,\n\n    projectDate\n  }\n': HOME_FEATURED_PROJECTS_QUERY_RESULT;
     '\n  *[\n    _type == "project" &&\n    defined(slug.current)\n  ]\n    | order(\n        coalesce(featured, false) desc,\n        projectDate desc\n      )\n    [0...6]{\n      _id,\n      title,\n\n      "slug":\n        slug.current,\n\n      client,\n      shortDescription,\n\n      "imageUrl":\n        featuredImage.asset->url,\n\n      "imageAlt":\n        featuredImage.alt,\n\n      projectDate\n    }\n': PROJECTS_LIST_QUERY_RESULT;
-    '\n  *[\n    _type == "homePage" &&\n    _id == "homePage"\n  ][0].featuredInsights[]->{\n    _id,\n    title,\n\n    "slug":\n      slug.current,\n\n    excerpt,\n\n    "imageUrl":\n      featuredImage.asset->url,\n\n    "imageAlt":\n      featuredImage.alt,\n\n    publishedAt,\n\n    "authorName":\n      author->name,\n\n    "category":\n      categories[0]->title\n  }\n': HOME_FEATURED_INSIGHTS_QUERY_RESULT;
-    '\n  *[\n    _type == "post" &&\n    defined(slug.current) &&\n    defined(publishedAt)\n  ]\n    | order(publishedAt desc)\n    [0...3]{\n      _id,\n      title,\n\n      "slug":\n        slug.current,\n\n      excerpt,\n\n      "imageUrl":\n        featuredImage.asset->url,\n\n      "imageAlt":\n        featuredImage.alt,\n\n      publishedAt,\n\n      "authorName":\n        author->name,\n\n      "category":\n        categories[0]->title\n    }\n': INSIGHTS_LIST_QUERY_RESULT;
-    '\n  *[\n    _type == "service" &&\n    slug.current == $slug\n  ][0]{\n    _id,\n    _type,\n    _updatedAt,\n    title,\n\n    "slug":\n      slug.current,\n\n    "description":\n      coalesce(\n        shortDescription,\n        description\n      ),\n\n    "seo": {\n      "title":\n        seo.metaTitle,\n\n      "description":\n        seo.metaDescription,\n\n      "canonicalUrl":\n        seo.canonicalUrl,\n\n      "noIndex":\n        coalesce(\n          seo.noIndex,\n          false\n        ),\n\n      "socialImageUrl":\n        seo.socialImage.asset->url,\n\n      "socialImageAlt":\n        seo.socialImage.alt\n    }\n  }\n': SERVICE_BY_SLUG_QUERY_RESULT;
+    '\n  *[\n    _type == "homePage" &&\n    _id == "homePage"\n  ][0].featuredInsights[]->{\n    _id,\n    title,\n\n    "slug":\n      slug.current,\n\n    excerpt,\n\n    "imageUrl":\n      featuredImage.asset->url,\n\n    "imageAlt":\n      featuredImage.alt,\n\n    "imageHotspotX":\n      featuredImage.hotspot.x,\n\n    "imageHotspotY":\n      featuredImage.hotspot.y,\n\n    publishedAt,\n\n    "authorName":\n      author->name,\n\n    "category":\n      categories[0]->title\n  }\n': HOME_FEATURED_INSIGHTS_QUERY_RESULT;
+    '\n  *[\n    _type == "post" &&\n    defined(slug.current) &&\n    defined(publishedAt)\n  ]\n    | order(publishedAt desc)\n    [0...6]{\n      _id,\n      title,\n\n      "slug":\n        slug.current,\n\n      excerpt,\n\n      "imageUrl":\n        featuredImage.asset->url,\n\n      "imageAlt":\n        featuredImage.alt,\n\n      "imageHotspotX":\n        featuredImage.hotspot.x,\n\n      "imageHotspotY":\n        featuredImage.hotspot.y,\n\n      publishedAt,\n\n      "authorName":\n        author->name,\n\n      "category":\n        categories[0]->title\n    }\n': INSIGHTS_LIST_QUERY_RESULT;
+    '\n  *[\n    _type == "service" &&\n    slug.current == $slug\n  ][0]{\n    _id,\n    _type,\n    _updatedAt,\n    title,\n\n    "slug":\n      slug.current,\n\n    "description":\n      coalesce(\n        shortDescription,\n        description\n      ),\n\n    "imageUrl":\n      featuredImage.asset->url,\n\n    "imageAlt":\n      featuredImage.alt,\n\n    "seo": {\n      "title":\n        seo.metaTitle,\n\n      "description":\n        seo.metaDescription,\n\n      "canonicalUrl":\n        seo.canonicalUrl,\n\n      "noIndex":\n        coalesce(\n          seo.noIndex,\n          false\n        ),\n\n      "socialImageUrl":\n        seo.socialImage.asset->url,\n\n      "socialImageAlt":\n        seo.socialImage.alt\n    }\n  }\n': SERVICE_BY_SLUG_QUERY_RESULT;
     '\n  *[\n    _type == "company" &&\n    slug.current == $slug\n  ][0]{\n    _id,\n    _type,\n    _updatedAt,\n\n    "title":\n      coalesce(name, title),\n\n    "slug":\n      slug.current,\n\n    "description":\n      coalesce(\n        shortDescription,\n        description\n      ),\n\n    "seo": {\n      "title":\n        seo.metaTitle,\n\n      "description":\n        seo.metaDescription,\n\n      "canonicalUrl":\n        seo.canonicalUrl,\n\n      "noIndex":\n        coalesce(\n          seo.noIndex,\n          false\n        ),\n\n      "socialImageUrl":\n        seo.socialImage.asset->url,\n\n      "socialImageAlt":\n        seo.socialImage.alt\n    }\n  }\n': COMPANY_BY_SLUG_QUERY_RESULT;
     '\n  *[\n    _type == "post" &&\n    slug.current == $slug\n  ][0]{\n    _id,\n    _type,\n    _updatedAt,\n    title,\n\n    "slug":\n      slug.current,\n\n    "description":\n      coalesce(\n        excerpt,\n        description\n      ),\n\n    publishedAt,\n\n    "seo": {\n      "title":\n        seo.metaTitle,\n\n      "description":\n        seo.metaDescription,\n\n      "canonicalUrl":\n        seo.canonicalUrl,\n\n      "noIndex":\n        coalesce(\n          seo.noIndex,\n          false\n        ),\n\n      "socialImageUrl":\n        seo.socialImage.asset->url,\n\n      "socialImageAlt":\n        seo.socialImage.alt\n    }\n  }\n': INSIGHT_BY_SLUG_QUERY_RESULT;
     '\n  *[\n    _type in [\n      "service",\n      "company",\n      "post"\n    ] &&\n    defined(slug.current) &&\n    coalesce(\n      seo.noIndex,\n      false\n    ) != true\n  ]{\n    _type,\n\n    "slug":\n      slug.current,\n\n    _updatedAt\n  }\n': SITEMAP_DOCUMENTS_QUERY_RESULT;
+    '\n  *[\n    _type == "marketingPage" &&\n    routePath == $routePath\n  ][0]{\n    _id,\n    _type,\n    _updatedAt,\n    title,\n    routePath,\n    eyebrow,\n    heroHeading,\n    heroDescription,\n\n    heroPrimaryCta{\n      label,\n      href,\n      style\n    },\n\n    heroSecondaryCta{\n      label,\n      href,\n      style\n    },\n\n    "heroImageUrl":\n      heroImage.asset->url,\n\n    "heroImageAlt":\n      select(\n        heroImage.decorative == true => "",\n        heroImage.alt\n      ),\n\n    heroVideoUrl,\n\n    "newsSection": newsSection{\n      eyebrow,\n      heading,\n      cta{\n        label,\n        href,\n        style\n      },\n      "featuredArticles": featuredArticles[]->{\n        _id,\n        title,\n        "slug": slug.current,\n        excerpt,\n        "imageUrl": featuredImage.asset->url,\n        "imageAlt": featuredImage.alt,\n        "imageHotspotX": featuredImage.hotspot.x,\n        "imageHotspotY": featuredImage.hotspot.y,\n        publishedAt,\n        "authorName": author->name,\n        "category": categories[0]->title\n      }\n    },\n\n    "preFooterCta": preFooterCta{\n      eyebrow,\n      heading,\n      description,\n      "imageUrl": image.asset->url,\n      "imageAlt": select(\n        image.decorative == true => "",\n        image.alt\n      ),\n      cta{\n        label,\n        href,\n        style\n      }\n    },\n\n    "seo": {\n      "title": seo.metaTitle,\n      "description": seo.metaDescription,\n      "canonicalUrl": seo.canonicalUrl,\n      "noIndex": coalesce(seo.noIndex, false),\n      "socialImageUrl": seo.socialImage.asset->url,\n      "socialImageAlt": seo.socialImage.alt\n    }\n  }\n': MARKETING_PAGE_BY_PATH_QUERY_RESULT;
+    '\n  *[\n    _type == "marketingPage" &&\n    routePath == $routePath\n  ][0]{\n    _id,\n    _type,\n    _updatedAt,\n    title,\n    routePath,\n    "description": heroDescription,\n    "heroImageUrl": heroImage.asset->url,\n    "heroImageAlt": heroImage.alt,\n    "seo": {\n      "title": seo.metaTitle,\n      "description": seo.metaDescription,\n      "canonicalUrl": seo.canonicalUrl,\n      "noIndex": coalesce(seo.noIndex, false),\n      "socialImageUrl": seo.socialImage.asset->url,\n      "socialImageAlt": seo.socialImage.alt\n    }\n  }\n': MARKETING_PAGE_METADATA_QUERY_RESULT;
+    '\n  *[\n    _type == "marketingPage" &&\n    defined(routePath)\n  ]{\n    routePath,\n    _updatedAt,\n    "noIndex": coalesce(seo.noIndex, false)\n  }\n': SITEMAP_MARKETING_PAGES_QUERY_RESULT;
+    '\n  *[\n    _type == "post" &&\n    defined(slug.current) &&\n    defined(publishedAt) &&\n    defined(featuredImage.asset)\n  ]\n  | order(coalesce(featured, false) desc, publishedAt desc)\n  [0...60]{\n    \n  _id,\n  title,\n  "slug": slug.current,\n  excerpt,\n  "imageUrl": featuredImage.asset->url,\n  "imageAlt": select(featuredImage.decorative == true => "", featuredImage.alt),\n  "imageHotspotX": featuredImage.hotspot.x,\n  "imageHotspotY": featuredImage.hotspot.y,\n  publishedAt,\n  featured,\n  "authorName": author->name,\n  "categories": categories[]->{\n    title,\n    "slug": slug.current\n  }\n\n  }\n': NEWS_BLOGS_LIST_QUERY_RESULT;
+    '\n  *[\n    _type == "post" &&\n    slug.current == $slug\n  ][0]{\n    \n  _id,\n  title,\n  "slug": slug.current,\n  excerpt,\n  "imageUrl": featuredImage.asset->url,\n  "imageAlt": select(featuredImage.decorative == true => "", featuredImage.alt),\n  "imageHotspotX": featuredImage.hotspot.x,\n  "imageHotspotY": featuredImage.hotspot.y,\n  publishedAt,\n  featured,\n  "authorName": author->name,\n  "categories": categories[]->{\n    title,\n    "slug": slug.current\n  }\n,\n    _type,\n    _updatedAt,\n    "imageCredit": coalesce(imageCredit, featuredImage.caption),\n    readingTimeMinutes,\n    "author": author->{\n      name,\n      role,\n      "imageUrl": image.asset->url,\n      "imageAlt": select(image.decorative == true => "", image.alt)\n    },\n    body[]{\n      ...,\n      _type == "mediaImage" => {\n        _key,\n        _type,\n        "imageUrl": asset->url,\n        "imageAlt": select(decorative == true => "", alt),\n        caption\n      }\n    },\n    "relatedPosts": *[\n      _type == "post" &&\n      _id != ^._id &&\n      defined(slug.current) &&\n      defined(publishedAt) &&\n      defined(featuredImage.asset) &&\n      count(categories[@._ref in ^.categories[]._ref]) > 0\n    ]\n    | order(publishedAt desc)\n    [0...3]{\n      \n  _id,\n  title,\n  "slug": slug.current,\n  excerpt,\n  "imageUrl": featuredImage.asset->url,\n  "imageAlt": select(featuredImage.decorative == true => "", featuredImage.alt),\n  "imageHotspotX": featuredImage.hotspot.x,\n  "imageHotspotY": featuredImage.hotspot.y,\n  publishedAt,\n  featured,\n  "authorName": author->name,\n  "categories": categories[]->{\n    title,\n    "slug": slug.current\n  }\n\n    },\n    "previousPost": *[\n      _type == "post" &&\n      defined(slug.current) &&\n      publishedAt < ^.publishedAt\n    ]\n    | order(publishedAt desc)\n    [0]{ title, "slug": slug.current },\n    "nextPost": *[\n      _type == "post" &&\n      defined(slug.current) &&\n      publishedAt > ^.publishedAt\n    ]\n    | order(publishedAt asc)\n    [0]{ title, "slug": slug.current },\n    "seo": {\n      "title": seo.metaTitle,\n      "description": seo.metaDescription,\n      "canonicalUrl": seo.canonicalUrl,\n      "noIndex": coalesce(seo.noIndex, false),\n      "socialImageUrl": seo.socialImage.asset->url,\n      "socialImageAlt": seo.socialImage.alt\n    }\n  }\n': NEWS_BLOG_BY_SLUG_QUERY_RESULT;
+    '\n  *[_type == "homePage" && _id == "homePage"][0]{\n    "faqSection": faqSection{\n      eyebrow,\n      heading,\n      contactText,\n      contactEmail,\n      items[]{\n        _key,\n        question,\n        answer\n      }\n    },\n    "careersCta": careersCta{\n      eyebrow,\n      heading,\n      description,\n      "imageUrl": image.asset->url,\n      "imageAlt": select(image.decorative == true => "", image.alt),\n      cta{ label, href, style }\n    }\n  }\n': NEWS_BLOGS_SHARED_QUERY_RESULT;
   }
 }

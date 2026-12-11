@@ -2,6 +2,7 @@
 
 
 import { LocalizedContent } from "@/components/localization/localized-content";
+import { TextReveal } from "@/components/motion/text-reveal";
 import Image from "@/components/ui/image";
 import Link from "@/components/navigation/website-link";
 import { industryDestination } from "@/config/website-routes";
@@ -364,20 +365,20 @@ export function IndustriesSection({
           <div className={styles.header}>
             <div>
               <p className={styles.eyebrow}>
-                {resolvedEyebrow}
+                <TextReveal as="span" text={resolvedEyebrow} effect="fade" split="words" />
               </p>
 
               <h2
                 id="industries-heading"
                 className={styles.heading}
               >
-                {resolvedHeading}
+                <TextReveal as="span" text={resolvedHeading} effect="mask" split="words" delay={0.08} />
               </h2>
             </div>
 
             <div className={styles.introduction}>
               <p className={styles.description}>
-                {resolvedDescription}
+                <TextReveal as="span" text={resolvedDescription} effect="fade" split="words" delay={0.14} />
               </p>
 
               <Link

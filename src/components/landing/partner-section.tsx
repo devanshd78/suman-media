@@ -2,6 +2,7 @@
 
 
 import { LocalizedContent } from "@/components/localization/localized-content";
+import { TextReveal } from "@/components/motion/text-reveal";
 import {
   motion,
   useReducedMotion,
@@ -172,7 +173,7 @@ export function PartnerSection({
           }}
           viewport={{
             once: true,
-            amount: 0.45,
+            amount: 0.08,
           }}
           transition={{
             duration:
@@ -221,7 +222,11 @@ export function PartnerSection({
                 '"liga" off, "clig" off',
             }}
           >
-            {heading}
+            {typeof heading === "string" ? (
+              <TextReveal as="span" text={heading} effect="mask" split="words" />
+            ) : (
+              heading
+            )}
           </h2>
 
           {/* ===============================================
@@ -254,7 +259,11 @@ export function PartnerSection({
                 '"liga" off, "clig" off',
             }}
           >
-            {description}
+            {typeof description === "string" ? (
+              <TextReveal as="span" text={description} effect="fade" split="words" delay={0.1} />
+            ) : (
+              description
+            )}
           </p>
 
           {/* ===============================================
@@ -410,7 +419,7 @@ export function PartnerSection({
                     whileInView="visible"
                     viewport={{
                       once: true,
-                      amount: 0.55,
+                      amount: 0.08,
                     }}
                   >
                     <div

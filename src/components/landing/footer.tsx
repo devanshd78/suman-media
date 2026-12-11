@@ -1,5 +1,6 @@
 
 import { LocalizedContent } from "@/components/localization/localized-server-content";
+import { TextReveal } from "@/components/motion/text-reveal";
 import { FOOTER_LINKS, type FooterLink } from "@/config/navigation";
 import Link from "@/components/navigation/website-link";
 import Image from "next/image";
@@ -670,7 +671,11 @@ function FooterIntroCard({
           [font-feature-settings:'liga'_off,'clig'_off]
         `}
       >
-        {heading}
+        {typeof heading === "string" ? (
+          <TextReveal as="span" text={heading} effect="rise" split="words" />
+        ) : (
+          heading
+        )}
       </h3>
 
       <p
@@ -691,7 +696,11 @@ function FooterIntroCard({
           [font-feature-settings:'liga'_off,'clig'_off]
         `}
       >
-        {description}
+        {typeof description === "string" ? (
+          <TextReveal as="span" text={description} effect="fade" split="words" delay={0.08} />
+        ) : (
+          description
+        )}
       </p>
 
       <div
@@ -911,7 +920,11 @@ export function Footer({
                 lg:leading-[3rem]
               `}
             >
-              {heading}
+              {typeof heading === "string" ? (
+                <TextReveal as="span" text={heading} effect="mask" split="words" />
+              ) : (
+                heading
+              )}
             </h2>
 
             <p
@@ -932,7 +945,11 @@ export function Footer({
                 [font-feature-settings:'liga'_off,'clig'_off]
               `}
             >
-              {description}
+              {typeof description === "string" ? (
+                <TextReveal as="span" text={description} effect="fade" split="words" delay={0.1} />
+              ) : (
+                description
+              )}
             </p>
 
             <div

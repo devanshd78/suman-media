@@ -2,6 +2,7 @@
 
 
 import { LocalizedContent } from "@/components/localization/localized-content";
+import { TextReveal } from "@/components/motion/text-reveal";
 import Image from "@/components/ui/image";
 import Link from "@/components/navigation/website-link";
 
@@ -1779,7 +1780,7 @@ export function CannesSection({
                 true,
 
               amount:
-                0.15,
+                0.05,
             }}
             transition={{
               duration:
@@ -1791,7 +1792,11 @@ export function CannesSection({
                 EASE,
             }}
           >
-            {heading}
+            {typeof heading === "string" ? (
+              <TextReveal as="span" text={heading} effect="mask" split="words" />
+            ) : (
+              heading
+            )}
           </motion.h2>
 
           {/* =================================================
@@ -1825,7 +1830,7 @@ export function CannesSection({
                 true,
 
               amount:
-                0.15,
+                0.05,
             }}
             transition={{
               duration:
@@ -1837,7 +1842,11 @@ export function CannesSection({
                 EASE,
             }}
           >
-            {description}
+            {typeof description === "string" ? (
+              <TextReveal as="span" text={description} effect="fade" split="words" delay={0.1} />
+            ) : (
+              description
+            )}
           </motion.p>
 
           {/* =================================================

@@ -642,7 +642,85 @@ export type CmsDetailDocument = {
 
   description?: string | null;
 
+  imageUrl?: string | null;
+
+  imageAlt?: string | null;
+
   publishedAt?: string | null;
+
+  seo?: CmsSeo | null;
+};
+
+export type CmsMarketingPage = {
+  _id: string;
+
+  _type: "marketingPage";
+
+  _updatedAt: string;
+
+  title: string;
+
+  routePath: string;
+
+  eyebrow?: string | null;
+
+  heroHeading?: string | null;
+
+  heroDescription?: string | null;
+
+  heroPrimaryCta?: CmsCta | null;
+
+  heroSecondaryCta?: CmsCta | null;
+
+  heroImageUrl?: string | null;
+
+  heroImageAlt?: string | null;
+
+  heroVideoUrl?: string | null;
+
+  newsSection?: {
+    eyebrow?: string | null;
+
+    heading?: string | null;
+
+    cta?: CmsCta | null;
+
+    featuredArticles?: CmsFeaturedInsight[] | null;
+  } | null;
+
+  preFooterCta?: {
+    eyebrow?: string | null;
+
+    heading?: string | null;
+
+    description?: string | null;
+
+    imageUrl?: string | null;
+
+    imageAlt?: string | null;
+
+    cta?: CmsCta | null;
+  } | null;
+
+  seo?: CmsSeo | null;
+};
+
+export type CmsMarketingPageMetadata = {
+  _id: string;
+
+  _type: "marketingPage";
+
+  _updatedAt: string;
+
+  title: string;
+
+  routePath: string;
+
+  description?: string | null;
+
+  heroImageUrl?: string | null;
+
+  heroImageAlt?: string | null;
 
   seo?: CmsSeo | null;
 };
@@ -654,4 +732,12 @@ export type CmsSitemapDocument = {
   slug: string;
 
   _updatedAt: string;
+};
+
+export type CmsSitemapMarketingPage = {
+  routePath: string;
+
+  _updatedAt: string;
+
+  noIndex?: boolean | null;
 };

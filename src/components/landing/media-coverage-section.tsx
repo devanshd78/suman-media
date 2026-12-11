@@ -1,6 +1,7 @@
 "use client";
 
 import { LocalizedContent } from "@/components/localization/localized-content";
+import { TextReveal } from "@/components/motion/text-reveal";
 import Image from "@/components/ui/image";
 import {
   plusJakartaSans as exo2,
@@ -63,7 +64,11 @@ export function MediaCoverageSection({
             fontFeatureSettings: '"liga" off, "clig" off',
           }}
         >
-          {eyebrow}
+          {typeof eyebrow === "string" ? (
+            <TextReveal as="span" text={eyebrow} effect="fade" split="words" />
+          ) : (
+            eyebrow
+          )}
         </p>
 
         <h2
@@ -86,7 +91,11 @@ export function MediaCoverageSection({
             fontFeatureSettings: '"liga" off, "clig" off',
           }}
         >
-          {heading}
+          {typeof heading === "string" ? (
+            <TextReveal as="span" text={heading} effect="mask" split="words" delay={0.08} />
+          ) : (
+            heading
+          )}
         </h2>
       </div>
 

@@ -694,7 +694,7 @@ export function NewsBlogsPage({ posts }: Props) {
                     className={`${styles.sectionHeadingRow} ${styles.sectionReveal}`}
                 >
                     <h2 id="latest-news-heading">
-                        Latest News
+                        <TextReveal as="span" text="Latest News" effect="mask" split="words" />
                     </h2>
 
                     <div
@@ -780,7 +780,7 @@ export function NewsBlogsPage({ posts }: Props) {
                         className={`${styles.pressHeadingRow} ${styles.sectionReveal}`}
                     >
                         <h2 id="press-heading">
-                            Press
+                            <TextReveal as="span" text="Press" effect="mask" split="words" />
                         </h2>
 
                         <nav

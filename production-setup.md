@@ -182,20 +182,17 @@ sh infrastructure/scripts/check-sanity.sh
 
 It checks schema extraction, document validation and current CORS configuration.
 
-## 12. SEO infrastructure already prepared
+## 12. SEO infrastructure
 
-The infrastructure includes:
+The website includes:
 
-- canonical metadata helpers
-- Open Graph/Twitter metadata support
-- no-index controls
-- CMS-aware sitemap foundation
-- robots rules
-- staging-wide indexing kill switch
-- reusable JSON-LD builders for Organization, WebSite, Breadcrumb, Article and JobPosting
-- safe JSON-LD serialization
-
-The JSON-LD utilities are intentionally not injected into current UI/page markup yet. They are ready for the later full-site implementation.
+- canonical and `en` / `mr` / `x-default` `hreflang` metadata across localized `[locale]` routes
+- page-specific Open Graph and Twitter social cards with Sanity `siteSettings.defaultSocialImage` and local branded fallbacks
+- per-document and `marketingPage` SEO overrides (`metaTitle`, `metaDescription`, `socialImage`, `canonicalUrl`, `noIndex`)
+- dynamic `/sitemap.xml` (`force-dynamic`) with Sanity `post`, non-overlapping `service`, canonical `marketingPage` timestamps/`noIndex` filtering, and Cannes fallback posts when empty
+- `robots.txt` rules disallowing `/api/` and `/studio`, plus `X-Robots-Tag: noindex, nofollow, noarchive` on `/studio`
+- staging-wide indexing kill switch (`NEXT_PUBLIC_ALLOW_INDEXING=false`)
+- JSON-LD structured data (`Organization`, `WebSite`, `WebPage`, `AboutPage`, `ContactPage`, `CollectionPage`, `BreadcrumbList`, `Article`, `JobPosting`, `FAQPage`) rendered cleanly via `<StructuredDataScript />`
 
 ## 13. Sanity image infrastructure
 
@@ -245,12 +242,16 @@ Recommended release sequence:
 
 ```bash
 npm ci
+npm run deploy:check -- --strict
 npm run sanity:typegen
 npm run lint
 npm run typecheck
 npm run build
 npm run db:deploy
+npm run db:seed:countries
 ```
+
+Also verify TLS origin certs exist at `./infrastructure/nginx/certs/origin.pem` and `origin.key` when deploying via `docker-compose.production.yml`.
 
 Then deploy and check:
 
@@ -258,9 +259,9 @@ Then deploy and check:
 - `/api/health/cms`
 - `/robots.txt`
 - `/sitemap.xml`
-- `/studio`
+- `/studio` (verify `X-Robots-Tag: noindex`)
 - Sanity draft-mode preview
-- Sanity webhook revalidation
+- Sanity webhook revalidation (`POST /api/webhooks/sanity`)
 
 ## 17. Secrets policy
 
@@ -283,17 +284,16 @@ If the dataset is made private, all public frontend reads must remain server-sid
 
 Treat sensitive Media Library assets separately; editorial assets should not be assumed confidential merely because document access is restricted.
 
-## 19. Before the final website build
+## 19. Active CMS & future optional expansions
 
-The infrastructure is ready. The later website implementation should wire, not reinvent:
+Already live across the application:
 
-- CMS data into visual sections
-- Portable Text renderer
-- Sanity images into `next/image`
-- dynamic Project/Job/Industry pages
-- generated JSON-LD into page markup
-- Visual Editing overlays
-- CMS references into internal links
-- all dynamic document types into sitemap only after corresponding public routes exist
+- CMS data wired into Home, About, Careers, Contact, News & Blogs, Footer, dynamic `/services/[slug]`, and `marketingPage` routes (with live Sanity posts across all `<NewsBlogsSection />` call sites)
+- Portable Text renderer (`news-blog-detail`), Sanity CDN `next/image` loader (`src/components/ui/image.tsx`), Visual Editing (`draftMode()`), and localized Presentation resolvers
+- Route-level metadata, Open Graph/Twitter cards, and JSON-LD structured data across pages
+- In-memory rate limiting (`src/lib/http/rate-limit.ts`) for single-instance Docker containers
 
-That later work can happen without changing the production CMS architecture established here.
+Optional future additions when needed:
+
+- Dedicated public detail routes for `project` or `industry` documents (add to `sitemap.ts` and `sanity/presentation/resolve.ts` only once public routes exist)
+- Distributed rate limiting (for multi-instance horizontal scaling behind multiple Next.js containers)

@@ -2,6 +2,7 @@
 
 
 import { LocalizedContent } from "@/components/localization/localized-content";
+import { TextReveal } from "@/components/motion/text-reveal";
 import Link from "@/components/navigation/website-link";
 import Image from "next/image";
 import { useEffect, useRef } from "react";
@@ -154,9 +155,9 @@ export default function RevenueModelsSection() {
             [font-feature-settings:'liga'_off,'clig'_off]
           "
         >
-          One Content Ecosystem.
+          <TextReveal as="span" text="One Content Ecosystem." effect="mask" split="words" />
           <br />
-          Four Ways to Monetise.
+          <TextReveal as="span" text="Four Ways to Monetise." effect="mask" split="words" delay={0.12} />
         </h2>
 
         <p
@@ -216,7 +217,7 @@ export default function RevenueModelsSection() {
                 [font-feature-settings:'liga'_off,'clig'_off]
               "
             >
-              Subscription Video on Demand (SVOD)
+              <TextReveal as="span" text="Subscription Video on Demand (SVOD)" effect="mask" split="words" />
             </h3>
 
             <p
@@ -396,7 +397,7 @@ export default function RevenueModelsSection() {
         <div className="flex min-w-0 flex-1 flex-col">
           <div className="flex w-full flex-col">
             <h3 className="w-full font-['Plus_Jakarta_Sans',sans-serif] text-[2rem] font-bold leading-[2.5rem] text-[#372B0D] [font-feature-settings:'liga'_off,'clig'_off]">
-              Advertising Video on Demand (AVOD)
+              <TextReveal as="span" text="Advertising Video on Demand (AVOD)" effect="mask" split="words" />
             </h3>
             <p className="mt-[0.5rem] w-full font-['Plus_Jakarta_Sans',sans-serif] text-[1rem] font-normal leading-[1.5rem] text-[#969696] [font-feature-settings:'liga'_off,'clig'_off]">
               Premium content behind a recurring subscription — built for
@@ -432,7 +433,7 @@ export default function RevenueModelsSection() {
         <div className="flex min-w-0 flex-1 flex-col">
           <div className="flex w-full flex-col">
             <h3 className="w-full font-['Plus_Jakarta_Sans',sans-serif] text-[2rem] font-bold leading-[2.5rem] text-[#372B0D] [font-feature-settings:'liga'_off,'clig'_off]">
-              Transactional Video on Demand (TVOD)
+              <TextReveal as="span" text="Transactional Video on Demand (TVOD)" effect="mask" split="words" />
             </h3>
             <p className="mt-[0.5rem] w-full font-['Plus_Jakarta_Sans',sans-serif] text-[1rem] font-normal leading-[1.5rem] text-[#969696] [font-feature-settings:'liga'_off,'clig'_off]">
               Give audiences access to individual titles or premium releases through one-time
@@ -486,8 +487,9 @@ export default function RevenueModelsSection() {
       <section className={styles.hybridSection} aria-labelledby="hybrid-heading">
         <div className={styles.hybridIntro}>
           <h3 id="hybrid-heading" className={styles.hybridHeading}>
-            Multiple Revenue Streams,<br />
-            One Ecosystem (HYBRID)
+            <TextReveal as="span" text="Multiple Revenue Streams," effect="mask" split="words" />
+            <br />
+            <TextReveal as="span" text="One Ecosystem (HYBRID)" effect="mask" split="words" delay={0.1} />
           </h3>
           <p className={styles.hybridDescription}>
             Combine subscriptions, advertising and transactions to create a flexible
@@ -525,7 +527,7 @@ export default function RevenueModelsSection() {
               id="streaming-ecosystem-heading"
               className={styles.streamingOverviewHeading}
             >
-              STREAMING ECOSYSTEM OVERVIEW
+              <TextReveal as="span" text="STREAMING ECOSYSTEM OVERVIEW" effect="mask" split="words" />
             </h3>
 
             <div className={styles.streamingDiagram}>
@@ -605,7 +607,7 @@ export default function RevenueModelsSection() {
       <div className={styles.revenueJourneyIntro}>
         <p className={styles.revenueJourneyEyebrow}>COMMON MONETISATION MODEL</p>
         <h2 id="revenue-journey-heading" className={styles.revenueJourneyHeading}>
-          From Content to Revenue step
+          <TextReveal as="span" text="From Content to Revenue step" effect="mask" split="words" />
         </h2>
         <p className={styles.revenueJourneyDescription}>
           The model may change, but the journey stays connected — from understanding

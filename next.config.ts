@@ -124,6 +124,26 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+
+      {
+        source: "/studio",
+        headers: [
+          {
+            key: "X-Robots-Tag",
+            value: "noindex, nofollow, noarchive",
+          },
+        ],
+      },
+
+      {
+        source: "/studio/:path*",
+        headers: [
+          {
+            key: "X-Robots-Tag",
+            value: "noindex, nofollow, noarchive",
+          },
+        ],
+      },
     ];
   },
 };

@@ -7,13 +7,20 @@ import { NewsBlogsSection } from "@/components/landing/news-blogs-section";
 import { TextReveal } from "@/components/motion/text-reveal";
 import { Chevron, GovernmentHero } from "./government-institutional-hero";
 import styles from "./government-institutional-page.module.css";
+import type { CmsFeaturedInsight, CmsMarketingPage } from "@/types/cms";
 const services = [
   {title:"Public Awareness Campaign", description:"Communication campaigns designed to inform people about public initiatives, services and important issues.",image:"awareness",alt:"Public-awareness signage along a city street"},
   {title:"Tourism & Heritage Promotion",description:"Premium content behind a recurring subscription — built for audiences who want continuous access to a curated entertainment library.",image:"tourism",alt:"An elephant at a historic Indian fort"},
   {title:"Cultural Documentation",description:"Showcasing regional culture, traditions, people and stories through media and content production.",image:"culture",alt:"Traditional musicians taking part in a cultural procession"},
   {title:"Government & Institutional Events",description:"Supporting the communication and execution of public, cultural and institutional events.",image:"events",alt:"Participants gathered on stage for an institutional event"},
 ];
-export function GovernmentPage() {
+export function GovernmentPage({
+  articles,
+  cmsPage,
+}: {
+  articles?: CmsFeaturedInsight[] | null;
+  cmsPage?: CmsMarketingPage | null;
+} = {}) {
   return <LocalizedContent>{<main className={styles.page}>
     <GovernmentHero />
     <section className={styles.services} aria-labelledby="impact-title">
@@ -27,7 +34,12 @@ export function GovernmentPage() {
         <div className={styles.serviceCopy}><h3 id={`service-${service.image}`}>{String(index+1).padStart(2,"0")}. {service.title}</h3><p>{service.description}</p><Link href="/contact/form" className={styles.action} aria-label={`Learn more about ${service.title}`}>Learn more <Chevron /></Link></div>
       </article>)}</div>
     </section>
-    <NewsBlogsSection eyebrow="Latest Announcements" heading="News" />
+    <NewsBlogsSection
+      eyebrow={cmsPage?.newsSection?.eyebrow || "Latest Announcements"}
+      heading={cmsPage?.newsSection?.heading || "News"}
+      cta={cmsPage?.newsSection?.cta}
+      articles={articles}
+    />
     <PreFooterBanner type={5} />
   </main>}</LocalizedContent>;
 }

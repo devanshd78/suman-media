@@ -274,11 +274,23 @@ function EcosystemHeader({
           loading="lazy"
           className={styles.ecosystemLogo}
         />
-        <h3>{title}</h3>
+        <h3>
+          {typeof title === "string" ? (
+            <TextReveal as="span" text={title} effect="mask" split="words" />
+          ) : (
+            title
+          )}
+        </h3>
       </IntersectionReveal>
 
       <IntersectionReveal className={styles.ecosystemIntro}>
-        <p>{description}</p>
+        <p>
+          {typeof description === "string" ? (
+            <TextReveal as="span" text={description} effect="fade" split="words" delay={0.1} />
+          ) : (
+            description
+          )}
+        </p>
         <PillLink href={href}>{ctaLabel}</PillLink>
       </IntersectionReveal>
     </div>
@@ -1044,8 +1056,13 @@ export function PartnerPageContent() {
           <p className={styles.whoEyebrow}>PARTNERSHIP OPPORTUNITIES</p>
           <TextReveal as="h2" id="who-can-partner-heading" text="Who Can Partner?" effect="mask" split="words" />
           <p className={styles.whoDescription}>
-            Join a growing media, entertainment and technology ecosystem where
-            ideas become stories, products, experiences and businesses.
+            <TextReveal
+              as="span"
+              text="Join a growing media, entertainment and technology ecosystem where ideas become stories, products, experiences and businesses."
+              effect="fade"
+              split="words"
+              delay={0.08}
+            />
           </p>
         </IntersectionReveal>
 
@@ -1057,7 +1074,13 @@ export function PartnerPageContent() {
             >
               <article className={styles.partnerTypeCard}>
                 <span className={styles.partnerNumber}>{item.number}</span>
-                <h3>{item.title}</h3>
+                <h3>
+                  {typeof item.title === "string" ? (
+                    <TextReveal as="span" text={item.title} effect="rise" split="words" />
+                  ) : (
+                    item.title
+                  )}
+                </h3>
                 <p>{item.description}</p>
               </article>
             </IntersectionReveal>
@@ -1188,7 +1211,7 @@ export function PartnerPageContent() {
                     style={{ y: studioPrimaryY }}
                     initial={reduceMotion ? false : { opacity: 0, x: -140 }}
                     whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true, amount: 0.28 }}
+                    viewport={{ once: true, amount: 0.12 }}
                     transition={{
                       duration: reduceMotion ? 0 : 0.9,
                       ease: [0.22, 1, 0.36, 1],
@@ -1213,16 +1236,16 @@ export function PartnerPageContent() {
                         id="connecting-dots-heading"
                         initial={reduceMotion ? false : { opacity: 0, y: 96 }}
                         whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, amount: 0.35 }}
+                        viewport={{ once: true, amount: 0.12 }}
                         transition={{
                           duration: reduceMotion ? 0 : 0.82,
                           ease: [0.22, 1, 0.36, 1],
                           delay: reduceMotion ? 0 : 0.08,
                         }}
                       >
-                        Connecting
+                        <TextReveal as="span" text="Connecting" effect="mask" split="words" />
                         <br />
-                        the dots
+                        <TextReveal as="span" text="the dots" effect="mask" split="words" delay={0.12} />
                       </motion.h3>
                     </motion.div>
                   </div>
@@ -1232,7 +1255,7 @@ export function PartnerPageContent() {
                     style={{ y: studioSecondaryY }}
                     initial={reduceMotion ? false : { opacity: 0, x: 140 }}
                     whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true, amount: 0.28 }}
+                    viewport={{ once: true, amount: 0.12 }}
                     transition={{
                       duration: reduceMotion ? 0 : 0.9,
                       ease: [0.22, 1, 0.36, 1],
