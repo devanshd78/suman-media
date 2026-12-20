@@ -8,6 +8,7 @@ import {
 } from "react";
 
 import Link from "@/components/navigation/website-link";
+import Image from "@/components/ui/image";
 
 import {
   motion,
@@ -460,6 +461,48 @@ export function HeroSection({
           items-start
         "
       >
+        {/* ===================================================
+            PLATFORM LOGO
+            =================================================== */}
+
+        <motion.div
+          data-motion-managed
+          className="mb-3 sm:mb-4"
+          initial={
+            shouldReduceMotion
+              ? false
+              : {
+                opacity: 0,
+                y: 18,
+                scale: 0.94,
+              }
+          }
+          animate={{
+            opacity: 1,
+            y: 0,
+            scale: 1,
+          }}
+          transition={
+            shouldReduceMotion
+              ? { duration: 0 }
+              : {
+                duration: 0.6,
+                delay: 0.08,
+                ease: [0.22, 1, 0.36, 1],
+              }
+          }
+        >
+          <Image
+            src="/images/landing/abhijat-marathi-ott-hero-logo.png"
+            alt="Abhijat Marathi OTT"
+            width={280}
+            height={343}
+            priority
+            sizes="(max-width: 639px) 60px, (max-width: 1023px) 72px, 84px"
+            className="h-[4.25rem] w-auto select-none object-contain drop-shadow-[0_12px_28px_rgba(0,0,0,0.45)] sm:h-[4.875rem] lg:h-[5.5rem]"
+          />
+        </motion.div>
+
         {/* ===================================================
             MAIN HEADING
             =================================================== */}

@@ -1,0 +1,13 @@
+services:
+  app:
+    ports: !override
+      - "127.0.0.1:3000:3000"
+    mem_limit: 1800m
+    read_only: false
+    build:
+      args:
+        NEXT_PUBLIC_ALLOW_INDEXING: "false"
+    environment:
+      ENFORCE_PRODUCTION_ENV: "false"
+      NEXT_PUBLIC_ALLOW_INDEXING: "false"
+      NODE_OPTIONS: "--max-old-space-size=1024"

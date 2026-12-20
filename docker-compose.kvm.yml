@@ -1,0 +1,25 @@
+services:
+  postgres:
+    mem_limit: 768m
+    shm_size: 128mb
+    command:
+      - postgres
+      - -c
+      - shared_buffers=128MB
+      - -c
+      - effective_cache_size=512MB
+      - -c
+      - work_mem=4MB
+      - -c
+      - maintenance_work_mem=64MB
+      - -c
+      - max_connections=30
+
+  app:
+    mem_limit: 1800m
+    read_only: false
+    environment:
+      NODE_OPTIONS: "--max-old-space-size=1024"
+
+  nginx:
+    mem_limit: 192m

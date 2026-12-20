@@ -180,16 +180,16 @@ const TOUCHPOINT_ROWS = [
 const MOMENTS_DATA: MomentItem[] = [
   {
     id: 1,
-    title: "Partnered with Qualcomm",
+    title: "Abhijat Marathi OTT — Cannes 2026 Launch",
     year: "2026",
-    category: "Digital Advertisements",
-    imageSrc: "/images/digital-marketing/Image2.png",
+    category: "International Outreach",
+    imageSrc: "/cannes/cannes-red-carpet-group-01.jpg",
   },
   {
     id: 2,
-    title: "Suman Cultural Utsav",
-    year: "2026",
-    category: "Culture",
+    title: "Abhijat Marathi OTT Digital Growth",
+    year: "2025–2026",
+    category: "Audience Development",
     imageSrc: "/images/digital-marketing/Image3.png",
   },
   {
@@ -201,14 +201,14 @@ const MOMENTS_DATA: MomentItem[] = [
   },
   {
     id: 4,
-    title: "Global Leadership Summit",
-    year: "2025",
-    category: "Corporate",
-    imageSrc: "/images/media/rhythm-and-roots.png",
+    title: "Fittam Fit Maharashtra",
+    year: "2026",
+    category: "Original Series",
+    imageSrc: "/images/abhijat-marathi/below-hero/fittam-fit-maharastar.png",
   },
   {
     id: 5,
-    title: "National Heritage Conclave",
+    title: "Regional Cultural Outreach",
     year: "2025",
     category: "Public Engagement",
     imageSrc: "/images/media/stories-unplugged.png",
@@ -219,37 +219,23 @@ const TESTIMONIALS: TestimonialCard[] = [
   {
     id: 1,
     quote:
-      "“The team understood our communication goals and brought fresh ideas to the table. Their collaborative approach helped us develop a clearer direction for our digital presence. What stood out was their willingness to understand the brief before suggesting solutions. The discussions were focused, creative and aligned with our campaign objectives.”",
-    name: "V Reddy",
-    role: "Marketing Manager",
+      "“Working with Suman Entertainment and Media and Kedar Joshi has been a wonderful experience. Their professionalism, creative approach, and understanding of influencer collaborations make them a trusted partner. I look forward to more successful collaborations with the team.”",
+    name: "Deesha Katkar",
+    role: "Influencer",
   },
   {
     id: 2,
     quote:
-      "“What stood out was their willingness to understand the brief before suggesting solutions. The discussions were focused, creative and aligned with our campaign objectives. The focus on storytelling and audience relevance made our conversations more meaningful. It was refreshing to explore content ideas with both creativity and purpose.”",
-    name: "Nivedita Kulkarni",
-    role: "Entrepreneur",
-  },
-  {
-    id: 3,
-    quote:
-      "“The focus on storytelling and audience relevance made our conversations more meaningful. It was refreshing to explore content ideas with both creativity and purpose.”",
+      "“My Cannes experience with Suman Entertainment and Media was truly memorable. Suman’s professionalism and dedication to showcasing Marathi entertainment on a global platform made the journey special.”",
     name: "Prajakta Mali",
     role: "Actress",
   },
   {
-    id: 4,
+    id: 3,
     quote:
-      "“The team approached our communication requirements with a practical mindset. Understanding the audience and choosing the right way to reach them were important parts of the discussion.”",
-    name: "Priya Sah",
-    role: "Content and Marketing Expert",
-  },
-  {
-    id: 5,
-    quote:
-      "“Understanding the audience and choosing the right way to reach them were important parts of the discussion. Their structured approach to digital marketing and omnichannel communication helped us achieve measurable reach and engagement.”",
-    name: "Jayant Waghdhare",
-    role: "Marketing Head",
+      "“It’s been a great experience working with Suman Entertainment and Media on Abhijat Marathi’s Fittam Fit Maharashtra. I appreciate the team’s professionalism, creativity, and passion for bringing engaging Marathi content to audiences. Looking forward to continuing this wonderful association!”",
+    name: "Madhavi Nimkar",
+    role: "Actress",
   },
 ];
 
@@ -851,7 +837,7 @@ export default function DigitalMarketingClient({
                 <TextReveal
                   as="h1"
                   id="hero-heading"
-                  text="We partnered with X Company"
+                  text="Integrated Digital Growth & Brand Positioning"
                   effect="mask"
                   split="words"
                   style={{
@@ -1702,8 +1688,8 @@ export default function DigitalMarketingClient({
           className="w-full bg-white py-24 sm:py-28 overflow-hidden"
         >
           <div className="w-full overflow-hidden">
-            <div className="testimonial-marquee px-6">
-              {[...TESTIMONIALS, ...TESTIMONIALS].map((card, idx) => (
+            <div className="testimonial-marquee">
+              {[...TESTIMONIALS, ...TESTIMONIALS, ...TESTIMONIALS, ...TESTIMONIALS].map((card, idx) => (
                 <div
                   key={`${card.id}-${idx}`}
                   style={{

@@ -8,6 +8,7 @@ import React, { useState, useEffect } from "react";
 import { useReducedMotion } from "framer-motion";
 import { NewsBlogsSection } from "@/components/landing/news-blogs-section";
 import { DIGITAL_MEDIA_NETWORKS_FAQS } from "@/config/route-faqs";
+import { BRAND_TESTIMONIALS } from "@/data/brand-testimonials";
 import type { CmsFeaturedInsight, CmsMarketingPage } from "@/types/cms";
 
 
@@ -124,57 +125,12 @@ const PROCESS_STEPS: ProcessStep[] = [
     },
 ];
 
-const TESTIMONIALS: TestimonialCard[] = [
-    {
-        id: 0,
-        quote:
-            "“Working with the team felt collaborative from the beginning. They understood our content vision and helped us explore opportunities to connect with a wider digital audience.”",
-        name: "Neha Kulkarni",
-        role: "Independent Content Creator",
-    },
-    {
-        id: 1,
-        quote:
-            "“What stood out was the team's focus on the bigger picture—not just creating content, but thinking about how it can be presented, published and discovered across digital platforms.”",
-        name: "M Saraf",
-        role: "Media & Publishing Professional",
-    },
-    {
-        id: 2,
-        quote:
-            "“The team values communication and creative alignment. Their approach makes it easier to discuss ideas, understand expectations and explore meaningful digital collaborations.”",
-        name: "Sneha",
-        role: "Social Media & Creator Partnerships Consultant",
-    },
-    {
-        id: 3,
-        quote:
-            "“Their structured approach to channel management and audience retention helped us turn scattered uploads into a consistent, high-performing digital media property.”",
-        name: "Rohan Verma",
-        role: "Digital Media Producer",
-    },
-    {
-        id: 4,
-        quote:
-            "“From content packaging to monetisation strategy, the clarity and execution speed they brought to our creator network made a measurable difference within weeks.”",
-        name: "Ananya Sharma",
-        role: "Head of Creator Relations",
-    },
-    {
-        id: 5,
-        quote:
-            "“Partnering on our podcast network launch gave us the operational backbone we needed to focus purely on storytelling while they handled distribution and growth.”",
-        name: "Vikramaditya Joshi",
-        role: "Podcast Host & Executive Producer",
-    },
-    {
-        id: 6,
-        quote:
-            "“They treat every channel like a long-term media asset. Their insights on multi-platform publishing unlocked entirely new revenue streams for our catalogue.”",
-        name: "Priya Nair",
-        role: "Digital Publishing Lead",
-    },
-];
+const TESTIMONIALS: TestimonialCard[] = BRAND_TESTIMONIALS.map((item, idx) => ({
+    id: idx,
+    quote: `“${item.quote}”`,
+    name: item.name,
+    role: item.role,
+}));
 
 const FAQ_ITEMS: FaqItem[] = DIGITAL_MEDIA_NETWORKS_FAQS;
 
@@ -1064,7 +1020,7 @@ export default function DigitalMediaNetworksClient({
                     }}
                 >
                     <div className="marquee-track">
-                        {[...TESTIMONIALS, ...TESTIMONIALS].map((item, idx) => (
+                        {[...TESTIMONIALS, ...TESTIMONIALS, ...TESTIMONIALS, ...TESTIMONIALS].map((item, idx) => (
                             <div
                                 key={`${item.id}-${idx}`}
                                 style={{

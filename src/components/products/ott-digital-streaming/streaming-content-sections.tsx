@@ -454,7 +454,7 @@ const SHOW_CONTENT_ITEMS = [
             "/images/abhijat-marathi/below-hero/round-table.png",
     },
     {
-        title: "Fittam Fit MAHARASTAR",
+        title: "Fittam Fit Maharashtra",
         category: "Abhijat Marathi Shows",
         image:
             "/images/abhijat-marathi/below-hero/fittam-fit-maharastar.png",

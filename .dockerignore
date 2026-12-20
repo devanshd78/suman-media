@@ -33,3 +33,12 @@ tsconfig.tsbuildinfo
 docs
 reports
 *.md
+
+infrastructure/nginx/certs/
+**/*.pem
+**/*.key
+*.dump
+*.zip
+*.tar.gz
+backups/
+.env.preview

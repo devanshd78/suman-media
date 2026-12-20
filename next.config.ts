@@ -54,6 +54,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
 
   experimental: {
+    webpackMemoryOptimizations: true,
+    cpus: 1,
     /*
      * This project lives on a volume that creates AppleDouble `._*` files.
      * Those files break Turbopack's numeric persistence database filenames
