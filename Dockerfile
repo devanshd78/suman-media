@@ -8,6 +8,7 @@ COPY package*.json ./
 RUN if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
 
 FROM base AS builder
+ENV NODE_OPTIONS="--max-old-space-size=3072"
 COPY --from=dependencies /app/node_modules ./node_modules
 COPY . .
 ARG NEXT_PUBLIC_SITE_URL=http://localhost:3000
