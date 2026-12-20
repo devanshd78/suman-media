@@ -1066,9 +1066,9 @@ export function PartnerPageContent() {
           <IntersectionReveal className={styles.statsRow}>
             <div className={styles.statItem}>
               <strong>
-                <AnimatedStatNumber value={300} suffix="+" />
+                <AnimatedStatNumber value={150} suffix="+" />
               </strong>
-              <span>Film Entertainment Content</span>
+              <span>Films Acquired</span>
             </div>
             <div className={styles.statItem}>
               <strong>
@@ -1078,9 +1078,9 @@ export function PartnerPageContent() {
             </div>
             <div className={styles.statItem}>
               <strong>
-                <AnimatedStatNumber value={600} suffix="m" delay={260} />
+                <AnimatedStatNumber value={600} suffix="M+" delay={260} />
               </strong>
-              <span>Short-video views</span>
+              <span>Short-Video Ecosystem Views</span>
             </div>
           </IntersectionReveal>
         </div>
@@ -1117,7 +1117,7 @@ export function PartnerPageContent() {
               >
                 <EcosystemHeader
                   title="Abhijat Marathi OTT"
-                  description="A dedicated Marathi OTT platform bringing 300+ films, original programming and regional stories to audiences in India and around the world."
+                  description="A dedicated Marathi OTT platform bringing 150+ films, original programming, non-fiction, podcasts and live streaming to audiences in India and around the world."
                   href="/products/ott-digital-platforms-streaming"
                 />
                 <MediaRail

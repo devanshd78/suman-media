@@ -18,7 +18,7 @@ const steps = [
 
 // Images and expansion weights from the monetization content gallery.
 const cases = [
-  { image: "/images/capital-market/american-stock-exchange.jpg", title: "How We Helped Laminar IPO with 50X Growth" },
+  { image: "/images/capital-market/american-stock-exchange.jpg", title: "IPO & Investor Communications Readiness" },
   { image: "/images/monetization/platform-experience.jpg", title: "Platform Experience" },
   { image: "/images/monetization/digital-distribution.jpg", title: "Digital Distribution" },
   { image: "/images/monetization/audience-growth.jpg", title: "Audience Growth" },

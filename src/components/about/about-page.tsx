@@ -3,7 +3,7 @@
 
 import { LocalizedContent } from "@/components/localization/localized-content";
 import { ClientLogoMarquee } from "@/components/shared/client-logo-marquee";
-import Link from "@/components/navigation/website-link";
+// import Link from "@/components/navigation/website-link";
 import Image from "@/components/ui/image";
 import {
   motion,
@@ -56,6 +56,7 @@ type TimelineItem = {
 type ImageSlide = {
   src: string;
   alt: string;
+  objectPosition?: string;
 };
 
 const BRAND_LOGOS = [
@@ -122,22 +123,27 @@ const GLOBAL_REACH_IMAGES: ImageSlide[] = [
   {
     src: "/images/about/global-reach-press.webp",
     alt: "Suman Entertainment at the Bharat Pavilion media event",
+    objectPosition: "center 22%",
   },
   {
     src: "/images/about/global-reach-launch.webp",
     alt: "Abhijat Marathi launch ceremony with Government of Maharashtra representatives",
+    objectPosition: "center 32%",
   },
   {
     src: "/images/about/mission-01.webp",
     alt: "Suman Entertainment delegation at an international cultural event",
+    objectPosition: "center 18%",
   },
   {
     src: "/images/about/mission-02.webp",
     alt: "Guests at an international media and cultural event",
+    objectPosition: "center 20%",
   },
   {
     src: "/images/about/mission-03.webp",
     alt: "Suman Entertainment representatives at an international gathering",
+    objectPosition: "center 20%",
   },
 ];
 
@@ -776,6 +782,7 @@ function StickyGlobalReach() {
                           fill
                           sizes="(min-width: 1024px) 44vw, 46vw"
                           className={styles.coverImage}
+                          style={item.objectPosition ? { objectPosition: item.objectPosition } : undefined}
                         />
                       </figure>
                     ),
@@ -799,6 +806,7 @@ function StickyGlobalReach() {
                         fill
                         sizes="(min-width: 1024px) 48vw, 49vw"
                         className={styles.coverImage}
+                        style={item.objectPosition ? { objectPosition: item.objectPosition } : undefined}
                       />
                     </figure>
                   ))}
@@ -982,6 +990,7 @@ function TimelineSection() {
   )}</LocalizedContent>;
 }
 
+/*
 function LeadershipSection() {
   return <LocalizedContent>{(
     <section id="leadership" className={`${styles.leadershipSection} site-section`}>
@@ -1023,6 +1032,7 @@ function LeadershipSection() {
     </section>
   )}</LocalizedContent>;
 }
+*/
 
 function NotablePersonalitiesSection() {
   return <LocalizedContent>{(
@@ -1159,7 +1169,7 @@ export function AboutPageContent({
       </div>
       <MissionSection />
       <TimelineSection />
-      <LeadershipSection />
+      {/* <LeadershipSection /> */}
       <NotablePersonalitiesSection />
       <GovernmentSection />
       <LandingMediaCoverageSection content={home?.mediaCoverage ?? ABOUT_MEDIA_COVERAGE} compact />

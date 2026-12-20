@@ -1,12 +1,9 @@
 
 import { LocalizedContent } from "@/components/localization/localized-server-content";
+import { VERIFIED_ECOSYSTEM_STATS } from "@/data/brand-testimonials";
 import { plusJakartaSans as body, plusJakartaSans as display } from "@/lib/fonts";
 
 import { AnimatedStatNumber } from "./animated-stat-number";
-
-/* =========================================================
-   FONTS
-   ========================================================= */
 
 /* =========================================================
    TYPES
@@ -18,7 +15,11 @@ type Stat = {
   prefix?: string | null;
   suffix?: string | null;
   label: string;
+  decimals?: number;
+  useGrouping?: boolean;
 };
+
+const PLACEHOLDER_STAT_VALUES = new Set([999]);
 
 /* =========================================================
    STATS SECTION
@@ -29,7 +30,7 @@ export function StatsSection({
 }: {
   stats?: Stat[] | null;
 }) {
-  const validStats =
+  const cmsStats =
     stats
       ?.filter(
         (stat) =>
@@ -38,6 +39,14 @@ export function StatsSection({
           Boolean(stat.label?.trim()),
       )
       .slice(0, 4) ?? [];
+
+  const hasPlaceholderCmsStats =
+    cmsStats.length === 0 ||
+    cmsStats.some((stat) => PLACEHOLDER_STAT_VALUES.has(stat.value));
+
+  const validStats: Stat[] = hasPlaceholderCmsStats
+    ? [...VERIFIED_ECOSYSTEM_STATS]
+    : cmsStats;
 
   if (!validStats.length) {
     return null;
@@ -182,6 +191,8 @@ export function StatsSection({
                 value={stat.value}
                 prefix={stat.prefix}
                 suffix={stat.suffix}
+                decimals={stat.decimals}
+                useGrouping={stat.useGrouping}
                 delay={index * 130}
               />
             </dd>

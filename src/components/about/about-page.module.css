@@ -360,8 +360,8 @@
 }
 
 .globalCardSlide .coverImage {
-  object-fit: contain;
-  object-position: center center;
+  object-fit: cover;
+  object-position: center 22%;
 }
 
 
