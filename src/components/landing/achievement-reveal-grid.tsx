@@ -406,38 +406,6 @@ export function AchievementRevealGrid({
             </p>
           ) : null}
 
-          <Link href={ctaHref}
-            className="
-    relative
-    z-20
-    mt-9
-    inline-flex
-    items-center
-    gap-1.5
-    py-2
-
-    text-[0.875rem]
-    font-semibold
-    leading-[1.25rem]
-    text-[#171717]
-
-    transition-opacity
-    duration-300
-    hover:opacity-60
-
-    focus-visible:outline
-    focus-visible:outline-2
-    focus-visible:outline-offset-4
-    focus-visible:outline-[#8F6C1A]
-
-    sm:text-[1rem]
-    sm:leading-[1.5rem]
-    lg:mt-11
-  "
-          >
-            <span>{ctaLabel}</span>
-            <ArrowRightIcon />
-          </Link>
         </div>
       </div>
 
