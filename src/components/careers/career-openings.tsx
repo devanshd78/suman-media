@@ -148,7 +148,7 @@ export function CareerOpenings({ openings }: { openings?: CmsCareerOpening[] }) 
                         }
                         className={`${inter.className} inline-flex h-12 w-full items-center justify-center gap-2 px-1 text-sm font-semibold text-white sm:w-auto sm:min-w-[8rem]`}
                       >
-                        <span>View details</span>
+                        <span>View Details</span>
                         <span
                           onMouseEnter={() => setHoveredIndex(index)}
                           onMouseLeave={() => setHoveredIndex(null)}
@@ -179,7 +179,7 @@ export function CareerOpenings({ openings }: { openings?: CmsCareerOpening[] }) 
                             lineHeight: "var(--Line-height-Small, 1.5rem)",
                           }}
                         >
-                          <span>Apply now</span>
+                          <span>Apply Now</span>
                           <CaretRightIcon
                             aria-hidden="true"
                             size={18}
@@ -207,7 +207,7 @@ export function CareerOpenings({ openings }: { openings?: CmsCareerOpening[] }) 
                             lineHeight: "var(--Line-height-Small, 1.5rem)",
                           }}
                         >
-                          <span>Apply now</span>
+                          <span>Apply Now</span>
                           <CaretRightIcon
                             aria-hidden="true"
                             size={18}

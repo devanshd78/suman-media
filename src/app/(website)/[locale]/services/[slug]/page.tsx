@@ -52,7 +52,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
           title={service.title}
           description={service.description}
           backHref="/#capabilities"
-          backLabel="View all services"
+          backLabel="View All Services"
         />
       </>
     </LocalizedContent>

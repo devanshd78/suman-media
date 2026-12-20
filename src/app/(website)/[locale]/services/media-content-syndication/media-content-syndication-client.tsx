@@ -80,7 +80,7 @@ const BOTTOM_ROW_CARDS: FormatCard[] = [
 const WORK_SHOWCASE_ITEMS: WorkShowcaseItem[] = [
   {
     id: 'work-1',
-    title: 'OFF BEAT I ghatak',
+    title: 'OFF BEAT I Ghatak',
     year: '2026',
     category: 'Documentary',
     image: '/images/media/off-beat-ghatak.png',
@@ -680,7 +680,7 @@ export default function MediaContentClient({
 
         <div className="cta-banner-container">
           <div className="cta-banner-left">
-            <TextReveal as="h2" id="cta-banner-heading" className="cta-banner-heading" text={"Have a Story to Share\nWith the World?"} effect="mask" split="words" />
+            <TextReveal as="h2" id="cta-banner-heading" className="cta-banner-heading" text={"Have a Story to Share\nwith the World?"} effect="mask" split="words" />
             <p className="cta-banner-subtext">
               Let&apos;s explore opportunities across content, production and distribution.
             </p>

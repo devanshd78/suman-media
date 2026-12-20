@@ -756,11 +756,9 @@ function ServiceFrame({
             ],
 
           color:
-            [3, 4, 6].includes(
-              item.number,
-            )
-              ? "#151515"
-              : "#fff",
+            item.number === 8
+              ? "#fff"
+              : "#000",
 
           pointerEvents:
             active
@@ -846,7 +844,7 @@ export function ServicesScrollGallery({
 
   const currentHeading =
     heading?.trim() ||
-    "What we really do?";
+    "What We Really Do?";
 
   /* ==========================================================
      RESPONSIVE MEASUREMENT
@@ -1074,7 +1072,7 @@ export function ServicesScrollGallery({
   const headingText =
     currentHeading.toLowerCase() ===
       "what we really do?"
-      ? "What we\nreally do?"
+      ? "What We\nReally Do?"
       : currentHeading;
 
   const staticHeadingMarkup = (
@@ -1087,6 +1085,7 @@ export function ServicesScrollGallery({
           key={`${line}-${index}`}
           className={index > 0 ? "block" : undefined}
         >
+          {index > 0 ? " " : null}
           {line}
         </span>
       ))}

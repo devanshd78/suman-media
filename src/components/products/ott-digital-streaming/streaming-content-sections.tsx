@@ -177,42 +177,42 @@ const LOGO =
 const HERO_SLIDES = [
     {
         image: "/images/abhijat-marathi/abhijat-marathi-gallery-1.png",
-        badge: "Abhijat marathi cinema",
+        badge: "Abhijat Marathi Cinema",
         title: "Tu Fakt Ho Mhan",
         description:
-            "Rahul, A Younger Man Falls in Love with a Girl Whose Father Generously Supports him with Housing and Education. However, the Story Takes a Dramatic Turn.",
+            "Rahul, a younger man, falls in love with a girl whose father generously supports him with housing and education. However, the story takes a dramatic turn.",
     },
     {
         image: "/images/abhijat-marathi/abhijat-marathi-gallery-2.png",
-        badge: "Abhijat marathi cinema",
+        badge: "Abhijat Marathi Cinema",
         title: "Mumbai Te Mauritius",
         description:
             "A Marathi story that travels beyond familiar boundaries, bringing together relationships, humour, emotion and an unforgettable journey.",
     },
     {
         image: "/images/abhijat-marathi/abhijat-marathi-gallery-3.png",
-        badge: "Marathi cinema · Romantic",
+        badge: "Marathi Cinema · Romantic",
         title: "Ratri Cha Paus",
         description:
             "A moving Marathi romance shaped by rain, relationships and emotions that slowly uncover the choices connecting two lives.",
     },
     {
         image: "/images/abhijat-marathi/abhijat-marathi-gallery-4.png",
-        badge: "World cinema · Horror",
-        title: "Curse Of the Nun",
+        badge: "World Cinema · Horror",
+        title: "Curse of the Nun",
         description:
             "A dark supernatural story where disturbing events and buried secrets draw its characters deeper into an unsettling mystery.",
     },
     {
         image: "/images/abhijat-marathi/abhijat-marathi-gallery-5.png",
-        badge: "Abhijat marathi cinema",
+        badge: "Abhijat Marathi Cinema",
         title: "Gupchup - Gupchup",
         description:
             "A lively Marathi entertainment experience filled with characters, comedy and moments designed for audiences to enjoy together.",
     },
     {
         image: "/images/abhijat-marathi/abhijat-marathi-gallery-6.png",
-        badge: "World cinema",
+        badge: "World Cinema",
         title: "AntiMatter",
         description:
             "A thought-provoking cinematic experience exploring uncertainty, identity and the consequences of stepping beyond the known.",
@@ -237,7 +237,7 @@ const SHOW_HERO_SLIDES = [
         image:
             "/images/landing/client/abhijat-marathi-streaming.png",
         badge:
-            "Abhijat marathi shows",
+            "Abhijat Marathi Shows",
         title:
             "Masti Time",
         description:
@@ -247,7 +247,7 @@ const SHOW_HERO_SLIDES = [
         image:
             "/images/media/series-and-streaming-content.png",
         badge:
-            "Abhijat marathi shows",
+            "Abhijat Marathi Shows",
         title:
             "Entertainment Unlimited",
         description:
@@ -257,7 +257,7 @@ const SHOW_HERO_SLIDES = [
         image:
             "/images/landing/client/music-and-audio-library.png",
         badge:
-            "Abhijat marathi shows",
+            "Abhijat Marathi Shows",
         title:
             "Stories That Connect",
         description:
@@ -267,7 +267,7 @@ const SHOW_HERO_SLIDES = [
         image:
             "/images/landing/client/content-production.png",
         badge:
-            "Abhijat marathi shows",
+            "Abhijat Marathi Shows",
         title:
             "Made for Marathi Audiences",
         description:
@@ -277,7 +277,7 @@ const SHOW_HERO_SLIDES = [
         image:
             "/images/landing/client/government-communications.png",
         badge:
-            "Abhijat marathi shows",
+            "Abhijat Marathi Shows",
         title:
             "Watch. Enjoy. Repeat.",
         description:
@@ -297,15 +297,15 @@ const SHOW_HERO_SLIDES = [
 const MUSIC_HERO_SLIDES = [
     {
         image: "/images/abhijat-marathi/music-showcase-hero.png",
-        badge: "Music library",
-        title: "Gulabi saree",
-        description: "sanju rathod",
+        badge: "Music Library",
+        title: "Gulabi Saree",
+        description: "Sanju Rathod",
     },
     {
         image:
             "/images/landing/client/abhijat-marathi-streaming.png",
         badge:
-            "Music library",
+            "Music Library",
         title:
             "Music Feature 02",
         description:
@@ -315,7 +315,7 @@ const MUSIC_HERO_SLIDES = [
         image:
             "/images/media/series-and-streaming-content.png",
         badge:
-            "Music library",
+            "Music Library",
         title:
             "Music Feature 03",
         description:
@@ -325,7 +325,7 @@ const MUSIC_HERO_SLIDES = [
         image:
             "/images/landing/client/music-and-audio-library.png",
         badge:
-            "Music library",
+            "Music Library",
         title:
             "Music Feature 04",
         description:
@@ -335,7 +335,7 @@ const MUSIC_HERO_SLIDES = [
         image:
             "/images/landing/client/content-production.png",
         badge:
-            "Music library",
+            "Music Library",
         title:
             "Music Feature 05",
         description:
@@ -345,7 +345,7 @@ const MUSIC_HERO_SLIDES = [
         image:
             "/images/landing/client/government-communications.png",
         badge:
-            "Music library",
+            "Music Library",
         title:
             "Music Feature 06",
         description:
@@ -430,7 +430,7 @@ const SHOW_CONTENT_ITEMS = [
             "/images/abhijat-marathi/below-hero/swaminchya-paulkhuna.png",
     },
     {
-        title: "युवागिरी with neel",
+        title: "युवागिरी with Neel",
         category: "Abhijat Marathi Shows",
         image:
             "/images/abhijat-marathi/below-hero/yuvagiri-with-neel.png",
@@ -503,7 +503,7 @@ const MUSIC_CONTENT_ITEMS = [
         image: "/images/abhijat-marathi/shaky.png",
     },
     {
-        title: "Nauvari pahija",
+        title: "Nauvari Pahija",
         category: "Music",
         image: "/images/abhijat-marathi/nauvari-pahija.png",
     },
@@ -758,7 +758,7 @@ function ContentCard({
                             }}
                         >
                             <MaskedTextReveal>
-                                Watch now
+                                Watch Now
                             </MaskedTextReveal>
                         </span>
                     </Link>
@@ -986,7 +986,7 @@ function MusicContentCard({
                             }}
                         >
                             <MaskedTextReveal>
-                                Stream now
+                                Stream Now
                             </MaskedTextReveal>
                         </span>
                     </Link>
@@ -1220,7 +1220,7 @@ type HeroSlideItem = {
 ========================================================= */
 
 function HeroButtons({
-    primaryLabel = "Watch now",
+    primaryLabel = "Watch Now",
 }: {
     primaryLabel?: string;
 }) {
@@ -1238,7 +1238,7 @@ function HeroButtons({
         >
             {/* WATCH NOW */}
 
-            <Link href={primaryLabel === "Stream now" ? "https://www.youtube.com/@sumanmusicmarathi" : "https://www.youtube.com/@abhijaatmarathiott"} target="_blank" rel="noopener noreferrer"
+            <Link href={primaryLabel === "Stream Now" ? "https://www.youtube.com/@sumanmusicmarathi" : "https://www.youtube.com/@abhijaatmarathiott"} target="_blank" rel="noopener noreferrer"
                 
                 className="
           flex
@@ -1338,7 +1338,7 @@ function HeroButtons({
                     }}
                 >
                     <MaskedTextReveal>
-                        Learn more
+                        Learn More
                     </MaskedTextReveal>
                 </span>
 
@@ -1356,7 +1356,7 @@ function HeroCarouselBanner({
     slide,
     slideKey,
     prefersReducedMotion,
-    primaryLabel = "Watch now",
+    primaryLabel = "Watch Now",
     objectPosition = "center center",
 }: {
     slide: HeroSlideItem;
@@ -1789,7 +1789,7 @@ export default function StreamingContentSections() {
                                 Welcome to the Abhijat
                                 <br className="hidden sm:block" />
                                 {" "}
-                                marathi universe
+                                Marathi Universe
                             </MaskedTextReveal>
                         </h2>
                     </div>
@@ -1966,7 +1966,7 @@ export default function StreamingContentSections() {
                 slide={currentMusicHero}
                 slideKey={`music-${activeMusicHero}`}
                 prefersReducedMotion={prefersReducedMotion}
-                primaryLabel="Stream now"
+                primaryLabel="Stream Now"
             />
 
             {/* =====================================================

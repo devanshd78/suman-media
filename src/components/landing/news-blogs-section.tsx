@@ -35,10 +35,23 @@ type NewsBlogCardData = {
   id: string;
   image: string;
   imagePosition?: string;
+  category?: string;
+  publishedAt?: string;
   title: string;
   description: string;
   href: string;
 };
+
+function formatNewsDate(dateString?: string) {
+  if (!dateString) return "";
+  const parsed = new Date(dateString);
+  if (Number.isNaN(parsed.getTime())) return "";
+  return new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  }).format(parsed);
+}
 
 type NewsBlogsSectionProps = {
   revealText?: boolean;
@@ -278,21 +291,47 @@ function NewsBlogCard({
 
         <div
           className="
-            pt-4
-
-            sm:pt-5
+            pt-5
           "
         >
+          {(article.category || article.publishedAt) ? (
+            <div
+              className={`
+                ${inter.className}
+                mb-4
+                flex
+                flex-wrap
+                items-center
+                gap-2
+                text-[1rem]
+                font-normal
+                leading-[1.5rem]
+                text-[#969696]
+              `}
+            >
+              {article.category ? (
+                <span className="rounded-[0.5rem] bg-[#EDEDED] px-3 py-1">
+                  {article.category}
+                </span>
+              ) : null}
+              {article.publishedAt ? (
+                <span className="px-1 py-1">
+                  {formatNewsDate(article.publishedAt)}
+                </span>
+              ) : null}
+            </div>
+          ) : null}
+
           {/* =================================================
               TITLE
               ================================================= */}
 
           <h3
             className={`
-              ${inter.className}
+              ${plusJakartaSans.className}
 
               text-[1.125rem]
-              font-semibold
+              font-normal
               leading-[1.625rem]
 
               text-black
@@ -311,7 +350,7 @@ function NewsBlogCard({
           </h3>
 
           {/* =================================================
-              DESCRIPTION / LEARN MORE
+              DESCRIPTION / READ MORE
               ================================================= */}
 
           <div
@@ -320,14 +359,9 @@ function NewsBlogCard({
 
               flex
               w-full
-
+              flex-col
               items-start
-              justify-between
-
-              gap-4
-
-              sm:mt-2
-              sm:gap-5
+              gap-2
             "
           >
             <p
@@ -336,8 +370,7 @@ function NewsBlogCard({
 
                 line-clamp-2
                 min-w-0
-
-                max-w-[72%]
+                w-full
 
                 text-[0.875rem]
                 font-normal
@@ -347,7 +380,6 @@ function NewsBlogCard({
 
                 [font-feature-settings:'liga'_off,'clig'_off]
 
-                sm:max-w-[78%]
                 sm:text-[1rem]
                 sm:leading-[1.5rem]
               `}
@@ -363,37 +395,31 @@ function NewsBlogCard({
               className={`
                 ${inter.className}
 
-                shrink-0
+                inline-flex
+                items-center
+                gap-1
+                pt-1
 
-                text-center
                 text-[0.875rem]
-                font-semibold
-                leading-[1.375rem]
+                font-medium
+                leading-[1.25rem]
 
                 text-[#8F6C1A]
 
-                underline
-                decoration-auto
-                underline-offset-auto
-
                 [font-feature-settings:'liga'_off,'clig'_off]
-                [text-decoration-skip-ink:none]
-                [text-underline-position:from-font]
 
                 transition-opacity
                 duration-200
 
                 group-hover:opacity-65
-
-                sm:text-[1rem]
-                sm:leading-[1.5rem]
               `}
             >
               <TextReveal
                 enabled={revealText}
               >
-                learn more
+                Read More
               </TextReveal>
+              <ArrowIcon />
             </span>
           </div>
         </div>
@@ -459,6 +485,12 @@ export function NewsBlogsSection({
         title:
           item.title,
 
+        category:
+          item.category?.trim() || undefined,
+
+        publishedAt:
+          item.publishedAt || undefined,
+
         description:
           item.excerpt,
 
@@ -485,7 +517,7 @@ export function NewsBlogsSection({
 
   const sectionCtaLabel =
     cta?.label?.trim() ||
-    "view all";
+    "View All";
 
   const sectionCtaHref =
     cta?.href?.trim() ||
@@ -1027,9 +1059,9 @@ export function NewsBlogsSection({
 
             py-2
 
-            text-[0.875rem]
+            text-[1rem]
             font-semibold
-            leading-[1.25rem]
+            leading-[1.5rem]
 
             text-[#8F6C1A]
 

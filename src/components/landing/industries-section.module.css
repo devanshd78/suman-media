@@ -895,6 +895,12 @@
         4.5rem);
   }
 
+  .eyebrow {
+    margin: 0 0 0.25rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
   .heading {
     color: #000;
 
@@ -927,11 +933,34 @@
   .description {
     color: #969696;
 
-    font-size:
-      1.25rem;
+    font-size: 1rem;
 
-    line-height:
-      1.75rem;
+    line-height: 1.5rem;
+  }
+
+  .cta {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+
+  .number {
+    top: 1.25rem;
+    left: 1.25rem;
+
+    color: #000;
+    mix-blend-mode: soft-light;
+
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 2rem;
+  }
+
+  .cardTitle {
+    min-height: 3.75rem;
+    padding-top: 1rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 2rem;
   }
 
   .card {

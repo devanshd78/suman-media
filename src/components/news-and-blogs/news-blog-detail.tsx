@@ -74,7 +74,7 @@ function categoryLabel(
 ) {
     return (
         article.categories?.[0]?.title?.trim() ||
-        "New launches"
+        "New Launches"
     );
 }
 
@@ -419,7 +419,7 @@ function SmallArticleCard({
                 >
                     <span>
                         {post.categories?.[0]
-                            ?.title || "New launches"}
+                            ?.title || "New Launches"}
                     </span>
 
                     <time
@@ -561,7 +561,7 @@ export function NewsBlogDetail({
                                         styles.sidebarEyebrow
                                     }
                                 >
-                                    <TextReveal as="span" text="Related articles" effect="mask" split="words" />
+                                    <TextReveal as="span" text="Related Articles" effect="mask" split="words" />
                                 </h2>
 
                                 <Link
@@ -569,7 +569,7 @@ export function NewsBlogDetail({
                                     className={
                                         styles.sidebarArrowButton
                                     }
-                                    aria-label="View all related articles"
+                                    aria-label="View All Related Articles"
                                 >
                                     <Arrow />
                                 </Link>
@@ -642,7 +642,7 @@ export function NewsBlogDetail({
                                 >
                                     <Arrow direction="left" />
                                     <span>
-                                        Previous article
+                                        Previous Article
                                     </span>
                                 </Link>
                             ) : null}
@@ -655,7 +655,7 @@ export function NewsBlogDetail({
                                     data-align="right"
                                 >
                                     <span>
-                                        Next article
+                                        Next Article
                                     </span>
                                     <Arrow />
                                 </Link>
@@ -675,11 +675,11 @@ export function NewsBlogDetail({
                         className={`${styles.exploreHeading} ${styles.sectionReveal}`}
                     >
                         <h2 id="explore-other-articles-heading">
-                            <TextReveal as="span" text="Explore other articles" effect="mask" split="words" />
+                            <TextReveal as="span" text="Explore Other Articles" effect="mask" split="words" />
                         </h2>
 
                         <Link href="/news-and-blogs">
-                            View all
+                            View All
                         </Link>
                     </div>
 

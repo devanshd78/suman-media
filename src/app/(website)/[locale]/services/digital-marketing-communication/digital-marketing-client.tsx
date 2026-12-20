@@ -1,6 +1,7 @@
 "use client";
 
 import { PreFooterBanner } from "@/components/shared/pre-footer-banner";
+import { ClientLogoMarquee } from "@/components/shared/client-logo-marquee";
 import {
   LocalizedContent,
 } from "@/components/localization/localized-content";
@@ -171,9 +172,9 @@ const PROCESS_PILLARS: ProcessPillar[] = [
 ];
 
 const TOUCHPOINT_ROWS = [
-  ["Social media creatives", "Content series", "Digital advertisements"],
-  ["Search campaign examples", "Public awareness communication"],
-  ["Brand storytelling and content", "Digital outreach materials"],
+  ["Social Media Creatives", "Content Series", "Digital Advertisements"],
+  ["Search Campaign Examples", "Public Awareness Communication"],
+  ["Brand Storytelling & Content", "Digital Outreach Materials"],
 ];
 
 const MOMENTS_DATA: MomentItem[] = [
@@ -181,7 +182,7 @@ const MOMENTS_DATA: MomentItem[] = [
     id: 1,
     title: "Partnered with Qualcomm",
     year: "2026",
-    category: "Digital advertisements",
+    category: "Digital Advertisements",
     imageSrc: "/images/digital-marketing/Image2.png",
   },
   {
@@ -506,10 +507,6 @@ export default function DigitalMarketingClient({
               align-items: flex-start !important;
               gap: 2rem !important;
             }
-            .digital-logos-strip {
-              padding: 2rem 1.5rem !important;
-              gap: 2rem !important;
-            }
             .capabilities-section-container {
               padding: 4rem 1.5rem !important;
               gap: 3.5rem !important;
@@ -524,18 +521,6 @@ export default function DigitalMarketingClient({
             .capability-open-box {
               padding: 1.5rem 1rem !important;
             }
-          }
-          .digital-logos-strip {
-            display: flex;
-            width: 100%;
-            max-width: 100%;
-            padding: 2.625rem clamp(1.5rem, 4vw, 3.5rem);
-            justify-content: center;
-            align-items: center;
-            background: #FFF;
-            gap: clamp(2rem, 5vw, 4.5rem);
-            flex-wrap: wrap;
-            box-sizing: border-box;
           }
           .capabilities-section-container {
             display: flex;
@@ -946,70 +931,9 @@ export default function DigitalMarketingClient({
             ========================================================= */}
         <section
           aria-label="Partner Brand Logos"
-          className="w-full bg-white flex justify-center border-b border-black/[0.04] overflow-hidden"
+          className="w-full bg-white border-b border-black/[0.04] overflow-hidden"
         >
-          <motion.div
-            className="digital-logos-strip"
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.08 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          >
-            {/* 1. AWS */}
-            <div className="flex items-center justify-center shrink-0">
-              <Image
-                src="/images/partners/company/company-gallery-1.svg"
-                alt="Amazon Web Services"
-                width={80}
-                height={36}
-                className="object-contain"
-              />
-            </div>
-
-            {/* 2. Government of Maharashtra */}
-            <div className="flex items-center justify-center shrink-0">
-              <Image
-                src="/images/partners/company/company-gallery-2.svg"
-                alt="Government of Maharashtra"
-                width={88}
-                height={88}
-                className="w-[5.5rem] h-[5.5rem] aspect-square -rotate-[0.003deg] object-contain"
-              />
-            </div>
-
-            {/* 3. Laminar */}
-            <div className="flex items-center justify-center shrink-0">
-              <Image
-                src="/images/partners/company/company-gallery-3.svg"
-                alt="Laminar"
-                width={189}
-                height={74}
-                className="w-[11.8125rem] h-[4.625rem] aspect-[189/74] -rotate-[0.003deg] object-contain"
-              />
-            </div>
-
-            {/* 4. Z मराठी Orange Logo Box */}
-            <div className="flex items-center justify-center shrink-0">
-              <Image
-                src="/images/partners/company/company-gallery-4.svg"
-                alt="Z मराठी"
-                width={88}
-                height={54}
-                className="w-[5.5rem] h-[3.375rem] aspect-[44/27] -rotate-[0.003deg] object-contain"
-              />
-            </div>
-
-            {/* 5. Festival de Cannes */}
-            <div className="flex items-center justify-center shrink-0">
-              <Image
-                src="/images/partners/company/company-gallery-5.svg"
-                alt="Festival de Cannes"
-                width={116}
-                height={38}
-                className="object-contain"
-              />
-            </div>
-          </motion.div>
+          <ClientLogoMarquee theme="light" ariaLabel="Partner Brand Logos" />
         </section>
 
         {/* =========================================================
@@ -1931,7 +1855,7 @@ export default function DigitalMarketingClient({
                     margin: "0 0 1rem 0",
                   }}
                 >
-                  <TextReveal as="span" text="Questions people asked?" effect="mask" split="words" />
+                  <TextReveal as="span" text="Questions People Asked?" effect="mask" split="words" />
                 </h2>
 
                 <p
@@ -1947,7 +1871,7 @@ export default function DigitalMarketingClient({
                     margin: 0,
                   }}
                 >
-                  still have a quarry?{" "}
+                  Still have a query?{" "}
                   <a
                     href="mailto:Contact@sumanentertainment.com"
                     style={{

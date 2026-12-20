@@ -742,7 +742,7 @@ export default function DigitalMediaNetworksClient({
                                                         lineHeight: "var(--Line-height-Small, 1.5rem)",
                                                     }}
                                                 >
-                                                    Contact us
+                                                    Contact Us
                                                 </span>
 
                                                 <svg
@@ -1237,7 +1237,7 @@ export default function DigitalMediaNetworksClient({
                                 margin: "0 0 1rem 0",
                             }}
                         >
-                            <TextReveal as="span" text="Questions people asked?" effect="mask" split="words" />
+                            <TextReveal as="span" text="Questions People Asked?" effect="mask" split="words" />
                         </h2>
 
                         {/* Subtext */}

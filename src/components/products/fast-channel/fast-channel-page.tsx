@@ -164,7 +164,7 @@ const CHANNELS: readonly Channel[] = [
 const NEWS: readonly NewsItem[] = [
   {
     id: "suman-media-ecosystem",
-    category: "New launches",
+    category: "New Launches",
     date: "Aug 7, 2026",
     title: "Suman Entertainment & Media Pvt. Ltd.",
     excerpt:
@@ -174,9 +174,9 @@ const NEWS: readonly NewsItem[] = [
   },
   {
     id: "kedar-joshi-cannes",
-    category: "New launches",
+    category: "New Launches",
     date: "Aug 7, 2026",
-    title: "Why Kedar Joshi wore this outfit?",
+    title: "Why Kedar Joshi Wore This Outfit?",
     excerpt:
       "A closer look at the Cannes 2026 appearance and the cultural thinking behind a distinctive international red-carpet moment.",
     image: "/images/fast-channel/news-kedar.webp",
@@ -184,7 +184,7 @@ const NEWS: readonly NewsItem[] = [
   },
   {
     id: "digital-platforms-ott",
-    category: "New launches",
+    category: "New Launches",
     date: "Aug 7, 2026",
     title: "Digital Platforms and OTT",
     excerpt:
@@ -649,7 +649,7 @@ function NewsCard({ item }: { item: NewsItem }) {
         <p>{item.excerpt}</p>
 
         <span className={styles.readMore}>
-          Read more
+          Read More
           <ArrowIcon />
         </span>
       </Link>
@@ -674,7 +674,7 @@ function LatestAnnouncements() {
 
         <motion.div data-motion-managed variants={childVariants}>
           <Link href="/news-and-blogs" className={styles.viewAll}>
-            View all
+            View All
             <ArrowIcon />
           </Link>
         </motion.div>

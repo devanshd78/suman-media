@@ -308,11 +308,11 @@ export function IndustriesSection({
 
   const resolvedEyebrow =
     eyebrow?.trim() ||
-    "Industries we work with";
+    "Industries We Work With";
 
   const resolvedHeading =
     heading?.trim() ||
-    "The Industries we work with?";
+    "The Industries We Work With?";
 
   const resolvedDescription =
     description?.trim() ||

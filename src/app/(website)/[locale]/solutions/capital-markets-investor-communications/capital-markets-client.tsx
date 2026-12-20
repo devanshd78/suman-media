@@ -160,7 +160,7 @@ export default function CapitalMarketsClient({
                 transition={{ duration: 0.54, delay: 0.38, ease: HERO_EASE }}
               >
                 <Link href="/contact" className="text-link">
-                  <span>Partner with us</span>
+                  <span>Partner with Us</span>
                   <ArrowIcon />
                 </Link>
               </motion.div>
@@ -206,7 +206,7 @@ export default function CapitalMarketsClient({
             <div className="campaign-intro">
               <TextReveal
                 as="h2"
-                text={"Launch & Communicate\nCampaigns effortlessly."}
+                text={"Launch & Communicate\nCampaigns Effortlessly."}
                 effect="mask"
                 split="words"
               />
@@ -750,7 +750,7 @@ function CampaignCard({ campaign }: { campaign: Campaign }) {
           </div>
 
           <Link href="/contact" className="contact-link">
-            <span>Contact us</span>
+            <span>Contact Us</span>
             <ArrowIcon />
           </Link>
         </div>

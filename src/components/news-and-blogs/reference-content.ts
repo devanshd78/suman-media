@@ -64,7 +64,7 @@ export const REFERENCE_POSTS: InsightListItem[] = [
     "Abhijat Marathi at Cannes 2026",
     "abhijat-marathi-at-cannes-2026",
     "/cannes/cannes-red-carpet-group-01.jpg",
-    "New launches",
+    "New Launches",
     true,
     "A look at Abhijat Marathi's Cannes 2026 presence, from the Bharat Pavilion to red-carpet moments celebrating Marathi culture on a global stage.",
   ),
@@ -82,7 +82,7 @@ export const REFERENCE_POSTS: InsightListItem[] = [
     "Inside the Bharat Pavilion at Cannes",
     "inside-bharat-pavilion-cannes-2026",
     "/cannes/cannes-pavilion-guests-01.jpg",
-    "New launches",
+    "New Launches",
     true,
     "Conversations, meetings and cultural exchange from the Bharat Pavilion during Cannes 2026.",
   ),
@@ -91,7 +91,7 @@ export const REFERENCE_POSTS: InsightListItem[] = [
     "Marathi Culture on the Cannes Red Carpet",
     "marathi-culture-cannes-red-carpet",
     "/cannes/cannes-red-carpet-blue-look-01.jpg",
-    "New launches",
+    "New Launches",
     true,
     "A visual moment from the Cannes red carpet bringing regional identity and contemporary presentation together.",
   ),
@@ -107,7 +107,7 @@ export const REFERENCE_POSTS: InsightListItem[] = [
     "A Cannes Moment in Blue",
     "cannes-moment-in-blue",
     "/cannes/cannes-red-carpet-blue-look-02.jpg",
-    "New launches",
+    "New Launches",
   ),
   item(
     "reference-group-two",
@@ -128,7 +128,7 @@ export const REFERENCE_POSTS: InsightListItem[] = [
     "Cannes Riviera Portraits",
     "cannes-riviera-portraits",
     "/cannes/cannes-riviera-portrait-01.jpg",
-    "New added",
+    "New Added",
   ),
   item(
     "reference-press-one",
@@ -163,7 +163,7 @@ export const REFERENCE_POSTS: InsightListItem[] = [
     "Building a Global Moment for Regional Storytelling",
     "global-moment-regional-storytelling-case-study",
     "/cannes/cannes-riviera-portrait-01.jpg",
-    "Case study",
+    "Case Study",
   ),
 ];
 
@@ -294,7 +294,7 @@ export function getReferenceArticle(slug: string): InsightDetail | null {
 
 export const REFERENCE_FAQ: CmsFaqSection = {
   eyebrow: "FAQ",
-  heading: "Questions people asked?",
+  heading: "Questions People Asked?",
   contactText: "Still have a query?",
   contactEmail: "Contact@sumanentertainment.com",
   items: [

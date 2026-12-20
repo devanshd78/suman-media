@@ -7,7 +7,7 @@
   },
   "about": {
     "path": "/about",
-    "label": "About us",
+    "label": "About Us",
     "category": "company",
     "aliases": []
   },
@@ -19,13 +19,13 @@
   },
   "contact": {
     "path": "/contact",
-    "label": "Contact us",
+    "label": "Contact Us",
     "category": "company",
     "aliases": []
   },
   "contactForm": {
     "path": "/contact/form",
-    "label": "Contact us",
+    "label": "Contact Us",
     "category": "company",
     "aliases": []
   },
@@ -73,7 +73,7 @@
   },
   "fast": {
     "path": "/products/fast-channel",
-    "label": "Fast Channel",
+    "label": "FAST Channel",
     "category": "products",
     "aliases": []
   },

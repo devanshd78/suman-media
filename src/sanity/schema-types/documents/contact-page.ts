@@ -164,7 +164,7 @@ export const contactPageType = defineType({
       type: "string",
       group: "connectedWorld",
       initialValue:
-        "Connecting the world",
+        "Connecting the World",
       validation: (rule) =>
         rule.max(100),
     }),

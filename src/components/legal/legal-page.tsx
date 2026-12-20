@@ -15,8 +15,8 @@ export function LegalPage({ kind }: { kind: "terms" | "privacy" }) {
       <p className={styles.updated}>Updated 26 October 2026</p>
     </header>
     <div className={`${styles.layout} site-gutter`}>
-      <nav aria-label="On this page" className={styles.contents}>
-        <p>On this page</p>
+      <nav aria-label="On This Page" className={styles.contents}>
+        <p>On This Page</p>
         {sections.map((section, index) => <a href={`#${section.id}`} key={section.id}>
           <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>{section.heading}
         </a>)}
@@ -26,13 +26,13 @@ export function LegalPage({ kind }: { kind: "terms" | "privacy" }) {
           <h2><TextReveal as="span" text={section.heading} effect="mask" split="words" /></h2><p>{section.body}</p>
         </section>)}
         <div className={styles.contact}>
-          <h2><TextReveal as="span" text="Questions about this page?" effect="mask" split="words" /></h2>
-          <Link href="/contact/form?type=general">Talk to our team <span aria-hidden="true">›</span></Link>
+          <h2><TextReveal as="span" text="Questions About This Page?" effect="mask" split="words" /></h2>
+          <Link href="/contact/form?type=general">Talk to Our Team <span aria-hidden="true">›</span></Link>
           <Link href={kind === "terms" ? "/privacy-policy" : "/terms-and-conditions"}>
-            {kind === "terms" ? "Read our Privacy Policy" : "Read our Terms & Conditions"}<span aria-hidden="true">›</span>
+            {kind === "terms" ? "Read Our Privacy Policy" : "Read Our Terms & Conditions"}<span aria-hidden="true">›</span>
           </Link>
         </div>
-        <a className={styles.back} href="#legal-top">Back to top <span aria-hidden="true">↑</span></a>
+        <a className={styles.back} href="#legal-top">Back to Top <span aria-hidden="true">↑</span></a>
       </div>
     </div>
   </main></LocalizedContent>;

@@ -12,7 +12,7 @@ import type { CmsFeaturedInsight, CmsMarketingPage } from "@/types/cms";
 // Reusable Top-Right Arrow Button (turns solid white when hovering anywhere on the card)
 const ArrowUpRightButton = () => <LocalizedContent>{(
     <div
-        aria-label="View details"
+        aria-label="View Details"
         className="relative z-10 flex w-[3.75rem] h-[3.75rem] p-[0.875rem] justify-center items-center shrink-0 rounded-[2.5rem] bg-white/50 group-hover:bg-white transition-colors duration-300"
     >
         <svg
@@ -153,7 +153,7 @@ const CATALOGUE_SLIDES = [
     {
         id: 2,
         image: "/images/music-audio/music-audio-gallery-9.png",
-        label: "Bhakti songs",
+        label: "Bhakti Songs",
         href: "https://www.youtube.com/@sumanmusicbhakti",
     },
     {
@@ -165,7 +165,7 @@ const CATALOGUE_SLIDES = [
     {
         id: 4,
         image: "/images/music-audio/music-audio-gallery-9.png",
-        label: "Bhakti songs",
+        label: "Bhakti Songs",
         href: "https://www.youtube.com/@sumanmusicbhakti",
     },
     {
@@ -177,7 +177,7 @@ const CATALOGUE_SLIDES = [
     {
         id: 6,
         image: "/images/music-audio/music-audio-gallery-9.png",
-        label: "Bhakti songs",
+        label: "Bhakti Songs",
         href: "https://www.youtube.com/@sumanmusicbhakti",
     },
 ];

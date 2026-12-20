@@ -337,7 +337,7 @@ export async function CareersSection() {
             hover:opacity-90
           `}
         >
-          <span>View open roles</span>
+          <span>View Open Roles</span>
 
           <span
             className="

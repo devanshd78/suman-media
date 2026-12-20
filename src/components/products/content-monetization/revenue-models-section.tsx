@@ -84,7 +84,7 @@ const revenueSteps = [
     description: "Choose the right digital distribution and viewing experience.",
   },
   {
-    title: "Strategic partners",
+    title: "Strategic Partners",
     icon: "crown-simple.svg",
     description: "Use audience behaviour and performance insights to improve the business.",
   },
@@ -257,7 +257,7 @@ export default function RevenueModelsSection() {
                 [font-feature-settings:'liga'_off,'clig'_off]
               "
             >
-              <span>Learn more</span>
+              <span>Learn More</span>
 
               <CaretRight
                 size={24}
@@ -410,7 +410,7 @@ export default function RevenueModelsSection() {
               
               className="inline-flex items-center justify-center gap-[0.25rem] rounded-[0.75rem] p-[1rem] font-['Inter',sans-serif] text-[1rem] font-semibold leading-[1.5rem] text-[#8F6C1A] [font-feature-settings:'liga'_off,'clig'_off]"
             >
-              <span>Learn more</span>
+              <span>Learn More</span>
               <CaretRight size={24} weight="regular" className="text-[#E1D7BD]" />
             </Link>
           </div>
@@ -445,7 +445,7 @@ export default function RevenueModelsSection() {
               
               className="inline-flex items-center justify-center gap-[0.25rem] rounded-[0.75rem] p-[1rem] font-['Inter',sans-serif] text-[1rem] font-semibold leading-[1.5rem] text-[#8F6C1A] [font-feature-settings:'liga'_off,'clig'_off]"
             >
-              <span>Learn more</span>
+              <span>Learn More</span>
               <CaretRight size={24} weight="regular" className="text-[#E1D7BD]" />
             </Link>
           </div>
@@ -500,7 +500,7 @@ export default function RevenueModelsSection() {
             data-reveal="up"
             className={`${styles.hybridLearnMore} ${inter.className}`}
           >
-            Learn more
+            Learn More
             <CaretRight size={24} weight="bold" aria-hidden="true" />
           </Link>
         </div>

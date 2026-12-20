@@ -156,7 +156,7 @@ export const homePageType = defineType({
       type: "cta",
       group: "hero",
       initialValue: {
-        label: "Learn more",
+        label: "Learn More",
         href: "/products/ott-digital-platforms-streaming",
         style: "primary",
       },
@@ -166,7 +166,7 @@ export const homePageType = defineType({
       title: "Join now button",
       type: "cta",
       group: "hero",
-      initialValue: { label: "Join now", href: "/contact", style: "text" },
+      initialValue: { label: "Join Now", href: "/contact", style: "text" },
     }),
 
     // Kept hidden so existing content is not destroyed during migration.
@@ -182,7 +182,7 @@ export const homePageType = defineType({
     defineField({ name: "clientsHeading", title: "Clients heading", type: "string", group: "content", initialValue: "Our Clients", validation: (rule) => rule.max(100) }),
 
     defineField({ name: "servicesEyebrow", title: "Services eyebrow", type: "string", group: "content", initialValue: "Our Services", validation: (rule) => rule.max(80) }),
-    defineField({ name: "servicesHeading", title: "Services heading", type: "string", group: "content", initialValue: "What we really do?", validation: (rule) => rule.max(120) }),
+    defineField({ name: "servicesHeading", title: "Services heading", type: "string", group: "content", initialValue: "What We Really Do?", validation: (rule) => rule.max(120) }),
 
     // ============================================================
     // GOVERNMENT EMPANELMENT / ACHIEVEMENT
@@ -251,14 +251,14 @@ export const homePageType = defineType({
       type: "cta",
       group: "content",
       initialValue: {
-        label: "View more",
+        label: "View More",
         href: "/about",
         style: "text",
       },
     }),
 
     defineField({ name: "industriesEyebrow", title: "Industries eyebrow", type: "string", group: "content", initialValue: "INDUSTRIES WE WORK WITH", validation: (rule) => rule.max(80) }),
-    defineField({ name: "industriesHeading", title: "Industries heading", type: "string", group: "content", initialValue: "The Industries we work with?", validation: (rule) => rule.max(120) }),
+    defineField({ name: "industriesHeading", title: "Industries heading", type: "string", group: "content", initialValue: "The Industries We Work With?", validation: (rule) => rule.max(120) }),
     defineField({ name: "industriesDescription", title: "Industries description", type: "text", rows: 4, group: "content", initialValue: "From creating original content and building digital platforms to strategic communications and global distribution, our integrated capabilities help businesses, creators, governments, and brands grow through media and technology.", validation: (rule) => rule.max(500) }),
     defineField({ name: "industriesCta", title: "Industries button", type: "cta", group: "content", initialValue: { label: "Explore Capabilities", href: "/#capabilities", style: "text" } }),
 
@@ -267,7 +267,7 @@ export const homePageType = defineType({
     // frontend as newsBlogsEyebrow / newsBlogsHeading / newsBlogsCta.
     defineField({ name: "insightsEyebrow", title: "News & Blogs eyebrow", type: "string", group: "content", initialValue: "LATEST ANNOUNCEMENTS", validation: (rule) => rule.max(80) }),
     defineField({ name: "insightsHeading", title: "News & Blogs heading", type: "string", group: "content", initialValue: "News & Blogs", validation: (rule) => rule.max(120) }),
-    defineField({ name: "insightsCta", title: "News & Blogs button", type: "cta", group: "content", initialValue: { label: "View all", href: "/news-and-blogs", style: "text" } }),
+    defineField({ name: "insightsCta", title: "News & Blogs button", type: "cta", group: "content", initialValue: { label: "View All", href: "/news-and-blogs", style: "text" } }),
 
     defineField({
       name: "partnerSection",
@@ -275,9 +275,9 @@ export const homePageType = defineType({
       type: "object",
       group: "content",
       fields: [
-        defineField({ name: "heading", title: "Heading", type: "string", initialValue: "Why Partner With us?", validation: (rule) => rule.max(120) }),
+        defineField({ name: "heading", title: "Heading", type: "string", initialValue: "Why Partner with Us?", validation: (rule) => rule.max(120) }),
         defineField({ name: "description", title: "Description", type: "text", rows: 4, initialValue: "From creating original content and building digital platforms to strategic communications and global distribution, our integrated capabilities help businesses, creators, governments, and brands grow through media and technology.", validation: (rule) => rule.max(500) }),
-        defineField({ name: "cta", title: "Partner contact button", type: "cta", initialValue: { label: "Contact us", href: "/contact", style: "primary" } }),
+        defineField({ name: "cta", title: "Partner contact button", type: "cta", initialValue: { label: "Contact Us", href: "/contact", style: "primary" } }),
         defineField({
           name: "benefits",
           title: "Partner benefits",
@@ -556,7 +556,7 @@ export const homePageType = defineType({
         defineField({ name: "heading", title: "Heading", type: "string", initialValue: "Have a story worth telling? Let's bring it to the world.", validation: (rule) => rule.max(180) }),
         imageField("image", "Background image"),
         imageField("badge", "Badge / logo image"),
-        defineField({ name: "cta", title: "Button", type: "cta", initialValue: { label: "Join as Partner", href: "/contact", style: "text" } }),
+        defineField({ name: "cta", title: "Button", type: "cta", initialValue: { label: "Join as a Partner", href: "/contact", style: "text" } }),
       ],
     }),
 
@@ -567,7 +567,7 @@ export const homePageType = defineType({
       group: "content",
       fields: [
         defineField({ name: "eyebrow", title: "Eyebrow", type: "string", initialValue: "Media Coverage", validation: (rule) => rule.max(80) }),
-        defineField({ name: "heading", title: "Heading", type: "string", initialValue: "Featured media", validation: (rule) => rule.max(120) }),
+        defineField({ name: "heading", title: "Heading", type: "string", initialValue: "Featured Media", validation: (rule) => rule.max(120) }),
         defineField({
           name: "items",
           title: "Media items",
@@ -598,7 +598,7 @@ export const homePageType = defineType({
       group: "content",
       fields: [
         defineField({ name: "eyebrow", title: "Eyebrow", type: "string", initialValue: "A Letter", validation: (rule) => rule.max(100) }),
-        defineField({ name: "heading", title: "Heading", type: "string", initialValue: "from the founder", validation: (rule) => rule.max(160) }),
+        defineField({ name: "heading", title: "Heading", type: "string", initialValue: "From the Founder", validation: (rule) => rule.max(160) }),
         defineField({ name: "body", title: "Letter body", type: "text", rows: 14, description: "Separate paragraphs with a blank line.", initialValue: "We believe the stories, music, culture and talent of Maharashtra, India (Bharat) deserve a global audience.\n\nWith Abhijat Marathi, we are building more than a regional OTT platform we are creating a home for Marathi storytelling and taking it beyond geographical boundaries. Our ambition is to make Marathi content discoverable, accessible and celebrated by audiences across India and around the world.\n\nBut our vision goes beyond streaming. We are building an integrated media ecosystem that brings together content production, music, technology, intellectual property and digital distribution. As part of this journey, we are working towards expanding our production capabilities, with our next phase of production initiatives planned for 2027.\n\nWe want to create original stories, build enduring intellectual properties and give regional creators the platforms and opportunities to reach a much larger world.\n\nFrom Bharat to the world that is the journey we are building.\n\nWarmly", validation: (rule) => rule.max(6000) }),
         defineField({ name: "founderName", title: "Founder name", type: "string", initialValue: "Kedar Joshi", validation: (rule) => rule.max(100) }),
         defineField({ name: "founderRole", title: "Founder role", type: "string", initialValue: "Founder and CEO", validation: (rule) => rule.max(120) }),
@@ -614,8 +614,8 @@ export const homePageType = defineType({
       group: "content",
       fields: [
         defineField({ name: "eyebrow", title: "Eyebrow", type: "string", initialValue: "FAQ", validation: (rule) => rule.max(80) }),
-        defineField({ name: "heading", title: "Heading", type: "string", initialValue: "Questions people asked?", validation: (rule) => rule.max(120) }),
-        defineField({ name: "contactText", title: "Contact helper text", type: "string", initialValue: "still have a quarry?", description: "Matches the approved Main PDF. Change here if you want to correct the source wording.", validation: (rule) => rule.max(140) }),
+        defineField({ name: "heading", title: "Heading", type: "string", initialValue: "Questions People Asked?", validation: (rule) => rule.max(120) }),
+        defineField({ name: "contactText", title: "Contact helper text", type: "string", initialValue: "Still have a query?", description: "Contact prompt shown beside the FAQ email address.", validation: (rule) => rule.max(140) }),
         defineField({ name: "contactEmail", title: "Contact email", type: "string", initialValue: "Contact@sumanentertainment.com", validation: (rule) => rule.email() }),
         defineField({
           name: "items",

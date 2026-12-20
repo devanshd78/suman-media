@@ -1,5 +1,6 @@
 
 import { LocalizedContent } from "@/components/localization/localized-server-content";
+import { ClientLogoMarquee } from "@/components/shared/client-logo-marquee";
 import {
   plusJakartaSans as plusJakarta,
 } from "@/lib/fonts";
@@ -28,116 +29,18 @@ type ServicesSectionProps = {
   services: CmsFeaturedService[];
 };
 
-type PartnerLogo = {
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
-};
-
-/* ============================================================
-   PARTNERS
-   ============================================================ */
-
-const PARTNER_LOGOS: readonly PartnerLogo[] = [
-  {
-    src: "/images/landing/partners/laminar-logo.svg",
-    alt: "Laminar",
-    width: 216,
-    height: 56,
-  },
-  {
-    src: "/images/landing/partners/amazon-web-services-logo.svg",
-    alt: "AWS",
-    width: 112,
-    height: 64,
-  },
-  {
-    src: "/images/landing/partners/festival-de-cannes-logo.svg",
-    alt: "Festival de Cannes",
-    width: 168,
-    height: 64,
-  },
-  {
-    src: "/images/landing/partners/zee-marathi-logo.svg",
-    alt: "Zee Marathi",
-    width: 144,
-    height: 64,
-  },
-  {
-    src: "/images/landing/partners/government-of-maharashtra-logo.svg",
-    alt: "Government of Maharashtra",
-    width: 92,
-    height: 64,
-  },
-];
-
 /* ============================================================
    PARTNERS STRIP
    ============================================================ */
 
 function PartnersStrip() {
-  return <LocalizedContent>{(
-    <div
-      role="group"
-      aria-label="Selected industry partners"
-      data-lenis-prevent-horizontal
-      className="
-        flex
-        min-h-[8rem]
-        w-full
-        items-center
-        justify-start
-        gap-8
-        overflow-x-auto
-        overscroll-x-contain
-        bg-black
-        site-gutter
-        py-10
-
-
-        sm:min-h-[9rem]
-        sm:gap-12
-        sm:py-12
-
-        lg:min-h-[11rem]
-        lg:gap-14
-        lg:py-14
-
-        xl:justify-center
-        xl:overflow-hidden
-
-        [&::-webkit-scrollbar]:hidden
-      "
-      style={{
-        transform:
-          "rotate(0.003deg)",
-      }}
-    >
-      {PARTNER_LOGOS.map(
-        (partner) => (
-          <img
-            key={partner.src}
-            src={partner.src}
-            alt={partner.alt}
-            width={partner.width}
-            height={partner.height}
-            loading="lazy"
-            decoding="async"
-            className="
-              h-12
-              w-auto
-              shrink-0
-              object-contain
-
-              md:h-14
-              lg:h-16
-            "
-          />
-        ),
-      )}
-    </div>
-  )}</LocalizedContent>;
+  return (
+    <ClientLogoMarquee
+      theme="dark"
+      ariaLabel="Selected industry partners"
+      className="min-h-[8rem] py-10 sm:min-h-[9rem] sm:py-12 lg:min-h-[11rem] lg:py-14"
+    />
+  );
 }
 
 /* ============================================================
@@ -179,7 +82,7 @@ export function ServicesSection({
         }
         heading={
           heading?.trim() ||
-          "What we really do?"
+          "What We Really Do?"
         }
         services={
           visibleServices

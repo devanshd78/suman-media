@@ -52,11 +52,11 @@ const STATS = [
     },
     {
         value: "10+",
-        label: "Youtube Channels",
+        label: "YouTube Channels",
     },
     {
         value: "10mn",
-        label: "Content views",
+        label: "Content Views",
     },
     {
         value: "10+",

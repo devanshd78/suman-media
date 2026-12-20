@@ -556,9 +556,9 @@ function FooterTopAction({
 
         text-center
 
-        text-[0.875rem]
-        font-medium
-        leading-[1.25rem]
+        text-[1rem]
+        font-semibold
+        leading-[1.5rem]
 
         text-[#8F6C1A]
 
@@ -823,7 +823,7 @@ export function Footer({
       "
       style={{
         background:
-          "linear-gradient(180deg, #F5F1EB 67.87%, #FFEABF 100%)",
+          "linear-gradient(180deg, #FFFFFF 67.87%, #FFEABF 100%)",
 
         /*
          * Do not trap wheel overscroll inside the footer.
@@ -1213,8 +1213,6 @@ export function Footer({
               pb-12
               pr-6
               pt-9
-
-              xl:pr-10
             "
           >
             <FooterGroup
@@ -1238,8 +1236,6 @@ export function Footer({
               px-6
               pb-12
               pt-9
-
-              xl:px-10
             "
           >
             <FooterGroup
@@ -1263,8 +1259,6 @@ export function Footer({
               px-6
               pb-12
               pt-9
-
-              xl:px-10
             "
           >
             <FooterGroup
@@ -1293,8 +1287,6 @@ export function Footer({
               pb-9
               pl-6
               pt-9
-
-              xl:pl-10
             "
           >
             <FooterGroup
@@ -1366,8 +1358,6 @@ export function Footer({
               pb-9
               pr-6
               pt-3
-
-              xl:pr-10
             "
           >
             <FooterGroup
@@ -1391,8 +1381,6 @@ export function Footer({
               px-6
               pb-9
               pt-3
-
-              xl:px-10
             "
           >
             <FooterGroup
@@ -1416,8 +1404,6 @@ export function Footer({
               px-6
               pb-9
               pt-3
-
-              xl:px-10
             "
           >
             <FooterGroup
@@ -1467,13 +1453,13 @@ export function Footer({
 
               text-center
 
-              text-[clamp(2.75rem,7.2vw,7.4rem)]
+              text-[clamp(2.5rem,7.2vw,7.375rem)]
 
-              font-extrabold
+              font-bold
 
-              leading-[0.95]
+              leading-[1.4]
 
-              tracking-[-0.055em]
+              tracking-[-0.02em]
 
               text-black
             `}
@@ -1512,11 +1498,11 @@ export function Footer({
             className={`
               ${plusJakartaSans.className}
 
-              text-[0.75rem]
+              text-[0.875rem]
               font-normal
               leading-5
 
-              text-black/45
+              text-[#969696]
             `}
           >
             &copy;2026{" "}
@@ -1527,11 +1513,11 @@ export function Footer({
             className={`
               ${plusJakartaSans.className}
 
-              text-[0.75rem]
+              text-[0.875rem]
               font-normal
               leading-5
 
-              text-black/45
+              text-[#969696]
             `}
           >
             {designCredit}

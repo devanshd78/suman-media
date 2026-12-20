@@ -167,7 +167,7 @@ export function AchievementRevealGrid({
     content?.description?.trim() || null;
 
   const ctaLabel =
-    content?.cta?.label?.trim() || "View more";
+    content?.cta?.label?.trim() || "View More";
 
   const ctaHref =
     content?.cta?.href?.trim() || "/about";
@@ -357,11 +357,12 @@ export function AchievementRevealGrid({
               md:max-w-[84%]
 
               lg:max-w-[78%]
-              lg:text-[3.6rem]
-              lg:leading-[1.08]
+              lg:text-[3.5rem]
+              lg:leading-[4rem]
+              lg:tracking-[-0.0625rem]
 
               xl:max-w-[76%]
-              xl:text-[4rem]
+              xl:text-[3.5rem]
 
               2xl:max-w-[74%]
             "
@@ -429,7 +430,8 @@ export function AchievementRevealGrid({
     focus-visible:outline-offset-4
     focus-visible:outline-[#8F6C1A]
 
-    sm:text-[0.9375rem]
+    sm:text-[1rem]
+    sm:leading-[1.5rem]
     lg:mt-11
   "
           >

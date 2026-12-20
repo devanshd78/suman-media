@@ -312,7 +312,7 @@ export function HeroSection({
       content
         ?.learnMoreCta
         ?.label,
-      "Learn more",
+      "Learn More",
     );
 
   const learnMoreHref =
@@ -323,7 +323,7 @@ export function HeroSection({
       content
         ?.joinNowCta
         ?.label,
-      "Join now",
+      "Join Now",
     );
 
   const joinNowHref =

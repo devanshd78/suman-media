@@ -302,7 +302,7 @@ export function Catalogue() {
                     <p>{cat.description}</p>
                   </div>
                   <span className={styles.learnMore}>
-                    Learn more{" "}
+                    Learn More{" "}
                     <svg
                       width="18"
                       height="18"

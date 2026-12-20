@@ -4,6 +4,7 @@ import { AppStoreLinks } from "@/components/app-download/app-download-panel";
 
 
 import { PreFooterBanner } from "@/components/shared/pre-footer-banner";
+import { ClientLogoMarquee } from "@/components/shared/client-logo-marquee";
 import { LocalizedContent } from "@/components/localization/localized-content";
 import Image from "@/components/ui/image";
 import Link from "@/components/navigation/website-link";
@@ -39,13 +40,6 @@ type PartnerType = {
   description: string;
 };
 
-type Logo = {
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
-};
-
 type EcosystemHeaderProps = {
   title: string;
   description: string;
@@ -70,7 +64,7 @@ const PARTNER_TYPES: readonly PartnerType[] = [
   },
   {
     number: "02",
-    title: "Movie/music directors",
+    title: "Movie/Music Directors",
     description: "Bring your vision and creative voice.",
   },
   {
@@ -80,7 +74,7 @@ const PARTNER_TYPES: readonly PartnerType[] = [
   },
   {
     number: "04",
-    title: "Musicians & artists",
+    title: "Musicians & Artists",
     description: "Create, publish and distribute music.",
   },
   {
@@ -90,41 +84,8 @@ const PARTNER_TYPES: readonly PartnerType[] = [
   },
   {
     number: "06",
-    title: "Strategic partners",
+    title: "Strategic Partners",
     description: "Explore distribution, investment and new ventures.",
-  },
-];
-
-const PARTNER_LOGOS: readonly Logo[] = [
-  {
-    src: "/images/partners/company/company-gallery-1.svg",
-    alt: "AWS",
-    width: 112,
-    height: 64,
-  },
-  {
-    src: "/images/partners/company/company-gallery-2.svg",
-    alt: "Government of Maharashtra",
-    width: 92,
-    height: 64,
-  },
-  {
-    src: "/images/partners/company/company-gallery-3.svg",
-    alt: "Laminar",
-    width: 216,
-    height: 56,
-  },
-  {
-    src: "/images/partners/company/company-gallery-4.svg",
-    alt: "Zee Marathi",
-    width: 144,
-    height: 64,
-  },
-  {
-    src: "/images/partners/company/company-gallery-5.svg",
-    alt: "Festival de Cannes",
-    width: 168,
-    height: 64,
   },
 ];
 
@@ -234,26 +195,13 @@ function PillLink({ href, children }: { href: string; children: ReactNode }) {
 }
 
 function PartnerLogos() {
-  return <LocalizedContent>{(
-    <div
-      className={styles.partnerLogoStrip}
-      aria-label="Selected ecosystem partners"
-    >
-      {PARTNER_LOGOS.map((logo) => (
-        // Native img is appropriate for local SVG marks and preserves intrinsic aspect ratio.
-        <img
-          key={logo.src}
-          src={logo.src}
-          alt={logo.alt}
-          width={logo.width}
-          height={logo.height}
-          loading="lazy"
-          decoding="async"
-          className={styles.partnerLogo}
-        />
-      ))}
-    </div>
-  )}</LocalizedContent>;
+  return (
+    <ClientLogoMarquee
+      theme="light"
+      ariaLabel="Selected ecosystem partners"
+      className="min-h-[6rem] !py-6"
+    />
+  );
 }
 
 function EcosystemHeader({
@@ -716,7 +664,7 @@ function MediaRail({
           </div>
 
           <div className={styles.ottDownload} aria-label="Download Abhijat Marathi">
-            <span>Download now</span>
+            <span>Download Now</span>
             <AppStoreLinks />
           </div>
 
@@ -946,7 +894,7 @@ export function PartnerPageContent() {
               into opportunities.
             </p>
             </ScrollTextReveal>
-            <TextLink href="/contact/form?type=partnership">Join us</TextLink>
+            <TextLink href="/contact/form?type=partnership">Join Us</TextLink>
           </IntersectionReveal>
         </div>
       </section>
@@ -1245,7 +1193,7 @@ export function PartnerPageContent() {
                       >
                         <TextReveal as="span" text="Connecting" effect="mask" split="words" />
                         <br />
-                        <TextReveal as="span" text="the dots" effect="mask" split="words" delay={0.12} />
+                        <TextReveal as="span" text="the Dots" effect="mask" split="words" delay={0.12} />
                       </motion.h3>
                     </motion.div>
                   </div>

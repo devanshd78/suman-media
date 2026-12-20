@@ -81,7 +81,7 @@ export function TestimonialSection({
 
   const storyCtaLabel =
     story?.cta?.label?.trim() ||
-    "Join as Partner";
+    "Join as a Partner";
 
   const storyCtaHref =
     story?.cta?.href?.trim() ||
@@ -213,20 +213,16 @@ export function TestimonialSection({
 
                       m-0
                       w-full
+                      max-w-[42rem]
+                      mx-auto
 
                       text-center
 
-                      text-[0.9375rem]
+                      text-[1rem]
                       font-normal
-                      leading-[1.6]
+                      leading-[1.5rem]
 
-                      text-[rgba(0,6,38,0.62)]
-
-                      sm:text-[1rem]
-                      sm:leading-[1.65]
-
-                      lg:text-[1.0625rem]
-                      lg:leading-[1.7]
+                      text-[#B8B8B8]
                     `}
                     style={{
                       fontFeatureSettings:
@@ -294,16 +290,13 @@ export function TestimonialSection({
                         w-full
 
                         text-[0.875rem]
-                        font-semibold
+                        font-bold
                         leading-[1.375rem]
 
-                        text-[rgba(0,6,38,0.90)]
+                        text-[#1A1A1A]
 
                         sm:text-[1rem]
                         sm:leading-[1.5rem]
-
-                        lg:text-[1.0625rem]
-                        lg:leading-[1.625rem]
                       `}
                       style={{
                         fontFeatureSettings:
