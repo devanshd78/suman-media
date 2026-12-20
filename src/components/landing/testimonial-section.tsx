@@ -31,7 +31,7 @@ const STATIC_TESTIMONIAL_LOGOS = [
     width: 162,
     height: 96,
     darkOnLight: false,
-    heightClass: "h-[2.6rem]",
+    sizeClass: "h-[3.5rem] sm:h-[4rem] max-w-[11rem]",
   },
   {
     id: "festival-de-cannes",
@@ -40,7 +40,7 @@ const STATIC_TESTIMONIAL_LOGOS = [
     width: 176,
     height: 88,
     darkOnLight: true,
-    heightClass: "h-[2.4rem]",
+    sizeClass: "h-[3.4rem] sm:h-[3.85rem] max-w-[11.5rem]",
   },
   {
     id: "absolut",
@@ -49,7 +49,7 @@ const STATIC_TESTIMONIAL_LOGOS = [
     width: 226,
     height: 96,
     darkOnLight: false,
-    heightClass: "h-[1.75rem]",
+    sizeClass: "h-[2.4rem] sm:h-[2.75rem] max-w-[11.5rem]",
   },
   {
     id: "amatya-investments",
@@ -58,7 +58,7 @@ const STATIC_TESTIMONIAL_LOGOS = [
     width: 62,
     height: 87,
     darkOnLight: false,
-    heightClass: "h-[2.5rem]",
+    sizeClass: "h-[3.5rem] sm:h-[4rem] max-w-[10.5rem]",
   },
   {
     id: "bodhi-tree",
@@ -67,7 +67,7 @@ const STATIC_TESTIMONIAL_LOGOS = [
     width: 143,
     height: 48,
     darkOnLight: false,
-    heightClass: "h-[2rem]",
+    sizeClass: "h-[2.75rem] sm:h-[3.25rem] max-w-[11.5rem]",
   },
 ] as const;
 
@@ -136,7 +136,7 @@ export function TestimonialSection({
 
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % items.length);
-    }, 6500);
+    }, 5500);
 
     return () => window.clearInterval(timer);
   }, [items.length, paused, prefersReducedMotion]);
@@ -177,7 +177,7 @@ export function TestimonialSection({
                     aria-hidden="true"
                     className="invisible pointer-events-none select-none col-start-1 row-start-1 flex w-full flex-col items-center"
                   >
-                    <div className="h-[3.75rem] w-[12rem] sm:h-[4.25rem] sm:w-[13.5rem]" />
+                    <div className="h-[4.75rem] w-[15rem] sm:h-[5.5rem] sm:w-[17.5rem]" />
                     <blockquote className="mt-8 w-full max-w-[42rem] sm:mt-9">
                       <p
                         className={`testimonial-quote ${inter.className} m-0 mx-auto w-full text-center text-[1rem] font-normal leading-[1.5rem]`}
@@ -209,12 +209,12 @@ export function TestimonialSection({
                       className="flex w-full flex-col items-center"
                     >
                       {/* BRAND MARK */}
-                      <div className="relative h-[3.75rem] w-[12rem] sm:h-[4.25rem] sm:w-[13.5rem]">
+                      <div className="relative h-[4.75rem] w-[15rem] sm:h-[5.5rem] sm:w-[17.5rem]">
                         <Image
                           src={current.brandLogoUrl}
                           alt={current.brandLogoAlt}
                           fill
-                          sizes="216px"
+                          sizes="280px"
                           className={`object-contain ${
                             current.brandLogoUrl === "/images/logo.png"
                               ? "brightness-[0.82] contrast-[1.15]"
@@ -284,7 +284,7 @@ export function TestimonialSection({
             </div>
           </IntersectionReveal>
 
-          {/* FIXED 5-LOGO STRIP BOUNDED BY TWO GRADIENT HAIRLINES */}
+          {/* STATIC 5-LOGO STRIP BOUNDED BY TWO FADING HAIRLINES */}
           <div
             data-landing-parallax-layer="reverse"
             className="mx-auto w-full max-w-[90rem] px-[clamp(1.25rem,4vw,4rem)]"
@@ -299,16 +299,12 @@ export function TestimonialSection({
             <div
               role="region"
               aria-label="Selected industry partners"
-              className="mx-auto grid min-h-[7.75rem] w-full grid-cols-2 items-center justify-items-center gap-x-8 gap-y-7 py-7 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-12"
+              className="mx-auto grid min-h-[8.5rem] w-full grid-cols-2 items-center justify-items-center gap-x-8 gap-y-7 py-8 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-12"
             >
-              {STATIC_TESTIMONIAL_LOGOS.map((logo, index) => (
+              {STATIC_TESTIMONIAL_LOGOS.map((logo) => (
                 <div
                   key={logo.id}
-                  className={`relative flex items-center justify-center px-2 transition-all duration-300 ${
-                    index === 0
-                      ? "opacity-100 grayscale-0"
-                      : "opacity-80 grayscale hover:opacity-100 hover:grayscale-0"
-                  }`}
+                  className="relative flex w-full items-center justify-center px-2"
                 >
                   <img
                     src={logo.src}
@@ -317,29 +313,20 @@ export function TestimonialSection({
                     height={logo.height}
                     loading="eager"
                     decoding="async"
-                    className={`w-auto max-w-[8.5rem] object-contain ${logo.heightClass} ${
-                      logo.darkOnLight ? "brightness-0" : ""
+                    className={`w-auto object-contain opacity-100 ${logo.sizeClass} ${
+                      logo.darkOnLight ? "brightness-0 contrast-200" : ""
                     }`.trim()}
                   />
                 </div>
               ))}
             </div>
 
-            {/* BOTTOM HORIZONTAL FADING LINE WITH GOLD COLUMN ACCENT */}
-            <div className="relative h-px w-full" aria-hidden="true">
-              <div className="h-px w-full" style={FADING_DIVIDER_STYLE} />
-              <div className="pointer-events-none absolute inset-x-0 top-0 hidden grid-cols-5 gap-x-12 lg:grid">
-                <div className="flex justify-center">
-                  <span
-                    className="block h-[2px] w-4/5 -translate-y-[0.5px]"
-                    style={{
-                      background:
-                        "linear-gradient(90deg, rgba(143, 108, 26, 0.00) 0%, #8F6C1A 25%, #C9A23F 50%, #8F6C1A 75%, rgba(143, 108, 26, 0.00) 100%)",
-                    }}
-                  />
-                </div>
-              </div>
-            </div>
+            {/* BOTTOM HORIZONTAL FADING LINE */}
+            <div
+              aria-hidden="true"
+              className="h-px w-full"
+              style={FADING_DIVIDER_STYLE}
+            />
           </div>
         </section>
 
