@@ -437,7 +437,11 @@ function CardContent({
 
           {service.slug ? (
             <Link
-              href={`/services/${service.slug}`}
+              href={
+                service.slug.startsWith("/")
+                  ? service.slug
+                  : `/services/${service.slug}`
+              }
               tabIndex={
                 interactive
                   ? 0
@@ -1312,7 +1316,11 @@ export function ServicesScrollGallery({
                   key={
                     item.number
                   }
-                  href={`/services/${item.service.slug}`}
+                  href={
+                    item.service.slug.startsWith("/")
+                      ? item.service.slug
+                      : `/services/${item.service.slug}`
+                  }
                 >
                   {
                     item
