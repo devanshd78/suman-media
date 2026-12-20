@@ -437,7 +437,11 @@ function CardContent({
 
           {service.slug ? (
             <Link
-              href={`/services/${service.slug}`}
+              href={
+                service.slug.startsWith("/")
+                  ? service.slug
+                  : `/services/${service.slug}`
+              }
               tabIndex={
                 interactive
                   ? 0
@@ -756,11 +760,9 @@ function ServiceFrame({
             ],
 
           color:
-            [3, 4, 6].includes(
-              item.number,
-            )
-              ? "#151515"
-              : "#fff",
+            item.number === 8
+              ? "#fff"
+              : "#000",
 
           pointerEvents:
             active
@@ -846,7 +848,7 @@ export function ServicesScrollGallery({
 
   const currentHeading =
     heading?.trim() ||
-    "What we really do?";
+    "What We Really Do?";
 
   /* ==========================================================
      RESPONSIVE MEASUREMENT
@@ -1074,7 +1076,7 @@ export function ServicesScrollGallery({
   const headingText =
     currentHeading.toLowerCase() ===
       "what we really do?"
-      ? "What we\nreally do?"
+      ? "What We\nReally Do?"
       : currentHeading;
 
   const staticHeadingMarkup = (
@@ -1087,6 +1089,7 @@ export function ServicesScrollGallery({
           key={`${line}-${index}`}
           className={index > 0 ? "block" : undefined}
         >
+          {index > 0 ? " " : null}
           {line}
         </span>
       ))}
@@ -1313,7 +1316,11 @@ export function ServicesScrollGallery({
                   key={
                     item.number
                   }
-                  href={`/services/${item.service.slug}`}
+                  href={
+                    item.service.slug.startsWith("/")
+                      ? item.service.slug
+                      : `/services/${item.service.slug}`
+                  }
                 >
                   {
                     item

@@ -213,7 +213,7 @@ export function AboutSection({
   const resolvedCta = {
     label:
       cta?.label?.trim() ||
-      "Learn more",
+      "Learn More",
 
     href:
       cta?.href?.trim() ||
@@ -427,18 +427,18 @@ export function AboutSection({
               cursor-pointer
               items-center
               justify-center
-              gap-1.5
+              gap-2
 
               rounded-[0.25rem]
 
-              px-6
+              px-4
               py-3
-              bg-white
+              bg-transparent
 
-              text-[0.875rem]
+              text-[1rem]
               font-semibold
-              leading-[1.25rem]
-              text-[#8F6C1A]
+              leading-[1.5rem]
+              text-[#F9F9F9]
 
               transition-opacity
               duration-200
@@ -453,13 +453,12 @@ export function AboutSection({
               focus-visible:ring-offset-black
 
               sm:mt-7
-              sm:text-[0.9375rem]
-              sm:leading-[1.375rem]
+              sm:text-[1rem]
+              sm:leading-[1.5rem]
 
               lg:mt-8
-              lg:min-h-10
-              lg:text-[0.875rem]
-              lg:leading-[1.25rem]
+              lg:text-[1rem]
+              lg:leading-[1.5rem]
             `}
             style={{
               fontFeatureSettings:

@@ -76,8 +76,8 @@ const ipCapabilities: CapabilityItem[] = [
   },
 ];
 
-const ipFormats = ["Shows & Films", "Documentaries", "Characters", "Franchises", "Digital Assets", "Licensing", "Rights Monetization", "Syndication and platforms"];
-const publicationFormats = ["Research reports", "White papers", "Digital articles", "Industry insights", "Knowledge portals"];
+const ipFormats = ["Shows & Films", "Documentaries", "Characters", "Franchises", "Digital Assets", "Licensing", "Rights Monetization", "Syndication & Platforms"];
+const publicationFormats = ["Research Reports", "White Papers", "Digital Articles", "Industry Insights", "Knowledge Portals"];
 
 function ChevronRight({ className }: { className?: string }) {
   return (
@@ -134,7 +134,7 @@ export function ProductPage({
       {isIp ? (
         <section className={`${styles.potential} site-section`} aria-labelledby="potential-heading">
           <div className={styles.potentialHeading}>
-            <p className={styles.eyebrow}>The potential of an idea</p>
+            <p className={styles.eyebrow}>The Potential of an Idea</p>
             <div>
               <TextReveal as="h2" id="potential-heading" className={styles.subheading} text="Creative Ideas Can Travel Beyond One Format." effect="mask" split="words" />
               <p className={styles.intro}>Explore the types of creative properties and commercial opportunities within intellectual property development.</p>
@@ -148,7 +148,7 @@ export function ProductPage({
 
       <section className={`${styles.capabilities} site-section`} aria-labelledby="capabilities-heading">
         <header className={styles.sectionHeader}>
-          <p className={styles.eyebrow}>{isIp ? "EXPLORE OUR IP CAPABILITIES" : name}</p>
+          <p className={styles.eyebrow}>{isIp ? "Explore Our IP Capabilities" : name}</p>
           <TextReveal as="h2" id="capabilities-heading" className={styles.heading} text={isIp ? "One Idea. Multiple Possibilities." : "Knowledge Across Formats."} effect="mask" split="words" />
         </header>
         <InteractiveCapabilities items={isIp ? ipCapabilities : publicationCapabilities} isIp={isIp} />

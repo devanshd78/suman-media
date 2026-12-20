@@ -27,7 +27,7 @@ export function MediaCoverageSection({
   compact?: boolean;
 }) {
   const eyebrow = content?.eyebrow?.trim() || "MEDIA COVERAGE";
-  const heading = content?.heading?.trim() || "Featured media";
+  const heading = content?.heading?.trim() || "Featured Media";
 
   const items: CmsMediaCoverageItem[] =
     content?.items

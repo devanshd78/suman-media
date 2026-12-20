@@ -13,7 +13,7 @@ import styles from "./contact-page.module.css";
 const FALLBACK_CONTACT_CARDS = [
   {
     _key: "contact-general",
-    title: "Contact us",
+    title: "Contact Us",
     description:
       "Have a question, project or idea? Connect with the right team and let’s start a conversation.",
     imageUrl: "/images/contact-us/contact-us.png",
@@ -22,7 +22,7 @@ const FALLBACK_CONTACT_CARDS = [
   },
   {
     _key: "contact-investor",
-    title: "Contact as investor",
+    title: "Contact as Investor",
     description:
       "Explore investment opportunities and learn more about Suman Media’s growth journey.",
     imageUrl: "/images/contact-us/contact-as-investor.png",
@@ -31,7 +31,7 @@ const FALLBACK_CONTACT_CARDS = [
   },
   {
     _key: "contact-partner",
-    title: "Join as a partner",
+    title: "Join as a Partner",
     description:
       "Collaborate with us across media, technology and entertainment to build what’s next.",
     imageUrl: "/images/contact-us/join-as-partner.png",
@@ -41,7 +41,7 @@ const FALLBACK_CONTACT_CARDS = [
 ] as const;
 
 const FALLBACK_CONNECTED_WORLD = {
-  heading: "Connecting the world",
+  heading: "Connecting the World",
   description:
     "What begins in Maharashtra travels through content, technology and partnerships to audiences and markets around the world.",
   imageUrl: "/images/contact-us/contact-us-gallery-2.png",

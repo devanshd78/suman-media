@@ -48,19 +48,19 @@ const variants: Record<PreFooterBannerType, BannerContent> = {
   4: {
     heading: "Looking for Content or\nLicensing Opportunities?",
     imageUrl: "/images/brand-solutions-and-content-library/library-contact.jpg",
-    cta: { label: "Contact us", href: "/contact/form" },
+    cta: { label: "Contact Us", href: "/contact/form" },
     imagePosition: "center top",
   },
   5: {
     heading: "Have a Market\nStory to Communicate?",
     imageUrl: "/images/brand-solutions-and-content-library/library-contact.jpg",
-    cta: { label: "Contact us", href: "/contact/form" },
+    cta: { label: "Contact Us", href: "/contact/form" },
     imagePosition: "center top",
   },
   6: {
     heading: "Have Content?\nLet's Find Its Revenue Model.",
     imageUrl: "/images/monetization/monetization-gallery-12.jpg",
-    cta: { label: "Contact us", href: "/contact" },
+    cta: { label: "Contact Us", href: "/contact" },
   },
 };
 

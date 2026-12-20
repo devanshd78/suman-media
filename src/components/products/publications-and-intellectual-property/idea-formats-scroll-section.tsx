@@ -23,7 +23,7 @@ export function ScrollFormats({ formats }: { formats: string[] }) {
 
   return <LocalizedContent>{(
     <section ref={sectionRef} className={`${styles.formats} site-section`} aria-labelledby="formats-heading">
-      <p className={styles.eyebrow}>Our supported publication formats</p>
+      <p className={styles.eyebrow}>Our Supported Publication Formats</p>
       <h2 id="formats-heading" className={styles.subheading}><TextReveal as="span" text="Ideas Take Many Forms." effect="mask" split="words" /></h2>
       <ul className={styles.pills}>
         {formats.map((label, index) => <FormatPill key={label} label={label} index={index} progress={scrollYProgress} />)}

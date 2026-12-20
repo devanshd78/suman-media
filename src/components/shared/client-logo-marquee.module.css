@@ -1,0 +1,108 @@
+.marquee {
+  position: relative;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  overflow: hidden;
+  padding: clamp(2rem, 3.6vw, 3.25rem) 0;
+  user-select: none;
+}
+
+.marqueeDark {
+  background: #000000;
+}
+
+.marqueeLight {
+  background: #ffffff;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  flex-shrink: 0;
+  align-items: center;
+  will-change: transform;
+  backface-visibility: hidden;
+  animation: clientLogoScroll 36s linear infinite;
+}
+
+.half {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: clamp(3rem, 5vw, 5.5rem);
+  padding-right: clamp(3rem, 5vw, 5.5rem);
+}
+
+.item {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  height: 3.25rem;
+}
+
+.logo {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: none;
+  flex-shrink: 0;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.invertOnLight {
+  filter: brightness(0);
+}
+
+@keyframes clientLogoScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .marquee:hover .track,
+  .marquee:focus-within .track {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    justify-content: center;
+  }
+
+  .track {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: none;
+    transform: none;
+    will-change: auto;
+  }
+
+  .half[aria-hidden="true"],
+  .groupDuplicate {
+    display: none;
+  }
+
+  .group {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-inline: var(--site-gutter-x, 1.5rem);
+    row-gap: 1.75rem;
+  }
+}

@@ -11,6 +11,7 @@ import {
 import Link from "@/components/navigation/website-link";
 import {
   inter as benefitFont,
+  inter,
   plusJakartaSans as body,
   plusJakartaSans as display,
 } from "@/lib/fonts";
@@ -114,7 +115,7 @@ export function PartnerSection({
 
   const heading =
     content.heading?.trim() ||
-    "Why Partner With us?";
+    "Why Partner with Us?";
 
   const description =
     content.description?.trim() ||
@@ -280,12 +281,12 @@ export function PartnerSection({
           <Link
             href="/contact"
             className={`
-              ${body.className}
+              ${inter.className}
 
               group
               mt-6
               inline-flex
-              min-h-[2.75rem]
+              min-h-[3rem]
               items-center
               justify-center
               gap-2
@@ -293,13 +294,12 @@ export function PartnerSection({
               rounded-[0.25rem]
               bg-[#8F6C1A]
 
-              px-6
-              py-2.5
+              p-4
 
-              text-[0.875rem]
-              font-medium
-              leading-5
-              text-white
+              text-[1rem]
+              font-semibold
+              leading-6
+              text-[#F9F9F9]
 
               transition-[background-color,transform]
               duration-200
@@ -319,7 +319,7 @@ export function PartnerSection({
             }}
           >
             <span>
-              Contact us
+              Contact Us
             </span>
 
             <span
@@ -397,8 +397,8 @@ export function PartnerSection({
                   sm:min-h-[4.5rem]
                   sm:py-[1.125rem]
 
-                  lg:min-h-[5rem]
-                  lg:py-5
+                  lg:min-h-[4rem]
+                  lg:py-3
                 `;
 
                 return (

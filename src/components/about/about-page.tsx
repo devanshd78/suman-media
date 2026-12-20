@@ -2,7 +2,8 @@
 
 
 import { LocalizedContent } from "@/components/localization/localized-content";
-import Link from "@/components/navigation/website-link";
+import { ClientLogoMarquee } from "@/components/shared/client-logo-marquee";
+// import Link from "@/components/navigation/website-link";
 import Image from "@/components/ui/image";
 import {
   motion,
@@ -55,6 +56,7 @@ type TimelineItem = {
 type ImageSlide = {
   src: string;
   alt: string;
+  objectPosition?: string;
 };
 
 const BRAND_LOGOS = [
@@ -121,22 +123,27 @@ const GLOBAL_REACH_IMAGES: ImageSlide[] = [
   {
     src: "/images/about/global-reach-press.webp",
     alt: "Suman Entertainment at the Bharat Pavilion media event",
+    objectPosition: "center 22%",
   },
   {
     src: "/images/about/global-reach-launch.webp",
     alt: "Abhijat Marathi launch ceremony with Government of Maharashtra representatives",
+    objectPosition: "center 32%",
   },
   {
     src: "/images/about/mission-01.webp",
     alt: "Suman Entertainment delegation at an international cultural event",
+    objectPosition: "center 18%",
   },
   {
     src: "/images/about/mission-02.webp",
     alt: "Guests at an international media and cultural event",
+    objectPosition: "center 20%",
   },
   {
     src: "/images/about/mission-03.webp",
     alt: "Suman Entertainment representatives at an international gathering",
+    objectPosition: "center 20%",
   },
 ];
 
@@ -235,7 +242,7 @@ const GOVERNMENT_IMAGES: ImageSlide[] = [
 
 const ABOUT_MEDIA_COVERAGE = {
   eyebrow: "MEDIA COVERAGE",
-  heading: "Featured media",
+  heading: "Featured Media",
   items: [
     "ANI",
     "ThePrint",
@@ -260,7 +267,7 @@ const ABOUT_CONTACT_CARDS = [
     key: "about-contact",
     imageUrl: "/images/about/contact-01.webp",
     imageAlt: "Suman Entertainment team conversation",
-    title: "Contact us",
+    title: "Contact Us",
     description: "Start a conversation with our team.",
     href: "/contact",
   },
@@ -268,7 +275,7 @@ const ABOUT_CONTACT_CARDS = [
     key: "about-partner",
     imageUrl: "/images/about/contact-02.webp",
     imageAlt: "Suman Entertainment partnership discussion",
-    title: "Partner with us",
+    title: "Partner with Us",
     description:
       "From films and music to technology and distribution, create, build and reach new audiences with us.",
     href: "/partners",
@@ -277,7 +284,7 @@ const ABOUT_CONTACT_CARDS = [
     key: "about-grow",
     imageUrl: "/images/about/contact-03.webp",
     imageAlt: "Suman Entertainment team and growth opportunities",
-    title: "Grow with us",
+    title: "Grow with Us",
     description:
       "Join a growing media ecosystem built around content, technology, regional IP and global opportunities.",
     href: "/careers",
@@ -775,6 +782,7 @@ function StickyGlobalReach() {
                           fill
                           sizes="(min-width: 1024px) 44vw, 46vw"
                           className={styles.coverImage}
+                          style={item.objectPosition ? { objectPosition: item.objectPosition } : undefined}
                         />
                       </figure>
                     ),
@@ -798,6 +806,7 @@ function StickyGlobalReach() {
                         fill
                         sizes="(min-width: 1024px) 48vw, 49vw"
                         className={styles.coverImage}
+                        style={item.objectPosition ? { objectPosition: item.objectPosition } : undefined}
                       />
                     </figure>
                   ))}
@@ -864,9 +873,9 @@ function statRevealVisible() {
 function MissionSection() {
   const reducedMotion = useReducedMotion();
   const stats: Array<{ value: number; prefix?: string; suffix?: string; label: string }> = [
-    { value: 100, suffix: "+", label: "Projects delivered" },
-    { value: 50, suffix: "mn", label: "People reached" },
-    { value: 10, suffix: "+", label: "Markets served" },
+    { value: 100, suffix: "+", label: "Projects Delivered" },
+    { value: 50, suffix: "mn", label: "People Reached" },
+    { value: 10, suffix: "+", label: "Markets Served" },
   ];
 
   return <LocalizedContent>{(
@@ -981,6 +990,7 @@ function TimelineSection() {
   )}</LocalizedContent>;
 }
 
+/*
 function LeadershipSection() {
   return <LocalizedContent>{(
     <section id="leadership" className={`${styles.leadershipSection} site-section`}>
@@ -1009,26 +1019,27 @@ function LeadershipSection() {
             <h3>Kedar Joshi</h3>
             <p>Founder and CEO</p>
             <Link className={styles.leaderLink} href="/contact">
-              <span>Connect with us</span>
+              <span>Connect with Us</span>
               <ArrowIcon />
             </Link>
           </div>
         </article>
         {Array.from({ length: 7 }, (_, index) => <article className={styles.leaderCard} key={index}>
           <div className={styles.leaderPlaceholder} aria-hidden="true"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="#ccc"/><circle cx="100" cy="78" r="34" fill="#999"/><path d="M40 166a60 60 0 0 1 120 0" fill="#999"/></svg></div>
-          <div className={styles.leaderMeta}><h3>Leadership team</h3><p>Profile coming soon</p></div>
+          <div className={styles.leaderMeta}><h3>Leadership Team</h3><p>Profile coming soon</p></div>
         </article>)}
       </div>
     </section>
   )}</LocalizedContent>;
 }
+*/
 
 function NotablePersonalitiesSection() {
   return <LocalizedContent>{(
     <section className={`${styles.notableSection} site-section`}>
       <div className={styles.sectionHeadingRow}>
         <div>
-          <TextReveal as="h2" className={styles.sectionHeading} text="Notable personalities" effect="mask" split="words" />
+          <TextReveal as="h2" className={styles.sectionHeading} text="Notable Personalities" effect="mask" split="words" />
         </div>
         <p>Selected moments from the Suman Entertainment archive.</p>
       </div>
@@ -1128,7 +1139,7 @@ function AboutHero() {
           <TextReveal as="span" text="About" effect="mask" split="words" delay={0.12} />
         </span>
         <span>
-          <TextReveal as="span" text="us" effect="mask" split="words" delay={0.24} />
+          <TextReveal as="span" text="Us" effect="mask" split="words" delay={0.24} />
         </span>
       </h1>
     </section>
@@ -1153,10 +1164,12 @@ export function AboutPageContent({
       <AboutHero />
       <AboutIntro />
       <StickyGlobalReach />
-      <div className={styles.partnersStrip}><Image src="/images/about/partners-strip.webp" alt="Laminar, AWS, Festival de Cannes, Zee Marathi and Government of Maharashtra" width={710} height={130} sizes="(min-width: 768px) 710px, 92vw" /></div>
+      <div className={styles.partnersStrip}>
+        <ClientLogoMarquee theme="dark" ariaLabel="Selected industry partners" />
+      </div>
       <MissionSection />
       <TimelineSection />
-      <LeadershipSection />
+      {/* <LeadershipSection /> */}
       <NotablePersonalitiesSection />
       <GovernmentSection />
       <LandingMediaCoverageSection content={home?.mediaCoverage ?? ABOUT_MEDIA_COVERAGE} compact />

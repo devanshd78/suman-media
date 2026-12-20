@@ -5,6 +5,7 @@ import { PreFooterBanner } from "@/components/shared/pre-footer-banner";
 import { TextReveal } from "@/components/motion/text-reveal";
 import { LocalizedContent } from "@/components/localization/localized-content";
 import { NewsBlogsSection } from '@/components/landing/news-blogs-section';
+import { BRAND_TESTIMONIALS } from '@/data/brand-testimonials';
 import { useEffect, useRef, useState } from 'react';
 import type { CmsFeaturedInsight, CmsMarketingPage } from '@/types/cms';
 
@@ -33,50 +34,7 @@ export default function CreatorEcosystemClient({
     { src: '/cannes/cannes-red-carpet-portrait-video.mp4', label: 'Featured video 4' },
   ];
 
-  const creatorTestimonials = [
-    {
-      quote:
-        'Representing Marathi entertainment on a global stage was a special moment. Cannes offered a meaningful opportunity to celebrate our language, culture and creative identity.',
-      name: 'Ananya Shah',
-      role: 'Actress & Creator',
-      avatar: '/images/about/ankita-walawalkar.webp',
-    },
-    {
-      quote:
-        'Cannes was a beautiful opportunity to celebrate Marathi culture on an international platform. The experience made our regional identity feel even more meaningful.',
-      name: 'Meera Kulkarni',
-      role: 'Actor',
-      avatar: '/images/about/notable-02.webp',
-    },
-    {
-      quote:
-        'Every opportunity to bring Marathi stories to a wider audience matters. Celebrating our creative culture on a global platform is something to be proud of.',
-      name: 'Riya Deshmukh',
-      role: 'Digital Creator',
-      avatar: '/images/about/deesha-katkar.webp',
-    },
-    {
-      quote:
-        'Working with artists and creators who share the same passion creates collaborations that feel authentic, inspiring and connected to our roots.',
-      name: 'Sana Patil',
-      role: 'Actor & Creator',
-      avatar: '/images/about/notable-04.webp',
-    },
-    {
-      quote:
-        'It is exciting to see Marathi talent reach new audiences. These partnerships help our stories travel further while staying true to who we are.',
-      name: 'Aditi Joshi',
-      role: 'Influencer',
-      avatar: '/images/about/jayanti-waghdhare.webp',
-    },
-    {
-      quote:
-        'Being part of a community that supports creativity and meaningful storytelling makes every collaboration feel special.',
-      name: 'Kavya Rao',
-      role: 'Performer',
-      avatar: '/images/about/notable-03.webp',
-    },
-  ];
+  const creatorTestimonials = BRAND_TESTIMONIALS;
 
   useEffect(() => {
     const loadFrame = window.requestAnimationFrame(() => setIsLoaded(true));
@@ -313,7 +271,7 @@ export default function CreatorEcosystemClient({
             <span className="video-heading-primary">
               <TextReveal
                 as="span"
-                text="At Cannes 2026, Abhijit Marathi's global launch at the Bharat Pavilion brought"
+                text="At Cannes 2026, Abhijat Marathi OTT's international launch at the India Pavilion brought"
                 effect="mask"
                 split="words"
               />
@@ -420,7 +378,7 @@ export default function CreatorEcosystemClient({
 
           <p className="video-feature-caption video-reveal video-reveal--caption">
             Featured personalities: Ashok Saraf, Prajakta Mali, Nivedita Saraf, Sayali Sanjeev,
-            Ankita Walawalkar, Desha Katkar, Jayanti Waghadhare, other participating creators and
+            Ankita Walawalkar, Deesha Katkar, Jayanti Waghdhare, and other participating creators and
             personalities.
           </p>
         </div>
@@ -443,8 +401,8 @@ export default function CreatorEcosystemClient({
         <div className="testimonials-carousel testimonial-reveal testimonial-reveal--carousel" aria-label="Creator testimonials, continuously scrolling">
           <div className="testimonials-track">
             <div className="testimonial-group">
-              {creatorTestimonials.map((testimonial) => (
-                <article className="testimonial-card" key={testimonial.name}>
+              {[...creatorTestimonials, ...creatorTestimonials].map((testimonial, idx) => (
+                <article className="testimonial-card" key={`${testimonial.id}-${idx}`}>
                   <p className="testimonial-quote">“{testimonial.quote}”</p>
                   <div className="testimonial-author">
                     <img
@@ -470,8 +428,8 @@ export default function CreatorEcosystemClient({
             </div>
 
             <div className="testimonial-group testimonial-group--duplicate" aria-hidden="true">
-              {creatorTestimonials.map((testimonial) => (
-                <article className="testimonial-card" key={`duplicate-${testimonial.name}`}>
+              {[...creatorTestimonials, ...creatorTestimonials].map((testimonial, idx) => (
+                <article className="testimonial-card" key={`duplicate-${testimonial.id}-${idx}`}>
                   <p className="testimonial-quote">“{testimonial.quote}”</p>
                   <div className="testimonial-author">
                     <img

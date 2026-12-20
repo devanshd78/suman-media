@@ -38,9 +38,9 @@ const PRESS_DRAG_THRESHOLD = 7;
 const FILTERS: readonly FilterOption[] = [
     { label: "All Articles", value: "all" },
     { label: "Events", value: "Events" },
-    { label: "New added", value: "New added" },
+    { label: "New Added", value: "New added" },
     { label: "Press", value: "Press" },
-    { label: "Case study", value: "Case study" },
+    { label: "Case Study", value: "Case study" },
 ];
 
 const DATE_FORMATTER = new Intl.DateTimeFormat("en-US", {
@@ -89,7 +89,7 @@ function FilterRadio({ active }: { active: boolean }) {
 }
 
 function categoryLabel(post: InsightListItem) {
-    return post.categories?.[0]?.title?.trim() || "New launches";
+    return post.categories?.[0]?.title?.trim() || "New Launches";
 }
 
 function formatDate(value: string) {
@@ -766,7 +766,7 @@ export function NewsBlogsPage({ posts }: Props) {
                             )
                         }
                     >
-                        load more
+                        Load More
                     </button>
                 ) : null}
             </section>
@@ -790,11 +790,11 @@ export function NewsBlogsPage({ posts }: Props) {
                             aria-label="Press links"
                         >
                             <Link href="/contact">
-                                Contact us
+                                Contact Us
                             </Link>
 
                             <Link href="/case-studies">
-                                Case study
+                                Case Study
                             </Link>
                         </nav>
                     </div>

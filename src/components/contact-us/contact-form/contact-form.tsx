@@ -164,10 +164,10 @@ export default function ContactFormPage({
     const category = String(formData.get("category") ?? selectedCategory).trim();
     const enquiryType =
       mode === "investor"
-        ? "Investor enquiry"
+        ? "Investor Enquiry"
         : isPartnership
-          ? "Partnership enquiry"
-          : "General enquiry";
+          ? "Partnership Enquiry"
+          : "General Enquiry";
 
     try {
       const response = await fetch("/api/contact", {
@@ -417,7 +417,7 @@ export default function ContactFormPage({
             </div>
 
             <div className="flex w-full flex-col gap-3">
-              <Link href="/privacy-policy" className="text-sm text-[#8F6C1A] underline underline-offset-4">Read our Privacy Policy</Link>
+              <Link href="/privacy-policy" className="text-sm text-[#8F6C1A] underline underline-offset-4">Read Our Privacy Policy</Link>
               <button
                 type="submit"
                 disabled={submitting}

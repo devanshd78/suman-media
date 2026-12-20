@@ -63,7 +63,7 @@ const SLIDES: Slide[] = [
       "A dedicated Marathi OTT platform bringing regional stories, films and content to audiences worldwide.",
     primaryLabel: "Explore Abhijat Marathi",
     primaryHref: "/products/ott-digital-platforms-streaming",
-    secondaryLabel: "Learn more",
+    secondaryLabel: "Learn More",
     secondaryHref: "/products/ott-digital-platforms-streaming",
   },
   {
@@ -76,7 +76,7 @@ const SLIDES: Slide[] = [
       "Delivering concerts, cultural festivals, corporate events, product launches, and large-scale public experiences that connect brands with audiences.",
     primaryLabel: "Explore",
     primaryHref: "/services/live-experiences-events",
-    secondaryLabel: "Learn more",
+    secondaryLabel: "Learn More",
     secondaryHref: "/services/live-experiences-events",
   },
   {
@@ -87,9 +87,9 @@ const SLIDES: Slide[] = [
     title: "Building India's Next Music Library",
     description:
       "From original compositions and film soundtracks to digital publishing and royalty management, creating music that reaches audiences everywhere.",
-    primaryLabel: "Explore library",
+    primaryLabel: "Explore Library",
     primaryHref: "/products/content-music-library",
-    secondaryLabel: "Learn more",
+    secondaryLabel: "Learn More",
     secondaryHref: "/services/music-audio-experiences",
   },
   {
@@ -102,7 +102,7 @@ const SLIDES: Slide[] = [
       "Producing feature films, web series, documentaries, branded content, and corporate communications with end-to-end production capabilities.",
     primaryLabel: "Explore",
     primaryHref: "/services/media-content-syndication",
-    secondaryLabel: "Learn more",
+    secondaryLabel: "Learn More",
     secondaryHref: "/services/media-content-syndication",
   },
   {
@@ -115,7 +115,7 @@ const SLIDES: Slide[] = [
       "Partnering with government institutions, public sector organizations, and enterprises to deliver impactful campaigns, citizen engagement, and strategic communication initiatives.",
     primaryLabel: "Explore",
     primaryHref: "/solutions/government-institutional",
-    secondaryLabel: "Learn more",
+    secondaryLabel: "Learn More",
     secondaryHref: "/solutions/government-institutional",
   },
 ];
@@ -288,7 +288,7 @@ function HeaderText() {
           fontFeatureSettings: '"liga" off, "clig" off',
         }}
       >
-        <TextReveal as="span" text="One platform, a universe of entertainment" effect="mask" split="words" delay={0.08} />
+        <TextReveal as="span" text="One Platform, a Universe of Entertainment" effect="mask" split="words" delay={0.08} />
       </motion.h2>
     </div>
   )}</LocalizedContent>;

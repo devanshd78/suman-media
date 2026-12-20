@@ -1,6 +1,5 @@
 "use client";
 
-
 import { LocalizedContent } from "@/components/localization/localized-content";
 import { useEffect, useRef } from "react";
 
@@ -9,6 +8,8 @@ type AnimatedStatNumberProps = {
   prefix?: string | null;
   suffix?: string | null;
   delay?: number;
+  decimals?: number;
+  useGrouping?: boolean;
 };
 
 export function AnimatedStatNumber({
@@ -16,6 +17,8 @@ export function AnimatedStatNumber({
   prefix,
   suffix,
   delay = 0,
+  decimals = Number.isInteger(value) ? 0 : 1,
+  useGrouping = false,
 }: AnimatedStatNumberProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const hasAnimated = useRef(false);
@@ -27,8 +30,16 @@ export function AnimatedStatNumber({
       return;
     }
 
+    const formatNumber = (num: number) => {
+      if (decimals > 0) {
+        return num.toFixed(decimals);
+      }
+      const rounded = Math.round(num);
+      return useGrouping ? rounded.toLocaleString("en-US") : String(rounded);
+    };
+
     const formatValue = (currentValue: number) =>
-      `${prefix ?? ""}${currentValue}${suffix ?? ""}`;
+      `${prefix ?? ""}${formatNumber(currentValue)}${suffix ?? ""}`;
 
     const reduceMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
@@ -56,7 +67,8 @@ export function AnimatedStatNumber({
           const tick = (time: number) => {
             const progress = Math.min((time - start) / duration, 1);
             const eased = 1 - Math.pow(1 - progress, 3);
-            const displayValue = Math.round(value * eased);
+            const displayValue =
+              decimals > 0 ? value * eased : Math.round(value * eased);
 
             /*
              * Keep the exact existing timing/easing, but update the isolated
@@ -87,7 +99,15 @@ export function AnimatedStatNumber({
       window.clearTimeout(timeoutId);
       window.cancelAnimationFrame(frameId);
     };
-  }, [delay, prefix, suffix, value]);
+  }, [decimals, delay, prefix, suffix, useGrouping, value]);
 
-  return <LocalizedContent>{<span ref={ref}>{prefix ?? ""}0{suffix ?? ""}</span>}</LocalizedContent>;
+  return (
+    <LocalizedContent>
+      <span ref={ref}>
+        {prefix ?? ""}
+        {decimals > 0 ? (0).toFixed(decimals) : 0}
+        {suffix ?? ""}
+      </span>
+    </LocalizedContent>
+  );
 }

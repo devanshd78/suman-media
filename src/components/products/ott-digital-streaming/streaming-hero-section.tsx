@@ -621,7 +621,7 @@ export default function OttHeader({
                   }}
                 >
                   <NRTextReveal>
-                  Learn more
+                  Learn More
                   </NRTextReveal>
                 </span>
 
@@ -683,7 +683,7 @@ export default function OttHeader({
                 }}
               >
                 <NRTextReveal>
-                Join now
+                Join Now
                 </NRTextReveal>
               </span>
 

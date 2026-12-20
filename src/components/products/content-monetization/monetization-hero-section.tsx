@@ -140,7 +140,7 @@ export default function MonetizationHeroSection() {
                 [font-feature-settings:'liga'_off,'clig'_off]
               "
             >
-              <span>Join now</span>
+              <span>Join Now</span>
 
               <svg
                 aria-hidden="true"

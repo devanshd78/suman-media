@@ -211,19 +211,21 @@ export function TextReveal({
   const content = (
     <span aria-hidden="true">
       {lines.map((words, lineIndex) => (
-        <span
-          key={`${lineIndex}-${words.length}`}
-          className={lines.length > 1 ? "block min-h-[1em]" : undefined}
-        >
-          {words.map((pieces, wordIndex) => (
-            <Fragment key={`${lineIndex}-${wordIndex}`}>
-              <span className="inline-block">
-                {pieces.map(renderPiece)}
-              </span>
-              {wordIndex < words.length - 1 ? " " : null}
-            </Fragment>
-          ))}
-        </span>
+        <Fragment key={`${lineIndex}-${words.length}`}>
+          {lineIndex > 0 ? " " : null}
+          <span
+            className={lines.length > 1 ? "block min-h-[1em]" : undefined}
+          >
+            {words.map((pieces, wordIndex) => (
+              <Fragment key={`${lineIndex}-${wordIndex}`}>
+                <span className="inline-block">
+                  {pieces.map(renderPiece)}
+                </span>
+                {wordIndex < words.length - 1 ? " " : null}
+              </Fragment>
+            ))}
+          </span>
+        </Fragment>
       ))}
     </span>
   );

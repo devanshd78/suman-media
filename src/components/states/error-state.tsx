@@ -23,7 +23,7 @@ export function ErrorState({
   requestId,
   onRetry,
   href,
-  actionLabel = onRetry ? "Try again" : "Go back",
+  actionLabel = onRetry ? "Try Again" : "Go Back",
   icon,
   compact,
 }: ErrorStateProps) {

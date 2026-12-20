@@ -95,7 +95,7 @@ export const FOOTER_LINKS: Record<string, FooterLink[]> = {
   ],
   SOLUTIONS: [pageLink("government"), pageLink("capital"), pageLink("international"), pageLink("distribution")].map(link => ({ ...link, arrow: true })),
   INVESTOR: [
-    { label: "Investor enquiries", href: "/contact/form?type=investor" },
+    { label: "Investor Enquiries", href: "/contact/form?type=investor" },
     { label: "Roadmap", href: "/about#our-journey" },
     { label: "Company Profile", href: "/about" },
     // { label: "Financials Data", href: null, soon: true },

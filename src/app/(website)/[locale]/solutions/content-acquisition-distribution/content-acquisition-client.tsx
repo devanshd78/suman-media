@@ -224,7 +224,7 @@ export default function ContentDistributionClient({
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.54, delay: 0.38, ease: HERO_EASE }}
             >
-              <span>Partner with us</span>
+              <span>Partner with Us</span>
 
               <svg
                 width="18"
@@ -859,7 +859,7 @@ function AcquisitionCard({
           {card.type === "film" && <FilmArtwork />}
 
           {card.type === "music" && (
-            <div className="music-image" role="img" aria-label="Music rights acquisition" />
+            <div className="music-image" role="img" aria-label="Music Rights Acquisition" />
           )}
 
           {card.type === "ott" && <OttTelevisionMockup />}

@@ -1619,7 +1619,7 @@ export function Header({
                 closeDropdown
               }
             >
-              Contact us
+              Contact Us
 
               <ArrowRightIcon />
             </Link>
@@ -1921,7 +1921,7 @@ export function Header({
                       ${styles.mobileContact}
                     `}
                 >
-                  Contact us
+                  Contact Us
 
                   <ArrowRightIcon />
                 </Link>

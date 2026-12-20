@@ -360,8 +360,8 @@
 }
 
 .globalCardSlide .coverImage {
-  object-fit: contain;
-  object-position: center center;
+  object-fit: cover;
+  object-position: center 22%;
 }
 
 
@@ -421,15 +421,9 @@
 }
 
 .partnersStrip {
-  display: flex;
-  justify-content: center;
-  padding: 32px var(--site-gutter-x, 56px) 0;
+  width: 100%;
+  padding: 32px 0 0;
   background: #000;
-}
-
-.partnersStrip img {
-  width: min(100%, 710px);
-  height: auto;
 }
 
 .missionCopy {

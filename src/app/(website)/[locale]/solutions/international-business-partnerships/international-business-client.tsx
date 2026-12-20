@@ -250,7 +250,7 @@ export default function InternationalBusinessClient({
                 fontFeatureSettings: "'liga' off, 'clig' off",
               }}
             >
-              <span>Partner with us</span>
+              <span>Partner with Us</span>
 
               <motion.span
                 aria-hidden="true"

@@ -1,5 +1,6 @@
 
 import { LocalizedContent } from "@/components/localization/localized-server-content";
+import { ClientLogoMarquee } from "@/components/shared/client-logo-marquee";
 import {
   plusJakartaSans as plusJakarta,
 } from "@/lib/fonts";
@@ -18,6 +19,63 @@ import {
 
 const MAX_SERVICES = 6;
 
+const LANDING_SERVICES: CmsFeaturedService[] = [
+  {
+    _id: "landing-digital-media-audience-growth",
+    title: "Digital Media & Audience Growth",
+    slug: "digital-media-networks",
+    shortDescription:
+      "YouTube networks, creator partnerships, influencer networks, podcast networks & audience growth.",
+    imageUrl: "/images/landing/services/services-gallery-2.png",
+    imageAlt: "Digital Media & Audience Growth",
+  },
+  {
+    _id: "landing-digital-marketing-communications",
+    title: "Digital Marketing & Communications",
+    slug: "digital-marketing-communication",
+    shortDescription:
+      "Social media, performance marketing, content marketing, reputation management & strategic communications.",
+    imageUrl: "/images/landing/services/services-gallery-5.png",
+    imageAlt: "Digital Marketing & Communications",
+  },
+  {
+    _id: "landing-brand-solutions-advertising",
+    title: "Brand Solutions & Advertising",
+    slug: "brand-solutions-advertising",
+    shortDescription:
+      "Integrated campaigns, sponsorships, brand partnerships, product placement & branded entertainment.",
+    imageUrl: "/images/landing/services/services-gallery-4.png",
+    imageAlt: "Brand Solutions & Advertising",
+  },
+  {
+    _id: "landing-events-experiences",
+    title: "Events & Experiences",
+    slug: "live-experiences-events",
+    shortDescription:
+      "Concerts, cultural festivals, corporate events, launches, experiential marketing & public engagement.",
+    imageUrl: "/images/landing/services/services-gallery-3.png",
+    imageAlt: "Events & Experiences",
+  },
+  {
+    _id: "landing-talent-creator-management",
+    title: "Talent & Creator Management",
+    slug: "talent-creator-ecosystem",
+    shortDescription:
+      "Artist, celebrity, influencer, speaker, host and content creator management.",
+    imageUrl: "/images/landing/services/services-gallery-6.png",
+    imageAlt: "Talent & Creator Management",
+  },
+  {
+    _id: "landing-government-institutional-communications",
+    title: "Government & Institutional Communications",
+    slug: "/solutions/government-institutional",
+    shortDescription:
+      "IEC campaigns, public awareness, tourism, heritage, cultural documentation & citizen engagement.",
+    imageUrl: "/images/landing/services/services-gallery-9.png",
+    imageAlt: "Government & Institutional Communications",
+  },
+];
+
 /* ============================================================
    TYPES
    ============================================================ */
@@ -28,116 +86,18 @@ type ServicesSectionProps = {
   services: CmsFeaturedService[];
 };
 
-type PartnerLogo = {
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
-};
-
-/* ============================================================
-   PARTNERS
-   ============================================================ */
-
-const PARTNER_LOGOS: readonly PartnerLogo[] = [
-  {
-    src: "/images/landing/partners/laminar-logo.svg",
-    alt: "Laminar",
-    width: 216,
-    height: 56,
-  },
-  {
-    src: "/images/landing/partners/amazon-web-services-logo.svg",
-    alt: "AWS",
-    width: 112,
-    height: 64,
-  },
-  {
-    src: "/images/landing/partners/festival-de-cannes-logo.svg",
-    alt: "Festival de Cannes",
-    width: 168,
-    height: 64,
-  },
-  {
-    src: "/images/landing/partners/zee-marathi-logo.svg",
-    alt: "Zee Marathi",
-    width: 144,
-    height: 64,
-  },
-  {
-    src: "/images/landing/partners/government-of-maharashtra-logo.svg",
-    alt: "Government of Maharashtra",
-    width: 92,
-    height: 64,
-  },
-];
-
 /* ============================================================
    PARTNERS STRIP
    ============================================================ */
 
 function PartnersStrip() {
-  return <LocalizedContent>{(
-    <div
-      role="group"
-      aria-label="Selected industry partners"
-      data-lenis-prevent-horizontal
-      className="
-        flex
-        min-h-[8rem]
-        w-full
-        items-center
-        justify-start
-        gap-8
-        overflow-x-auto
-        overscroll-x-contain
-        bg-black
-        site-gutter
-        py-10
-
-
-        sm:min-h-[9rem]
-        sm:gap-12
-        sm:py-12
-
-        lg:min-h-[11rem]
-        lg:gap-14
-        lg:py-14
-
-        xl:justify-center
-        xl:overflow-hidden
-
-        [&::-webkit-scrollbar]:hidden
-      "
-      style={{
-        transform:
-          "rotate(0.003deg)",
-      }}
-    >
-      {PARTNER_LOGOS.map(
-        (partner) => (
-          <img
-            key={partner.src}
-            src={partner.src}
-            alt={partner.alt}
-            width={partner.width}
-            height={partner.height}
-            loading="lazy"
-            decoding="async"
-            className="
-              h-12
-              w-auto
-              shrink-0
-              object-contain
-
-              md:h-14
-              lg:h-16
-            "
-          />
-        ),
-      )}
-    </div>
-  )}</LocalizedContent>;
+  return (
+    <ClientLogoMarquee
+      theme="dark"
+      ariaLabel="Selected industry partners"
+      className="min-h-[8rem] py-10 sm:min-h-[9rem] sm:py-12 lg:min-h-[11rem] lg:py-14"
+    />
+  );
 }
 
 /* ============================================================
@@ -147,9 +107,8 @@ function PartnersStrip() {
 export function ServicesSection({
   eyebrow,
   heading,
-  services,
 }: ServicesSectionProps) {
-  const visibleServices = services.slice(0, MAX_SERVICES);
+  const visibleServices = LANDING_SERVICES.slice(0, MAX_SERVICES);
 
   if (
     visibleServices.length ===
@@ -179,7 +138,7 @@ export function ServicesSection({
         }
         heading={
           heading?.trim() ||
-          "What we really do?"
+          "What We Really Do?"
         }
         services={
           visibleServices

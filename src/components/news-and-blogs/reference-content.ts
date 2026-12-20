@@ -64,7 +64,7 @@ export const REFERENCE_POSTS: InsightListItem[] = [
     "Abhijat Marathi at Cannes 2026",
     "abhijat-marathi-at-cannes-2026",
     "/cannes/cannes-red-carpet-group-01.jpg",
-    "New launches",
+    "New Launches",
     true,
     "A look at Abhijat Marathi's Cannes 2026 presence, from the Bharat Pavilion to red-carpet moments celebrating Marathi culture on a global stage.",
   ),
@@ -82,7 +82,7 @@ export const REFERENCE_POSTS: InsightListItem[] = [
     "Inside the Bharat Pavilion at Cannes",
     "inside-bharat-pavilion-cannes-2026",
     "/cannes/cannes-pavilion-guests-01.jpg",
-    "New launches",
+    "New Launches",
     true,
     "Conversations, meetings and cultural exchange from the Bharat Pavilion during Cannes 2026.",
   ),
@@ -91,7 +91,7 @@ export const REFERENCE_POSTS: InsightListItem[] = [
     "Marathi Culture on the Cannes Red Carpet",
     "marathi-culture-cannes-red-carpet",
     "/cannes/cannes-red-carpet-blue-look-01.jpg",
-    "New launches",
+    "New Launches",
     true,
     "A visual moment from the Cannes red carpet bringing regional identity and contemporary presentation together.",
   ),
@@ -107,7 +107,7 @@ export const REFERENCE_POSTS: InsightListItem[] = [
     "A Cannes Moment in Blue",
     "cannes-moment-in-blue",
     "/cannes/cannes-red-carpet-blue-look-02.jpg",
-    "New launches",
+    "New Launches",
   ),
   item(
     "reference-group-two",
@@ -128,7 +128,7 @@ export const REFERENCE_POSTS: InsightListItem[] = [
     "Cannes Riviera Portraits",
     "cannes-riviera-portraits",
     "/cannes/cannes-riviera-portrait-01.jpg",
-    "New added",
+    "New Added",
   ),
   item(
     "reference-press-one",
@@ -159,11 +159,29 @@ export const REFERENCE_POSTS: InsightListItem[] = [
     "Press",
   ),
   item(
+    "reference-cannes-case-study",
+    "Case Study: Abhijat Marathi OTT at Cannes Film Festival 2026",
+    "abhijat-marathi-ott-cannes-2026-case-study",
+    "/cannes/cannes-red-carpet-group-01.jpg",
+    "Case Study",
+    true,
+    "International launch and brand positioning for Abhijat Marathi OTT at the Cannes Film Festival 2026 India Pavilion across strategic communications, PR and outreach.",
+  ),
+  item(
+    "reference-ott-growth-case-study",
+    "Case Study: Creation, Launch & Growth of Abhijat Marathi OTT",
+    "abhijat-marathi-ott-growth-case-study",
+    "/images/abhijat-marathi/abhijat-marathi-gallery-1.png",
+    "Case Study",
+    true,
+    "Platform creation, audience development, 150+ acquired films and scalable TVOD, AVOD and SVOD foundations for Abhijat Marathi OTT (2025–2026).",
+  ),
+  item(
     "reference-case-study",
     "Building a Global Moment for Regional Storytelling",
     "global-moment-regional-storytelling-case-study",
     "/cannes/cannes-riviera-portrait-01.jpg",
-    "Case study",
+    "Case Study",
   ),
 ];
 
@@ -268,6 +286,56 @@ export const REFERENCE_ARTICLE: InsightDetail = {
   },
 };
 
+const CANNES_CASE_STUDY_BODY: PortableTextNode[] = [
+  block("Client / Organisation: Abhijat Marathi OTT — International Launch and Brand Positioning at the Cannes Film Festival 2026 (Year: 2026)."),
+  block("Services Provided", "h2"),
+  block("Strategic Communications, Brand Positioning, Digital Marketing, Public Relations, Content Marketing and International Outreach."),
+  block("Suman’s Role", "h2"),
+  block("Suman Entertainment led the strategic development, brand positioning and launch communications for Abhijat Marathi OTT, taking a Marathi-language streaming platform to an international film industry audience and positioning Marathi cinema and storytelling within a broader global entertainment opportunity."),
+  image(
+    "/cannes/cannes-red-carpet-group-01.jpg",
+    "Abhijat Marathi OTT international launch at the Cannes Film Festival 2026",
+    "Cannes Film Festival 2026 — India Pavilion",
+  ),
+  block("Campaign Objective", "h2"),
+  block("To introduce Abhijat Marathi OTT to an international audience, establish its identity as a dedicated Marathi entertainment platform, build industry relationships and create visibility for Marathi-language content on a global stage."),
+  block("Key Outcomes & Achievements", "h2"),
+  block("International launch at the Cannes Film Festival 2026, at the India Pavilion.", "normal", "bullet"),
+  block("Positioning of Abhijat Marathi OTT as a platform for Marathi films, original shows, non-fiction, government content, podcasts and live streaming.", "normal", "bullet"),
+  block("Development of an international-facing brand narrative for Marathi entertainment.", "normal", "bullet"),
+  block("Industry outreach and partnership announcements, establishing a foundation for international content partnerships, technology collaboration and subscriber acquisition.", "normal", "bullet"),
+];
+
+const OTT_GROWTH_CASE_STUDY_BODY: PortableTextNode[] = [
+  block("Client / Organisation: Abhijat Marathi OTT — OTT Platform Creation, Digital Growth and Audience Development (Year: 2025–2026)."),
+  block("Services Provided", "h2"),
+  block("Digital Strategy, Brand Development, Social Media Management, Content Marketing, Digital Outreach, Audience Development and Strategic Communications."),
+  block("Suman’s Role", "h2"),
+  block("Suman Entertainment played a central role in building and growing Abhijat Marathi OTT as a Marathi-language digital entertainment platform. The work extended beyond promotional campaigns to include platform positioning, content-led audience development, digital distribution, brand communications and the creation of an integrated entertainment ecosystem."),
+  image(
+    "/images/abhijat-marathi/abhijat-marathi-gallery-1.png",
+    "Abhijat Marathi OTT film catalogue and digital streaming ecosystem",
+    "Abhijat Marathi OTT Ecosystem (2025–2026)",
+  ),
+  block("Campaign Objective", "h2"),
+  block("To establish a dedicated OTT destination for Marathi audiences, build awareness and engagement, expand the platform’s content library and develop a scalable foundation for subscription and advertising-led monetisation."),
+  block("Key Outcomes & Achievements", "h2"),
+  block("Built and developed the Abhijat Marathi OTT brand and its digital presence across web, mobile and connected platforms.", "normal", "bullet"),
+  block("Established a content offering spanning films, web shows, non-fiction, government content, podcasts and live streaming.", "normal", "bullet"),
+  block("Acquired a library of 150+ films on a three-year rental basis, alongside a broader and growing content catalogue.", "normal", "bullet"),
+  block("Developed a connected digital distribution strategy across OTT and social media channels.", "normal", "bullet"),
+  block("Created a foundation for future subscriber acquisition, retention and monetisation through TVOD, AVOD and SVOD models.", "normal", "bullet"),
+  block("Reported Reach & Ecosystem Metrics", "h2"),
+  block("600+ million short-video views across YouTube, Facebook and Instagram (consolidated ecosystem figures).", "normal", "bullet"),
+  block("2.5 million hours of long-form video watch time across reported platform and ecosystem content.", "normal", "bullet"),
+  block("34,600 hours of initial OTT platform watch time, tracked separately from the wider social-media ecosystem figures.", "normal", "bullet"),
+];
+
+const REFERENCE_BODY_BY_SLUG: Record<string, PortableTextNode[]> = {
+  "abhijat-marathi-ott-cannes-2026-case-study": CANNES_CASE_STUDY_BODY,
+  "abhijat-marathi-ott-growth-case-study": OTT_GROWTH_CASE_STUDY_BODY,
+};
+
 export function getReferenceArticle(slug: string): InsightDetail | null {
   if (slug === REFERENCE_ARTICLE.slug) return REFERENCE_ARTICLE;
 
@@ -284,6 +352,7 @@ export function getReferenceArticle(slug: string): InsightDetail | null {
     imageUrl: fallback.imageUrl,
     imageAlt: fallback.imageAlt,
     categories: fallback.categories,
+    body: REFERENCE_BODY_BY_SLUG[fallback.slug] ?? REFERENCE_BODY,
     relatedPosts: REFERENCE_POSTS.filter((post) => post.slug !== fallback.slug).slice(0, 3),
     seo: {
       title: fallback.title,
@@ -294,7 +363,7 @@ export function getReferenceArticle(slug: string): InsightDetail | null {
 
 export const REFERENCE_FAQ: CmsFaqSection = {
   eyebrow: "FAQ",
-  heading: "Questions people asked?",
+  heading: "Questions People Asked?",
   contactText: "Still have a query?",
   contactEmail: "Contact@sumanentertainment.com",
   items: [

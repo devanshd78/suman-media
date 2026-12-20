@@ -72,35 +72,21 @@ function getVariantClasses(variant: FaqVariant) {
   return {
     section: newsAndBlogs
       ? "gap-10 sm:gap-12 md:gap-14 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:gap-14 xl:gap-24"
-      : "gap-10 sm:gap-12 md:gap-14 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-14 xl:gap-24",
+      : "gap-10 sm:gap-12 md:gap-14 lg:grid-cols-[minmax(0,537fr)_minmax(0,735fr)] lg:gap-14",
 
-    eyebrow: newsAndBlogs
-      ? "text-[0.875rem] font-semibold uppercase leading-[1.25rem] tracking-normal text-[#B8B8B8]"
-      : "text-[0.75rem] font-semibold uppercase leading-[1.125rem] tracking-[0.055em] text-[rgba(0,9,51,0.58)] sm:text-[0.875rem] sm:leading-[1.25rem]",
+    eyebrow: "text-[0.875rem] font-semibold uppercase leading-[1.25rem] tracking-normal text-[#B8B8B8]",
 
-    heading: newsAndBlogs
-      ? "mt-2.5 max-w-[31rem] text-[2rem] font-semibold leading-[2.5rem] tracking-[-0.025rem] text-black sm:text-[2.5rem] sm:leading-[3rem] sm:tracking-[-0.03125rem]"
-      : "mt-2.5 max-w-[31rem] text-[2rem] font-semibold leading-[2.5rem] tracking-[-0.04em] text-black sm:text-[2.25rem] sm:leading-[2.75rem] lg:text-[2.5rem] lg:leading-[3rem]",
+    heading: "mt-1 max-w-[33.5rem] text-[2rem] font-semibold leading-[2.5rem] tracking-[-0.03125rem] text-black sm:text-[2.5rem] sm:leading-[3rem]",
 
-    contact: newsAndBlogs
-      ? "mt-4 max-w-[32rem] text-[1rem] font-normal leading-[1.5rem] text-[#B8B8B8]"
-      : "mt-4 max-w-[32rem] text-[0.9375rem] font-normal leading-[1.5rem] text-[rgba(0,9,51,0.58)] sm:text-[1rem]",
+    contact: "mt-4 max-w-[33.5rem] text-[1rem] font-normal leading-[1.5rem] text-[#B8B8B8]",
 
-    question: newsAndBlogs
-      ? "text-[1rem] font-bold leading-[1.5rem]"
-      : "text-[1rem] font-semibold leading-[1.5rem] sm:text-[1.125rem] sm:leading-[1.625rem]",
+    question: "text-[1rem] font-bold leading-[1.5rem]",
 
-    answer: newsAndBlogs
-      ? "max-w-[46rem] text-[1rem] font-normal leading-[1.5rem] text-[#B8B8B8]"
-      : "max-w-[46rem] text-[0.9375rem] font-normal leading-[1.5rem] text-[rgba(0,9,51,0.60)] sm:text-[1rem] sm:leading-[1.625rem]",
+    answer: "max-w-[46rem] text-[1rem] font-normal leading-[1.5rem] text-[#B8B8B8]",
 
-    openQuestion: newsAndBlogs
-      ? "text-black"
-      : "text-[rgba(0,6,38,0.92)]",
+    openQuestion: "text-black",
 
-    closedQuestion: newsAndBlogs
-      ? "text-[#B8B8B8]"
-      : "text-[rgba(0,6,38,0.72)]",
+    closedQuestion: "text-[#B8B8B8]",
   };
 }
 
@@ -197,14 +183,16 @@ export function FaqSection({
           id="faq-heading"
           className={`${plusJakartaSans.className} m-0 ${classes.heading}`}
         >
-          <TextReveal as="span" text={content.heading?.trim() || "Questions people asked?"} effect="mask" split="words" delay={0.08} />
+          <TextReveal as="span" text={content.heading?.trim() || "Questions People Asked?"} effect="mask" split="words" delay={0.08} />
         </h2>
 
         {content.contactEmail ? (
           <p
             className={`${plusJakartaSans.className} m-0 ${classes.contact}`}
           >
-            {content.contactText?.trim() || "still have a query?"}{" "}
+            {(content.contactText?.trim().toLowerCase() === "still have a quarry?"
+              ? "Still have a query?"
+              : content.contactText?.trim()) || "Still have a query?"}{" "}
             <a
               href={`mailto:${content.contactEmail}`}
               className="font-normal text-[#8F6C1A] underline decoration-solid underline-offset-2 transition-opacity duration-200 hover:opacity-65 focus-visible:rounded-[2px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F6C1A]/35 focus-visible:ring-offset-2"

@@ -39,28 +39,28 @@ const CAREER_BENEFITS = [
 const FALLBACK_CULTURE_SLIDES = [
   {
     _key: "local-culture-01",
-    title: "Curious nature",
+    title: "Curious Nature",
     description: "Keep learning. Keep questioning.",
     imageUrl: "/images/careers/workplace-gallery-1.jpg",
     imageAlt: "A thoughtful young creative",
   },
   {
     _key: "local-culture-02",
-    title: "Work ownership",
+    title: "Work Ownership",
     description: "Take ideas from insight to impact.",
     imageUrl: "/images/careers/workplace-gallery-2.jpg",
     imageAlt: "A team member taking ownership of their work",
   },
   {
     _key: "local-culture-03",
-    title: "Open collaboration",
+    title: "Open Collaboration",
     description: "Build with trust. Win together.",
     imageUrl: "/images/careers/workplace-gallery-3.jpg",
     imageAlt: "Colleagues collaborating openly",
   },
   {
     _key: "local-culture-04",
-    title: "Creative courage",
+    title: "Creative Courage",
     description: "Challenge convention. Move ideas forward.",
     imageUrl: "/images/careers/workplace-gallery-4.jpg",
     imageAlt: "A team turning creative ideas into action",

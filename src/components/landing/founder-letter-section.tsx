@@ -15,7 +15,7 @@ export function FounderLetterSection({ content }: { content?: CmsFounderLetter |
     .filter(Boolean);
 
   const eyebrow = content.eyebrow?.trim() || "A Letter";
-  const heading = content.heading?.trim() || "from the founder";
+  const heading = content.heading?.trim() || "From the Founder";
   const founderName = content.founderName?.trim() || "Kedar Joshi";
   const founderRole = content.founderRole?.trim() || "Founder and CEO";
 
@@ -43,10 +43,10 @@ export function FounderLetterSection({ content }: { content?: CmsFounderLetter |
         </>
       ) : null}
 
-      <article className="relative z-10 w-full max-w-[42rem] bg-[#fbfbfb] px-6 py-8 shadow-[0_1.5rem_5rem_rgba(0,0,0,0.28)] sm:px-9 sm:py-10 lg:px-[2.75rem] lg:py-[2.85rem]">
+      <article className="relative z-10 w-full max-w-[33.25rem] bg-[#F7F7F7] px-6 py-8 shadow-[0_1.5rem_5rem_rgba(0,0,0,0.28)] sm:p-11">
         <h2
           id="founder-letter-heading"
-          className={`landing-title ${exo2.className} text-[2.15rem] font-semibold leading-[2.5rem] tracking-[-0.045rem] text-[#121b3d] sm:text-[2.55rem] sm:leading-[3rem]`}
+          className={`landing-title ${exo2.className} text-[2rem] font-bold leading-[2.5rem] tracking-[-0.03125rem] text-[#1A1A1A] lg:text-[2.5rem] lg:leading-[3rem]`}
           style={{ fontFeatureSettings: '"liga" off, "clig" off' }}
         >
           <span className="block">
@@ -65,7 +65,7 @@ export function FounderLetterSection({ content }: { content?: CmsFounderLetter |
           </span>
         </h2>
 
-        <div className={`${inter.className} mt-4 space-y-4 text-[1rem] leading-[1.625rem] text-[rgba(0,9,51,0.63)] sm:text-[1.0625rem] sm:leading-[1.75rem]`}>
+        <div className={`${inter.className} mt-4 space-y-4 text-[0.875rem] font-normal leading-[1.25rem] text-[#969696]`}>
           {paragraphs.map((paragraph, index) => (
             <p key={`${paragraph.slice(0, 28)}-${index}`}>{paragraph}</p>
           ))}
@@ -88,8 +88,9 @@ export function FounderLetterSection({ content }: { content?: CmsFounderLetter |
             </p>
           )}
 
-          <p className={`${inter.className} mt-2 text-right text-[0.875rem] font-semibold leading-[1.375rem] text-[rgba(0,9,51,0.60)] sm:text-[0.875rem] sm:leading-[1.375rem]`}>
-            {founderRole}- <span className="font-normal">{founderName}</span>
+          <p className={`${inter.className} mt-2 text-right text-[0.875rem] font-normal leading-[1.25rem] text-[#B8B8B8]`}>
+            <strong className="font-bold text-[#1A1A1A]">{founderRole}-</strong>{" "}
+            <span>{founderName}</span>
           </p>
         </div>
       </article>

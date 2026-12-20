@@ -47,20 +47,20 @@ const ABHIJAT_LOGO =
 
 const STATS = [
     {
-        value: "100+",
-        label: "Film Entertainment Content",
+        value: "150+",
+        label: "Films Acquired",
     },
     {
-        value: "10+",
-        label: "Youtube Channels",
+        value: "600M+",
+        label: "Social Short-Video Views",
     },
     {
-        value: "10mn",
-        label: "Content views",
+        value: "2.5M hrs",
+        label: "Long-Form Watch Time",
     },
     {
-        value: "10+",
-        label: "Years in Business",
+        value: "34,600 hrs",
+        label: "Initial OTT Watch Time",
     },
 ] as const;
 
