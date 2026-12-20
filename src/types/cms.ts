@@ -173,6 +173,7 @@ export type CmsFeaturedInsight = {
 
   authorName?: string | null;
   category?: string | null;
+  readingTimeMinutes?: number | null;
 };
 
 export type CmsAchievementSection = {

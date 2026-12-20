@@ -24,6 +24,7 @@ export type InsightListItem = {
     publishedAt: string;
     featured?: boolean | null;
     authorName?: string | null;
+    readingTimeMinutes?: number | null;
     categories?: InsightCategory[] | null;
 };
 

@@ -642,6 +642,7 @@ function NewsCard({ item }: { item: NewsItem }) {
 
         <div className={styles.newsMeta}>
           <span>{item.category}</span>
+          <span>4 min read</span>
           <time>{item.date}</time>
         </div>
 

@@ -37,6 +37,8 @@ export function translateText(text: string, locale: string, overrides: Translati
     if (musicCategory) return `संगीत प्रकार ${number(musicCategory[1])}`;
     const personality = key.match(/^Notable personality (\d+)$/);
     if (personality) return `मान्यवर व्यक्ती ${number(personality[1])}`;
+    const readTime = key.match(/^(\d+) min read$/);
+    if (readTime) return `${number(readTime[1])} मिनिटे वाचन`;
     const service = key.match(/^Service (\d+)$/);
     if (service) return `सेवा ${number(service[1])}`;
     const video = key.match(/^Play (.+) YouTube video (\d+)$/);

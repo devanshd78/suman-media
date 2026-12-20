@@ -11,6 +11,7 @@ const INSIGHT_CARD_FIELDS = `
   "imageHotspotY": featuredImage.hotspot.y,
   publishedAt,
   featured,
+  readingTimeMinutes,
   "authorName": author->name,
   "categories": categories[]->{
     title,

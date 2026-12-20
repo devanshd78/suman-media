@@ -37,6 +37,8 @@ type NewsBlogCardData = {
   imagePosition?: string;
   category?: string;
   publishedAt?: string;
+  readingTimeMinutes?: number;
+  authorName?: string;
   title: string;
   description: string;
   href: string;
@@ -84,6 +86,13 @@ const FALLBACK_NEWS_BLOGS: NewsBlogCardData[] = [
       "/cannes/cannes-red-carpet-group-01.jpg",
     imagePosition:
       "center 46%",
+    category:
+      "New Launches",
+    publishedAt:
+      "2026-08-07T10:00:00.000Z",
+    readingTimeMinutes: 4,
+    authorName:
+      "Suman Entertainment & Media Pvt. Ltd.",
     title:
       "Abhijat Marathi at Cannes 2026",
     description:
@@ -92,11 +101,58 @@ const FALLBACK_NEWS_BLOGS: NewsBlogCardData[] = [
       "/news-and-blogs/abhijat-marathi-at-cannes-2026",
   },
   {
+    id: "fallback-news-cannes-case-study",
+    image:
+      "/cannes/cannes-pavilion-guests-01.jpg",
+    imagePosition:
+      "center 34%",
+    category:
+      "Case Study",
+    publishedAt:
+      "2026-08-07T10:00:00.000Z",
+    readingTimeMinutes: 5,
+    authorName:
+      "Suman Entertainment & Media Pvt. Ltd.",
+    title:
+      "Case Study: Abhijat Marathi OTT at Cannes Film Festival 2026",
+    description:
+      "International launch and brand positioning for Abhijat Marathi OTT at the Cannes Film Festival 2026 India Pavilion across strategic communications, PR and outreach.",
+    href:
+      "/news-and-blogs/abhijat-marathi-ott-cannes-2026-case-study",
+  },
+  {
+    id: "fallback-news-ott-growth-case-study",
+    image:
+      "/images/abhijat-marathi/abhijat-marathi-gallery-1.png",
+    imagePosition:
+      "center center",
+    category:
+      "Case Study",
+    publishedAt:
+      "2026-08-07T10:00:00.000Z",
+    readingTimeMinutes: 5,
+    authorName:
+      "Suman Entertainment & Media Pvt. Ltd.",
+    title:
+      "Case Study: Creation, Launch & Growth of Abhijat Marathi OTT",
+    description:
+      "Platform creation, audience development, 150+ acquired films and scalable TVOD, AVOD and SVOD foundations for Abhijat Marathi OTT (2025–2026).",
+    href:
+      "/news-and-blogs/abhijat-marathi-ott-growth-case-study",
+  },
+  {
     id: "fallback-news-cannes-2",
     image:
       "/cannes/cannes-riviera-portrait-01.jpg",
     imagePosition:
       "34% 46%",
+    category:
+      "Latest Articles",
+    publishedAt:
+      "2026-08-07T10:00:00.000Z",
+    readingTimeMinutes: 3,
+    authorName:
+      "Suman Entertainment & Media Pvt. Ltd.",
     title:
       "Prajakta Mali Cannes Moments 2026",
     description:
@@ -105,24 +161,18 @@ const FALLBACK_NEWS_BLOGS: NewsBlogCardData[] = [
       "/news-and-blogs/prajakta-mali-cannes-moments-2026",
   },
   {
-    id: "fallback-news-cannes-3",
-    image:
-      "/cannes/cannes-pavilion-guests-01.jpg",
-    imagePosition:
-      "center 34%",
-    title:
-      "Inside the Bharat Pavilion at Cannes",
-    description:
-      "Conversations, meetings and cultural exchange from the Bharat Pavilion during Cannes 2026.",
-    href:
-      "/news-and-blogs/inside-bharat-pavilion-cannes-2026",
-  },
-  {
     id: "fallback-news-cannes-4",
     image:
       "/cannes/cannes-red-carpet-blue-look-01.jpg",
     imagePosition:
       "64% 50%",
+    category:
+      "Press",
+    publishedAt:
+      "2026-08-07T10:00:00.000Z",
+    readingTimeMinutes: 4,
+    authorName:
+      "Suman Entertainment & Media Pvt. Ltd.",
     title:
       "Marathi Culture on the Cannes Red Carpet",
     description:
@@ -136,25 +186,19 @@ const FALLBACK_NEWS_BLOGS: NewsBlogCardData[] = [
       "/cannes/cannes-red-carpet-group-02.jpg",
     imagePosition:
       "center 43%",
+    category:
+      "Events",
+    publishedAt:
+      "2026-08-07T10:00:00.000Z",
+    readingTimeMinutes: 4,
+    authorName:
+      "Suman Entertainment & Media Pvt. Ltd.",
     title:
       "India at Cannes: Red Carpet Moments",
     description:
       "Festival guests and cultural representatives come together for a series of memorable Cannes 2026 red-carpet moments.",
     href:
       "/news-and-blogs/india-at-cannes-red-carpet-moments",
-  },
-  {
-    id: "fallback-news-cannes-6",
-    image:
-      "/cannes/cannes-pavilion-guests-02.jpg",
-    imagePosition:
-      "center 34%",
-    title:
-      "People and Conversations at Cannes 2026",
-    description:
-      "A closer look at the meetings, conversations and connections created around the Bharat Pavilion at Cannes 2026.",
-    href:
-      "/news-and-blogs/people-and-conversations-cannes-2026",
   },
 ];
 
@@ -294,33 +338,34 @@ function NewsBlogCard({
             pt-5
           "
         >
-          {(article.category || article.publishedAt) ? (
-            <div
-              className={`
-                ${inter.className}
-                mb-4
-                flex
-                flex-wrap
-                items-center
-                gap-2
-                text-[1rem]
-                font-normal
-                leading-[1.5rem]
-                text-[#969696]
-              `}
-            >
-              {article.category ? (
-                <span className="rounded-[0.5rem] bg-[#EDEDED] px-3 py-1">
-                  {article.category}
-                </span>
-              ) : null}
-              {article.publishedAt ? (
-                <span className="px-1 py-1">
-                  {formatNewsDate(article.publishedAt)}
-                </span>
-              ) : null}
-            </div>
-          ) : null}
+          <div
+            className={`
+              ${inter.className}
+              mb-3.5
+              flex
+              flex-wrap
+              items-center
+              gap-x-3
+              gap-y-2
+              text-[0.875rem]
+              font-normal
+              leading-[1.25rem]
+              text-[#828282]
+            `}
+          >
+            <span className="inline-flex items-center rounded-[0.5rem] bg-[#EDEDED] px-2.5 py-1 text-[0.875rem] font-medium text-[#666666]">
+              {article.category || "New Launches"}
+            </span>
+            {article.publishedAt ? (
+              <time dateTime={article.publishedAt}>
+                {formatNewsDate(article.publishedAt)}
+              </time>
+            ) : null}
+            <span aria-hidden="true" className="text-[#C8C8C8]">
+              ·
+            </span>
+            <span>{article.readingTimeMinutes ?? 4} min read</span>
+          </div>
 
           {/* =================================================
               TITLE
@@ -391,36 +436,51 @@ function NewsBlogCard({
               </TextReveal>
             </p>
 
-            <span
-              className={`
-                ${inter.className}
+            <div className="mt-1 flex w-full flex-wrap items-center justify-between gap-3 pt-1">
+              <span
+                className={`
+                  ${inter.className}
 
-                inline-flex
-                items-center
-                gap-1
-                pt-1
+                  inline-flex
+                  items-center
+                  gap-1
 
-                text-[0.875rem]
-                font-medium
-                leading-[1.25rem]
+                  text-[0.875rem]
+                  font-medium
+                  leading-[1.25rem]
 
-                text-[#8F6C1A]
+                  text-[#8F6C1A]
 
-                [font-feature-settings:'liga'_off,'clig'_off]
+                  [font-feature-settings:'liga'_off,'clig'_off]
 
-                transition-opacity
-                duration-200
+                  transition-opacity
+                  duration-200
 
-                group-hover:opacity-65
-              `}
-            >
-              <TextReveal
-                enabled={revealText}
+                  group-hover:opacity-65
+                `}
               >
-                Read More
-              </TextReveal>
-              <ArrowIcon />
-            </span>
+                <TextReveal
+                  enabled={revealText}
+                >
+                  Read More
+                </TextReveal>
+                <ArrowIcon />
+              </span>
+
+              {article.authorName ? (
+                <span
+                  className={`
+                    ${inter.className}
+                    text-[0.8125rem]
+                    font-normal
+                    leading-[1.25rem]
+                    text-[#969696]
+                  `}
+                >
+                  {article.authorName}
+                </span>
+              ) : null}
+            </div>
           </div>
         </div>
       </Link>
@@ -486,10 +546,20 @@ export function NewsBlogsSection({
           item.title,
 
         category:
-          item.category?.trim() || undefined,
+          item.category?.trim() || "New Launches",
 
         publishedAt:
           item.publishedAt || undefined,
+
+        readingTimeMinutes:
+          typeof item.readingTimeMinutes === "number" &&
+          Number.isFinite(item.readingTimeMinutes)
+            ? item.readingTimeMinutes
+            : 4,
+
+        authorName:
+          item.authorName?.trim() ||
+          "Suman Entertainment & Media Pvt. Ltd.",
 
         description:
           item.excerpt,

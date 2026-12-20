@@ -25,23 +25,19 @@ export function FounderLetterSection({ content }: { content?: CmsFounderLetter |
       aria-labelledby="founder-letter-heading"
       className="landing-section-transition site-gutter relative mx-auto flex min-h-[42rem] w-full max-w-full items-center justify-center overflow-hidden bg-[#151515] py-10 sm:min-h-[46rem] sm:py-12 lg:min-h-[52rem] lg:py-14"
     >
-      {content.imageUrl ? (
-        <>
-          <div
-            data-landing-parallax-layer="media"
-            className="absolute inset-0"
-          >
-            <Image
-              src={content.imageUrl}
-              alt={content.imageAlt?.trim() || ""}
-              fill
-              sizes="100vw"
-              className="object-cover object-center grayscale"
-            />
-          </div>
-          <div aria-hidden="true" className="absolute inset-0 bg-black/18" />
-        </>
-      ) : null}
+      <div
+        data-landing-parallax-layer="media"
+        className="absolute inset-0"
+      >
+        <Image
+          src="/images/landing/founder-letter-bg.webp"
+          alt={content.imageAlt?.trim() || "Musicians performing in monochrome studio"}
+          fill
+          sizes="100vw"
+          className="object-cover object-center grayscale"
+        />
+      </div>
+      <div aria-hidden="true" className="absolute inset-0 bg-black/18" />
 
       <article className="relative z-10 w-full max-w-[33.25rem] bg-[#F7F7F7] px-6 py-8 shadow-[0_1.5rem_5rem_rgba(0,0,0,0.28)] sm:p-11">
         <h2

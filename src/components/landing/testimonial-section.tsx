@@ -5,80 +5,28 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { LocalizedContent } from "@/components/localization/localized-content";
 import { IntersectionReveal } from "@/components/motion/intersection-reveal";
 import { PreFooterBanner } from "@/components/shared/pre-footer-banner";
-import Image from "@/components/ui/image";
 import {
-  BRAND_TESTIMONIALS,
-  type BrandTestimonial,
+  LANDING_BRAND_TESTIMONIALS,
+  type LandingBrandTestimonial,
 } from "@/data/brand-testimonials";
 import { plusJakartaSans as inter } from "@/lib/fonts";
 import type { CmsStoryBanner, CmsTestimonialSection } from "@/types/cms";
 
 const PLACEHOLDER_COMPANY_NAMES = new Set([
   "automation anywhere",
-  "nh studioz",
 ]);
-
-const PLACEHOLDER_PERSON_NAMES = new Set(["aarav mehta"]);
 
 const LEGACY_GENERIC_QUOTE =
   "From creating original content and building digital platforms to strategic communications and global distribution, our integrated capabilities help businesses, creators, governments, and brands grow through media and technology.";
-
-const STATIC_TESTIMONIAL_LOGOS = [
-  {
-    id: "house-of-maharashtra",
-    alt: "House of Maharashtra",
-    src: "/images/landing/partners/client-house-of-maharashtra.svg",
-    width: 162,
-    height: 96,
-    darkOnLight: false,
-    sizeClass: "h-[3.5rem] sm:h-[4rem] max-w-[11rem]",
-  },
-  {
-    id: "festival-de-cannes",
-    alt: "Festival de Cannes",
-    src: "/images/landing/partners/client-festival-de-cannes.svg",
-    width: 176,
-    height: 88,
-    darkOnLight: true,
-    sizeClass: "h-[3.4rem] sm:h-[3.85rem] max-w-[11.5rem]",
-  },
-  {
-    id: "absolut",
-    alt: "Absolut",
-    src: "/images/landing/partners/client-absolut.svg",
-    width: 226,
-    height: 96,
-    darkOnLight: false,
-    sizeClass: "h-[2.4rem] sm:h-[2.75rem] max-w-[11.5rem]",
-  },
-  {
-    id: "amatya-investments",
-    alt: "Amatya Investments",
-    src: "/images/landing/partners/client-amatya-investments-light.svg",
-    width: 62,
-    height: 87,
-    darkOnLight: false,
-    sizeClass: "h-[3.5rem] sm:h-[4rem] max-w-[10.5rem]",
-  },
-  {
-    id: "bodhi-tree",
-    alt: "Bodhi Tree",
-    src: "/images/landing/partners/client-bodhi-tree.svg",
-    width: 143,
-    height: 48,
-    darkOnLight: false,
-    sizeClass: "h-[2.75rem] sm:h-[3.25rem] max-w-[11.5rem]",
-  },
-] as const;
 
 const FADING_DIVIDER_STYLE = {
   background:
     "linear-gradient(90deg, rgba(102, 102, 102, 0.00) 0%, rgba(102, 102, 102, 0.28) 18%, rgba(102, 102, 102, 0.28) 82%, rgba(102, 102, 102, 0.00) 100%)",
 } as const;
 
-function resolveTestimonials(
+function resolveBrandTestimonials(
   cms?: CmsTestimonialSection | null,
-): BrandTestimonial[] {
+): LandingBrandTestimonial[] {
   const cmsQuote = cms?.quote?.trim() || "";
   const cmsPerson = cms?.personName?.trim() || "";
   const cmsRole = cms?.personRole?.trim() || "";
@@ -88,29 +36,29 @@ function resolveTestimonials(
     !cmsQuote ||
     !cmsPerson ||
     cmsQuote === LEGACY_GENERIC_QUOTE ||
-    PLACEHOLDER_PERSON_NAMES.has(cmsPerson.toLowerCase()) ||
     PLACEHOLDER_COMPANY_NAMES.has(cmsCompany.toLowerCase());
 
-  if (isPlaceholderCms) {
-    return [...BRAND_TESTIMONIALS];
+  if (isPlaceholderCms || !cms?.companyLogoUrl) {
+    return [...LANDING_BRAND_TESTIMONIALS];
   }
 
   return [
     {
-      id: "cms-testimonial",
-      quote: cmsQuote,
-      name: cmsPerson,
-      role: cmsRole || cmsCompany || "Partner",
-      avatar: "/images/about/deesha-katkar.webp",
-      brandName: cmsCompany || "Suman Entertainment & Media",
-      brandLogoUrl:
-        cms?.companyLogoUrl || "/images/landing/abhijat-marathi-ott-hero-logo.png",
+      id: "cms-brand-testimonial",
+      brandName: cmsCompany || "Partner Brand",
+      brandLogoUrl: cms.companyLogoUrl,
       brandLogoAlt:
-        cms?.companyLogoAlt?.trim() ||
-        cmsCompany ||
-        "Suman Entertainment & Media",
+        cms.companyLogoAlt?.trim() || cmsCompany || "Partner brand logo",
+      width: 180,
+      height: 76,
+      darkOnLight: false,
+      topSizeClass: "h-[4.5rem] w-[14rem] sm:h-[5rem] sm:w-[16rem]",
+      stripSizeClass: "h-[3.4rem] sm:h-[3.85rem] max-w-[11rem]",
+      quote: cmsQuote,
+      authorLabel: cmsPerson,
+      roleLabel: cmsRole || cmsCompany || "Partner",
     },
-    ...BRAND_TESTIMONIALS,
+    ...LANDING_BRAND_TESTIMONIALS.slice(1),
   ];
 }
 
@@ -122,7 +70,7 @@ export function TestimonialSection({
   story?: CmsStoryBanner | null;
 }) {
   const prefersReducedMotion = Boolean(useReducedMotion());
-  const items = resolveTestimonials(testimonial);
+  const items = resolveBrandTestimonials(testimonial);
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
 
@@ -136,7 +84,7 @@ export function TestimonialSection({
 
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % items.length);
-    }, 5500);
+    }, 12000);
 
     return () => window.clearInterval(timer);
   }, [items.length, paused, prefersReducedMotion]);
@@ -169,7 +117,7 @@ export function TestimonialSection({
         >
           <IntersectionReveal className="testimonial-body box-border flex w-full flex-col items-center justify-center px-[clamp(1.25rem,4vw,4rem)] py-16 text-center sm:py-20 lg:py-[6.25rem]">
             <div className="flex w-full max-w-[72rem] flex-col items-center">
-              {/* Locked-height grid keeps padding identical across all testimonials */}
+              {/* Locked-height grid keeps padding identical across all 5 brand testimonials */}
               <div className="grid w-full place-items-center">
                 {items.map((item) => (
                   <div
@@ -177,7 +125,7 @@ export function TestimonialSection({
                     aria-hidden="true"
                     className="invisible pointer-events-none select-none col-start-1 row-start-1 flex w-full flex-col items-center"
                   >
-                    <div className="h-[4.75rem] w-[15rem] sm:h-[5.5rem] sm:w-[17.5rem]" />
+                    <div className={item.topSizeClass} />
                     <blockquote className="mt-8 w-full max-w-[42rem] sm:mt-9">
                       <p
                         className={`testimonial-quote ${inter.className} m-0 mx-auto w-full text-center text-[1rem] font-normal leading-[1.5rem]`}
@@ -188,8 +136,10 @@ export function TestimonialSection({
                     <p
                       className={`${inter.className} m-0 mt-5 text-center text-[0.875rem] leading-[1.375rem] sm:text-[1rem] sm:leading-[1.5rem]`}
                     >
-                      <strong className="font-semibold">{item.name}</strong>{" "}
-                      <span>{item.role}</span>
+                      <strong className="font-semibold">
+                        {item.authorLabel}
+                      </strong>{" "}
+                      <span>{item.roleLabel}</span>
                     </p>
                   </div>
                 ))}
@@ -208,16 +158,20 @@ export function TestimonialSection({
                       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                       className="flex w-full flex-col items-center"
                     >
-                      {/* BRAND MARK */}
-                      <div className="relative h-[4.75rem] w-[15rem] sm:h-[5.5rem] sm:w-[17.5rem]">
-                        <Image
+                      {/* ACTIVE BRAND LOGO */}
+                      <div
+                        className={`relative flex items-center justify-center ${current.topSizeClass}`}
+                      >
+                        <img
                           src={current.brandLogoUrl}
                           alt={current.brandLogoAlt}
-                          fill
-                          sizes="280px"
-                          className={`object-contain ${
-                            current.brandLogoUrl === "/images/logo.png"
-                              ? "brightness-[0.82] contrast-[1.15]"
+                          width={current.width}
+                          height={current.height}
+                          loading="eager"
+                          decoding="async"
+                          className={`max-h-full w-auto max-w-full object-contain ${
+                            current.darkOnLight
+                              ? "brightness-0 contrast-200"
                               : ""
                           }`.trim()}
                         />
@@ -235,7 +189,7 @@ export function TestimonialSection({
                         </p>
                       </blockquote>
 
-                      {/* AUTHOR / ROLE */}
+                      {/* BRAND ROLE / ATTRIBUTION */}
                       <p
                         className={`${inter.className} m-0 mt-5 text-center text-[0.875rem] leading-[1.375rem] text-[#1A1A1A] sm:text-[1rem] sm:leading-[1.5rem]`}
                         style={{
@@ -243,48 +197,20 @@ export function TestimonialSection({
                         }}
                       >
                         <strong className="font-semibold text-[#1A1A1A]">
-                          {current.name}
+                          {current.authorLabel}
                         </strong>{" "}
                         <span className="font-normal text-[#4A4A4A]">
-                          {current.role}
+                          {current.roleLabel}
                         </span>
                       </p>
                     </motion.div>
                   </AnimatePresence>
                 </div>
               </div>
-
-              {/* MINIMAL TESTIMONIAL INDICATORS */}
-              {items.length > 1 ? (
-                <div
-                  role="tablist"
-                  aria-label="Select testimonial"
-                  className="mt-6 flex items-center justify-center gap-2"
-                >
-                  {items.map((item, idx) => {
-                    const isSelected = idx === safeIndex;
-                    return (
-                      <button
-                        key={item.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={isSelected}
-                        aria-label={item.name}
-                        onClick={() => setActiveIndex(idx)}
-                        className={`h-[3px] cursor-pointer rounded-full transition-all duration-300 ${
-                          isSelected
-                            ? "w-7 bg-[#8F6C1A]"
-                            : "w-3 bg-[#1A1A1A]/15 hover:bg-[#1A1A1A]/35"
-                        }`}
-                      />
-                    );
-                  })}
-                </div>
-              ) : null}
             </div>
           </IntersectionReveal>
 
-          {/* STATIC 5-LOGO STRIP BOUNDED BY TWO FADING HAIRLINES */}
+          {/* STATIC 5-BRAND STRIP BOUNDED BY TWO FADING HORIZONTAL BORDERS */}
           <div
             data-landing-parallax-layer="reverse"
             className="mx-auto w-full max-w-[90rem] px-[clamp(1.25rem,4vw,4rem)]"
@@ -297,28 +223,75 @@ export function TestimonialSection({
             />
 
             <div
-              role="region"
-              aria-label="Selected industry partners"
-              className="mx-auto grid min-h-[8.5rem] w-full grid-cols-2 items-center justify-items-center gap-x-8 gap-y-7 py-8 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-12"
+              role="tablist"
+              aria-label="Select brand testimonial"
+              className="relative mx-auto grid min-h-[8.5rem] w-full grid-cols-2 items-stretch justify-items-center gap-x-8 gap-y-2 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-12"
             >
-              {STATIC_TESTIMONIAL_LOGOS.map((logo) => (
-                <div
-                  key={logo.id}
-                  className="relative flex w-full items-center justify-center px-2"
-                >
-                  <img
-                    src={logo.src}
-                    alt={logo.alt}
-                    width={logo.width}
-                    height={logo.height}
-                    loading="eager"
-                    decoding="async"
-                    className={`w-auto object-contain opacity-100 ${logo.sizeClass} ${
-                      logo.darkOnLight ? "brightness-0 contrast-200" : ""
-                    }`.trim()}
-                  />
-                </div>
-              ))}
+              {items.map((item, index) => {
+                const isActive = index === safeIndex;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-label={item.brandName}
+                    onClick={() => setActiveIndex(index)}
+                    className="group relative flex w-full cursor-pointer items-center justify-center bg-transparent px-2 py-8 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8F6C1A]/40"
+                  >
+                    <img
+                      src={item.brandLogoUrl}
+                      alt={item.brandLogoAlt}
+                      width={item.width}
+                      height={item.height}
+                      loading="eager"
+                      decoding="async"
+                      className={`w-auto object-contain transition-all duration-300 ${item.stripSizeClass} ${
+                        isActive
+                          ? item.darkOnLight
+                            ? "opacity-100 brightness-0 contrast-200 grayscale-0"
+                            : "opacity-100 grayscale-0"
+                          : item.darkOnLight
+                            ? "opacity-45 brightness-0 group-hover:opacity-100"
+                            : "opacity-65 grayscale group-hover:opacity-100 group-hover:grayscale-0"
+                      }`}
+                    />
+
+                    {/* ACTIVE BORDER BELOW CURRENTLY SHOWN BRAND */}
+                    {isActive ? (
+                      <motion.span
+                        layoutId="testimonial-active-brand-border"
+                        aria-hidden="true"
+                        transition={
+                          prefersReducedMotion
+                            ? { duration: 0 }
+                            : {
+                                type: "spring",
+                                stiffness: 300,
+                                damping: 30,
+                              }
+                        }
+                        className="pointer-events-none absolute inset-x-0 -bottom-px flex flex-col items-center"
+                      >
+                        <span
+                          className="block h-3 w-4/5"
+                          style={{
+                            background:
+                              "radial-gradient(ellipse at bottom center, rgba(143, 108, 26, 0.16) 0%, rgba(143, 108, 26, 0.00) 72%)",
+                          }}
+                        />
+                        <span
+                          className="block h-[2px] w-4/5"
+                          style={{
+                            background:
+                              "linear-gradient(90deg, rgba(143, 108, 26, 0.00) 0%, #8F6C1A 25%, #C9A23F 50%, #8F6C1A 75%, rgba(143, 108, 26, 0.00) 100%)",
+                          }}
+                        />
+                      </motion.span>
+                    ) : null}
+                  </button>
+                );
+              })}
             </div>
 
             {/* BOTTOM HORIZONTAL FADING LINE */}

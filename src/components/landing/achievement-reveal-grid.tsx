@@ -4,7 +4,6 @@
 import { LocalizedContent } from "@/components/localization/localized-content";
 import { TextReveal } from "@/components/motion/text-reveal";
 import Image from "@/components/ui/image";
-import Link from "@/components/navigation/website-link";
 import {
   useCallback,
   useEffect,
@@ -17,25 +16,6 @@ import type { CmsAchievementSection } from "@/types/cms";
 const BOX_COUNT = 20;
 const GRID_COLUMNS = 5;
 const STAGGER_DELAY_MS = 55;
-
-function ArrowRightIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 20 20"
-      className="h-3.5 w-3.5"
-      fill="none"
-    >
-      <path
-        d="M4 10h11M11 6l4 4-4 4"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
 
 function isSvg(url?: string | null) {
   if (!url) return false;
@@ -165,12 +145,6 @@ export function AchievementRevealGrid({
 
   const description =
     content?.description?.trim() || null;
-
-  const ctaLabel =
-    content?.cta?.label?.trim() || "View More";
-
-  const ctaHref =
-    content?.cta?.href?.trim() || "/about";
 
   return <LocalizedContent>{(
     <section

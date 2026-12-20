@@ -612,7 +612,7 @@
   line-height: 1.125rem;
 }
 
-.newsMeta span  {
+.newsMeta span:first-of-type  {
   display: inline-flex;
   padding: 0.2rem 0.45rem;
   align-items: center;

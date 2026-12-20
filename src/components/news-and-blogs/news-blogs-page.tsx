@@ -144,6 +144,8 @@ function Meta({
                 {categoryLabel(post)}
             </span>
 
+            <span>{post.readingTimeMinutes ?? 4} min read</span>
+
             <time dateTime={post.publishedAt}>
                 {formatDate(post.publishedAt)}
             </time>

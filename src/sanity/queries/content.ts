@@ -154,7 +154,15 @@ export const HOME_PAGE_QUERY =
             "imageHotspotY":
               featuredImage.hotspot.y,
 
-            publishedAt
+            publishedAt,
+
+            "authorName":
+              author->name,
+
+            "category":
+              coalesce(categories[0]->title, "New Launches"),
+
+            readingTimeMinutes
           },
 
         *[
@@ -186,7 +194,15 @@ export const HOME_PAGE_QUERY =
             "imageHotspotY":
               featuredImage.hotspot.y,
 
-            publishedAt
+            publishedAt,
+
+            "authorName":
+              author->name,
+
+            "category":
+              coalesce(categories[0]->title, "New Launches"),
+
+            readingTimeMinutes
           }
       ),
 
@@ -912,7 +928,9 @@ export const HOME_FEATURED_INSIGHTS_QUERY =
       author->name,
 
     "category":
-      categories[0]->title
+      coalesce(categories[0]->title, "New Launches"),
+
+    readingTimeMinutes
   }
 `);
 
@@ -951,7 +969,9 @@ export const INSIGHTS_LIST_QUERY =
         author->name,
 
       "category":
-        categories[0]->title
+        coalesce(categories[0]->title, "New Launches"),
+
+      readingTimeMinutes
     }
 `);
 
